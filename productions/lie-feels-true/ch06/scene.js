@@ -6,7 +6,7 @@
   var CREAM = "#f1e9d6";
 
   var T = {
-    headlines: at("headlines", 2.3), pennycook: at("pennycook", 4.5), prior: at("prior", 8.3), more: at("more_accurate", 12.6),
+    headlines: at("headlines", 2.3), pennycook: at("pennycook", 4.5), false_headlines: at("false_headlines", 5.9), prior: at("prior", 8.3), more: at("more_accurate", 12.6),
     week: at("week", 18.2), low: at("low", 21.2), small_move: at("small_move", 24.2), dont_need: at("dont_need", 26.7),
     obviously: at("obviously", 29.7), definitely: at("definitely", 31.0), second: at("second", 32.3)
   };
@@ -72,7 +72,7 @@
   var nameTag = chip(sA, "c6-name", "Pennycook, Cannon & Rand, 2018", 150, 108, -1);
   K.enter(tl, T.pennycook, nameTag, { from: "drop" });
   var tab = chip(G, "c6-tab", "false headlines", 1300, FR.y - 30, 1);
-  K.enter(tl, T.pennycook + 0.45, tab, { from: "drop" });
+  K.enter(tl, T.false_headlines, tab, { from: "drop" });   /* 2026-11-30 (QA S4): own cue on "false headlines", no longer before the word */
 
   /* beat 3: two cards slide out; A stays, takes one pip, slides out left; the frame is empty; A returns with pip 2 beside a new post B */
   var ringA1 = ringOf(A, S), pipA2 = pip2Of(A, S);

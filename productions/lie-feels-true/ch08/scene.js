@@ -134,18 +134,26 @@
 
   var CW = 338, CH = 189, CARD0 = { x: 165, y: 405 }, N0 = [CARD0.x + CW + 30, CARD0.y + CH / 2];
   var LX = 960, UY = 262, LY = 520;                               /* later cards: left edge, upper top, lower top */
-  function glowAt(cx, cy) { var g = mk("div", "c8-glow", sB.el); g.setAttribute("data-layout-ignore", ""); px(g, { left: cx - 340, top: cy - 230 }); return g; }
-  function node(x, y) { var n = K.obj(sB, "c8-node", { x: x - 12, y: y - 12, w: 24, h: 24 }); return n; }
+  /* 2026-11-30 (QA S7): the opening group (first card, its node, glow and "Accurate?" tag) sits in a wrapper that shows it 1.3x,
+     card centred at (620, 520), until `later`; the wrapper then eases to identity so the card arrives at CARD0 and the lanes grow
+     from its node without a jump. "you" stands larger (scale 1.0, feet x 1150) at the group's right and fades at `later` as before.
+     Opening group now spans about x 348 to 1240 (centre about 794), clear of the name tags (y 110 to 262). */
+  var OPEN = { s: 1.3, x: 186, y: -129 };
+  var grp = K.obj(sB, "c8-open", { x: 0, y: 0, w: 1920, h: 1080, show: true });
+  grp.el.setAttribute("data-layout-allow-overflow", "");
+  gsap.set(grp.el, { transformOrigin: "0px 0px", x: OPEN.x, y: OPEN.y, scale: OPEN.s });
+  function glowAt(cx, cy, par) { var g = mk("div", "c8-glow", (par || sB).el); g.setAttribute("data-layout-ignore", ""); px(g, { left: cx - 340, top: cy - 230 }); return g; }
+  function node(x, y, par) { var n = K.obj(par || sB, "c8-node", { x: x - 12, y: y - 12, w: 24, h: 24 }); return n; }
 
-  var gl0 = glowAt(CARD0.x + CW / 2, CARD0.y + CH / 2);
+  var gl0 = glowAt(CARD0.x + CW / 2, CARD0.y + CH / 2, grp);
   var glU = glowAt(LX + CW / 2, UY + CH / 2), glL = glowAt(LX + CW / 2, LY + CH / 2);
-  var card0 = EP.studyCard(sB, { x: CARD0.x, y: CARD0.y, w: CW, h: CH, outline: "solid", seed: 13, pips: 0 });
-  var n0 = node(N0[0], N0[1]);
+  var card0 = EP.studyCard(grp, { x: CARD0.x, y: CARD0.y, w: CW, h: CH, outline: "solid", seed: 13, pips: 0 });
+  var n0 = node(N0[0], N0[1], grp);
   card0["in"](tl, tX + 1.1, { from: "drop" });
   K.fadeIn(tl, tX + 1.3, n0.el, { dur: 0.4, y: 0 });
 
   /* beat 9: "you" beside the card, a bubble holding only "?" */
-  var you2 = EP.person(sB, { x: 800, y: 840, scale: 0.78, look: 1, pose: "stand", face: "curious", flip: true, id: "you8b" });
+  var you2 = EP.person(sB, { x: 1150, y: 845, scale: 1.0, look: 1, pose: "stand", face: "curious", flip: true, id: "you8b" });
   K.enter(tl, T.early - 0.4, you2, { from: "fade", dur: 0.4 });
   you2.glance(tl, T.early - 0.2, "left");
   var qb = you2.say(tl, T.early + 0.1, "?", { keep: true, size: 72 });
@@ -159,7 +167,7 @@
   /* beat 11: the bubble is replaced by a question tag clipped to the card */
   qb.out(tl, T.accurate_tag);
   var TQ = { x: CARD0.x - 40, y: CARD0.y - 40 };
-  var tagQ = chip(sB, "c8-q", "Accurate?", TQ.x, TQ.y, -3, 260, 68);
+  var tagQ = chip(grp, "c8-q", "Accurate?", TQ.x, TQ.y, -3, 260, 68);
   tagQ.el.appendChild((function () {
     var s = sv("svg", { "class": "c8-clip", width: 24, height: 50, viewBox: "0 0 24 50" });
     sv("path", { d: "M5 38 V10 a7 7 0 0 1 14 0 V40 a10 10 0 0 1 -20 0 V12", fill: "none", stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round", transform: "translate(2 0)" }, s);
@@ -173,12 +181,13 @@
 
   /* beat 13: two lanes to the right; two different solid cards; pip 2 and the same glow on both; rails level */
   K.fadeOut(tl, T.later, you2.el, { dur: 0.4 });
+  ft(tl, grp.el, { x: OPEN.x, y: OPEN.y, scale: OPEN.s }, { x: 0, y: 0, scale: 1, duration: 0.7, ease: "power2.inOut" }, T.later);   /* S7: into the lane layout */
   var UC = UY + CH / 2, LC = LY + CH / 2;
   function lane(yc) { return "M" + N0[0] + " " + N0[1] + " C" + (N0[0] + 150) + " " + N0[1] + " " + (LX - 170) + " " + yc + " " + (LX - 24) + " " + yc; }
   var laneU = K.ink(sB, lane(UC), { stroke: 5 });
   var laneL = K.ink(sB, lane(LC), { stroke: 5 });
-  laneU.draw(tl, T.later + 0.25, { dur: 0.9 });
-  laneL.draw(tl, T.later + 0.25, { dur: 0.9 });
+  laneU.draw(tl, T.later + 0.65, { dur: 0.75 });                  /* S7: lanes start once the first card has settled at CARD0 */
+  laneL.draw(tl, T.later + 0.65, { dur: 0.75 });
   var nU = node(LX - 24, UC), nL = node(LX - 24, LC);
   K.fadeIn(tl, T.later + 1.0, [nU.el, nL.el], { dur: 0.3, y: 0 });
   var cardU = EP.studyCard(sB, { x: LX, y: UY, w: CW, h: CH, outline: "solid", seed: 23, pips: 1 });
@@ -213,7 +222,8 @@
 
   /* beat 18: name tags, lanes and rails fade; the "Accurate?" tag grows to a question card at centre; "you" returns with the book */
   var gone = [tagName.el, tagSub.el, card0.el, n0.el, gl0, laneU.el, laneL.el, nU.el, nL.el, cardU.el, cardL.el, glU, glL, rU.el, rL.el, lbNo.el, lbRem.el, lbHad.el, lbLack.el];
-  K.fadeOut(tl, T.question, gone, { dur: 0.6 });
+  /* 2026-11-30 (QA S3): the fade starts 0.6 s before "A question can help" and is complete 0.1 s before it (name tags leave before advice) */
+  K.fadeOut(tl, T.question - 0.6, gone, { dur: 0.5 });
   var QC = [960, 300];
   K.move(tl, T.question + 0.15, tagQ, { dx: QC[0] - (TQ.x + 130), dy: QC[1] - (TQ.y + 34), scale: 2.9, rot: 0, dur: 0.9, ease: "power3.inOut" });
   var you3 = EP.person(sB, { x: 600, y: 845, scale: 0.85, look: 1, pose: "stand", face: "neutral", id: "you8b2" });

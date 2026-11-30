@@ -2,6 +2,7 @@
 window.CUES={
  "headlines": 1.948,
  "pennycook": 4.533,
+ "false_headlines": 5.868,
  "prior": 9.008,
  "more_accurate": 12.668,
  "week": 17.538,
@@ -12,6 +13,6 @@ window.CUES={
  "definitely": 29.138,
  "second": 30.908
 };
-window.CUE_WORDS={"headlines":[1.948,2.378,2.683,2.988],"pennycook":[4.533,4.803,5.688,5.868],"prior":[9.008,9.228,9.508,10.258],"more_accurate":[12.668,13.068,13.283,13.603],"week":[17.538,17.868,18.013,18.428],"low":[20.268,20.668,21.148,21.493],"small_move":[23.388,23.548,23.983,24.268],"dont_need":[25.098,25.468,25.788,26.028],"obviously":[27.468,28.268],"definitely":[29.138,29.758],"second":[30.908,31.058,31.468,31.823]};
+window.CUE_WORDS={"headlines":[1.948,2.378,2.683,2.988],"pennycook":[4.533,4.803,5.688,5.868],"false_headlines":[5.868,6.188],"prior":[9.008,9.228,9.508,10.258],"more_accurate":[12.668,13.068,13.283,13.603],"week":[17.538,17.868,18.013,18.428],"low":[20.268,20.668,21.148,21.493],"small_move":[23.388,23.548,23.983,24.268],"dont_need":[25.098,25.468,25.788,26.028],"obviously":[27.468,28.268],"definitely":[29.138,29.758],"second":[30.908,31.058,31.468,31.823]};
 window.PARAS={"P13":[0.503,32.963]};
 window.CH={"id":"ch06","paragraphs":["P13"],"start":211.27,"end":244.73,"dur":33.467,"fps":30,"frames":1004,"provisional":false,"timing":"transcript.aligned.json"};

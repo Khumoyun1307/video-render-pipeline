@@ -152,15 +152,27 @@
   rail7.draw(tl, T.today + 0.7, { dur: 0.7 });
   rail7.to(tl, T.today_label - 0.5, 0.62, { dur: 0.5 });                             /* one small step right of the middle */
   var lbToday = K.write(tl, T.today_label, sC, "today", { x: 690, y: 765, size: 44, color: "cream" });
-  K.fadeOut(tl, T.tomorrow - 0.1, lbToday.el, { dur: 0.3 });
-  K.write(tl, T.tomorrow + 0.1, sC, "tomorrow", { x: 690, y: 765, size: 44, color: "cream" });
+  /* 2026-11-30 (QA S5): cue on "decide tomorrow"; "today" leaves on "decide", "tomorrow" writes on its word (42.79 s) */
+  K.fadeOut(tl, T.tomorrow, lbToday.el, { dur: 0.3 });
+  K.write(tl, T.tomorrow + 0.25, sC, "tomorrow", { x: 690, y: 765, size: 44, color: "cream" });
 
   /* beat 17: the first evidence of the video lands */
   var chit = EP.evidenceChit(sC, { x: 1790, y: 230, glyph: "magnifier" });
   var tLand = col.fill(tl, T.good_evidence, 0, chit);
   rail7.to(tl, T.good_evidence + 0.35, 0.04, { dur: 0.5 });
-  post.cross(tl, T.good_evidence + 0.55);
-  K.write(tl, T.good_evidence + 0.8, sC, "wrong", { x: 1160, y: 300, size: 56, color: "cream" });
+  /* 2026-11-30 (QA S2): order chit, cross, label kept, but faster so the finished frame holds about 0.8 s before the out-fade:
+     cross from +0.25 s (two strokes of 0.13 s; same geometry as EP.post.cross, drawn here because that one takes 0.6 s),
+     "wrong" from +0.40 s over 0.3 s; everything complete about 0.75 s after the cue. */
+  (function () {
+    var w = 360 * 2.0, h = 240 * 2.0, f1 = function (v) { return (Math.round(v * 10) / 10).toString(); };
+    var cs = sv("svg", { "class": "k-svg", width: w, height: h, viewBox: "0 0 " + w + " " + h }, post.el);
+    cs.style.left = "0px"; cs.style.top = "0px";
+    var a = K.drawable(sv("path", { d: "M" + f1(w * 0.12) + " " + f1(h * 0.18) + " L" + f1(w * 0.88) + " " + f1(h * 0.86), stroke: INK, "stroke-width": 8, "stroke-linecap": "round" }, cs));
+    var b = K.drawable(sv("path", { d: "M" + f1(w * 0.86) + " " + f1(h * 0.16) + " L" + f1(w * 0.14) + " " + f1(h * 0.88), stroke: INK, "stroke-width": 8, "stroke-linecap": "round" }, cs));
+    K.draw(tl, T.good_evidence + 0.25, a, { dur: 0.13 });
+    K.draw(tl, T.good_evidence + 0.38, b, { dur: 0.13 });
+  })();
+  K.write(tl, T.good_evidence + 0.40, sC, "wrong", { x: 1160, y: 300, size: 56, color: "cream", dur: 0.3 });
 
   K.j0Out(tl, { hold: 2 / 30 });
   K.end();

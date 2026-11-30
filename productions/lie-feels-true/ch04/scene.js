@@ -12,7 +12,7 @@
     similar: at("similar", 21.3), fluency: at("fluency", 27.3), one_expl: at("one_expl", 28.6), smoothly: at("smoothly", 33.3),
     sounds_right: at("sounds_right", 36.3), weight: at("weight", 40.2),
     useful_clue: at("useful_clue", 44.7), street: at("street", 48.1), visited: at("visited", 51.5), direct_evidence: at("direct_evidence", 54.9),
-    invitations: at("invitations", 60.1), copied: at("copied", 61.8), three_enc: at("three_enc", 63.9), mistake: at("mistake", 68.2)
+    invitations: at("invitations", 60.1), copied: at("copied", 61.8), three_enc: at("three_enc", 63.9), mistake: at("mistake", 66.8), same_mistake: at("same_mistake", 68.2)
   };
   var CHALK = "#e9e4d8";
 
@@ -210,11 +210,13 @@
   var lbThree = K.write(tl, T.three_enc + 0.4, sMap, "three encounters", { x: 130, y: 400, size: 48, color: "accent", ink: true, dur: 1.1 });
   lbThree.el.classList.add("ch4-patch");
 
-  /* beat 22: the same mistake; the threads brighten together; "you" shrugs */
+  /* beat 22: the same mistake; the threads brighten together; "you" shrugs.
+     2026-11-30 (QA S1): label and threads keyed on "All three trace back" so the payoff reads about 1.6 s before the out-fade;
+     the shrug stays on "the same mistake" (cue same_mistake). */
   var lbSame = K.write(tl, T.mistake, sMap, "the same mistake", { x: 900, y: 440, size: 48, dur: 0.5 });
   lbSame.el.classList.add("ch4-patch");
   ths.forEach(function (th) { th.pulse(tl, T.mistake + 0.15); });
-  you3.pose(tl, T.mistake + 0.1, "shrug", { dur: 0.4 });
+  you3.pose(tl, T.same_mistake + 0.1, "shrug", { dur: 0.4 });
 
   K.j0Out(tl, { hold: 2 / 30 });
   K.end();

@@ -9,7 +9,7 @@
   var T = {
     planet_q: at("planet_q", 1.2), atmosphere: at("atmosphere", 6.1), atmo_word: at("atmo_word", 7.2),
     twice: at("twice", 8.3), quickly: at("quickly", 13.3), to_mind: at("to_mind", 15.2),
-    thinking: at("thinking", 17.7), finish: at("finish", 20.6), where: at("where", 22.1), what_knew: at("what_knew", 24.0)
+    thinking: at("thinking", 17.7), heard: at("heard", 19.3), finish: at("finish", 20.6), where: at("where", 22.1), what_knew: at("what_knew", 24.0)
   };
 
   /* =========================== 9A: the return =========================== */
@@ -70,6 +70,10 @@
 
   /* beat 6: the thought bubble, accent outline, rises as "catch yourself thinking" is said */
   var th = you.think(tl, T.thinking + 0.1, "I’ve heard that before", { outline: "accent", keep: true, size: 52, ink: true, w: 630, h: 112 });
+  /* 2026-11-30 (QA S6): the bubble rises on "thinking" (empty), its words write on with the spoken quote: start 0.2 s before "heard"
+     (after "I’ve" has begun), 0.9 s left-to-right reveal, complete before "before" ends. Done long before H4, which stays a still hold. */
+  gsap.set(th.text, { clipPath: "inset(-30% 101% -30% -3%)" });
+  K.write(tl, T.heard - 0.2, th.text, { dur: 0.9 });
   var bx = th.x + th.w, by = th.y + th.h * 0.5;
 
   /* beat 7: "you" points right, an ink trail starts from the bubble and draws to the right */
