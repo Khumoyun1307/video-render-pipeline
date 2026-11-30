@@ -1,0 +1,13 @@
+/* ch05 - styles that belong to this chapter only. */
+/* name tag: Gelasio 36 px ink on a cream chip (never accent) */
+.ch5-name{position:absolute;opacity:0;font-family:"Geo",serif;font-weight:700;font-size:36px;line-height:1;color:var(--ink);white-space:nowrap;
+  background:linear-gradient(180deg,#f6f0e0 0%,#ebe2cb 100%);padding:11px 22px 13px;border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+/* Inter labels (34 px) on the felt (cream) and on the paper (ink) */
+.ch5-lab{position:absolute;opacity:0;font-family:"InterSB",sans-serif;font-weight:600;font-size:34px;line-height:1.1;color:var(--cream);white-space:nowrap}
+.ch5-lab.ch5-on-paper{color:var(--ink)}
+/* soft accent halo behind the study card (familiarity glow, drawn locally) */
+.ch5-glow{position:absolute;opacity:0;pointer-events:none;background:radial-gradient(closest-side,var(--accent) 0%,rgba(95,183,166,.5) 40%,rgba(95,183,166,0) 100%)}
+/* the two trays (ink outline on paper) */
+.ch5-tray{position:absolute;opacity:0;border:4px solid var(--ink2);border-radius:18px;background:rgba(28,37,64,.045);box-sizing:border-box}
+/* guide lines: thin dashed ink */
+.ch5-guide{position:absolute;opacity:0;height:0;border-top:3px dashed rgba(63,69,88,.55)}

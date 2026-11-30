@@ -1,0 +1,31 @@
+﻿/* Jizzakhiy Academy - shared characters (people.css). Load after kit.css. No animations here: everything moves on the timeline. */
+.k-person{position:absolute;opacity:0;pointer-events:none}
+.k-person > svg.k-person-svg,.k-overhead > svg.k-person-svg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 6px 9px rgba(0,0,0,.42))}
+.k-person.k-onpaper > svg.k-person-svg,.k-overhead.k-onpaper > svg.k-person-svg{filter:drop-shadow(0 5px 8px rgba(60,40,10,.20))}
+.k-person.k-noshadow > svg.k-person-svg{filter:none}
+.k-person .kp-floor{opacity:.9}
+.k-onpaper .kp-floor{opacity:.45}
+/* "unaware" variant: dashed outline, no paper fill (K.person({dashed:true})) */
+.kp-dashed .kp-tube-fill,.kp-dashed .kp-fill{opacity:0}
+.kp-dashed .kp-shape{fill:none !important;stroke-dasharray:var(--kp-da,9 7)}
+.kp-dashed .kp-tube-ink{stroke-width:var(--kp-lw) !important;stroke-dasharray:var(--kp-da,9 7)}
+.kp-dashed .kp-outline{stroke-dasharray:var(--kp-da,9 7)}
+.kp-dashed{--kp-dash:#f1e9d6}                      /* cream on the warm/dark grounds; ink on paper (onPaper:true) */
+.k-onpaper .kp-dashed{--kp-dash:#1c2540}
+.kp-dashed .kp-tube-ink,.kp-dashed .kp-shape,.kp-dashed .kp-outline,.kp-dashed .kp-ink{stroke:var(--kp-dash) !important}
+.kp-dashed .kp-eye,.kp-dashed .kp-mouth{opacity:.7;fill:var(--kp-dash);stroke:var(--kp-dash)}
+.kp-dashed .kp-chair,.kp-dashed .kp-floor{opacity:0 !important}
+
+.k-bubble{position:absolute;opacity:0;pointer-events:none}
+.k-bubble svg.k-bubble-svg{position:absolute;left:0;top:0;overflow:visible}
+.k-bubble .k-bubble-text{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;white-space:nowrap}
+.k-bubble .k-bt-letter{font-family:"Geo",serif;font-weight:700;padding-bottom:.04em}
+.k-bubble .k-bt-italic{font-style:italic;font-weight:400}
+.k-bubble .k-bt-hand{font-family:"Hand",sans-serif;-webkit-text-stroke:.02em currentColor}
+
+.k-table,.k-chairprop,.k-easel,.k-menuboard,.k-doorway,.k-stickynote,.k-token,.k-overhead{position:absolute}
+svg.k-prop-svg{position:absolute;left:0;top:0;overflow:visible}
+.k-table > svg,.k-chairprop > svg,.k-easel > svg,.k-menuboard > svg,.k-doorway > svg,.k-stickynote > svg{filter:drop-shadow(0 6px 9px rgba(0,0,0,.35))}
+.k-onpaper > svg.k-prop-svg{filter:drop-shadow(0 5px 8px rgba(60,40,10,.18))}
+.k-easel-card{position:absolute;display:flex;align-items:center;justify-content:center}
+.k-sticky-text{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Hand",sans-serif;color:#1c2540;line-height:1.05;-webkit-text-stroke:.02em currentColor}

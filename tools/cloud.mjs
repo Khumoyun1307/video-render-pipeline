@@ -10,7 +10,8 @@
 //   node tools/cloud.mjs join    <production> [--audio narration.wav] [--out final.mp4]
 //        no GitHub: join the parts already in out/<production>/parts/ again (for example with a new narration)
 //
-// The narration never leaves this computer: it is added here, after the download, as AAC 192 kbps.
+// The narration never leaves this computer: it is added here, after the download, as AAC 256 kbps
+// (192 kbps put short error bursts into a mono narration; compare the final sound with the master before release).
 // Parts are kept in out/<production>/parts/, so a later --only run replaces just the re-rendered chapters.
 // After a successful download the artifacts are deleted from GitHub (the repository is public).
 import fs from "node:fs";
@@ -136,7 +137,7 @@ function join() {
 
   if (args.audio) {
     const audio = path.resolve(args.audio), aDur = mediaDuration(audio), diff = want - aDur;
-    ff(["-i", picture, "-i", audio, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", out]);
+    ff(["-i", picture, "-i", audio, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", out]);
     const fv = videoInfo(out);
     if (fv.frames !== total || Math.abs(fv.duration - Math.max(want, aDur)) > 0.1) die("the final file has " + fv.frames + " frames and lasts " + fv.duration.toFixed(3) + " s: expected " + total + " frames, " + want.toFixed(3) + " s");
     console.log("narration: " + aDur.toFixed(3) + " s, picture minus narration = " + (diff * 1000).toFixed(0) + " ms");

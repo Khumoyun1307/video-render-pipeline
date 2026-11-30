@@ -1,0 +1,13 @@
+/* ch02 - styles that belong to this chapter only. Fonts: only "Geo", "Hand", "InterSB" (kit names). */
+.c2-mini{box-sizing:border-box;border:2.5px dashed var(--ink);border-radius:8px}
+.c2-grp{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0}
+.c2-tab{position:absolute;opacity:0;font-family:"InterSB",sans-serif;font-weight:600;font-size:36px;line-height:1.2;color:var(--cream);
+  background:var(--ink);border:2px solid var(--cream2);border-bottom:none;border-radius:10px 10px 0 0;padding:6px 22px 4px;white-space:nowrap;
+  box-shadow:0 8px 16px rgba(0,0,0,.35)}
+.c2-tag{position:absolute;opacity:0;font-family:"Geo",serif;font-size:36px;line-height:1.2;color:var(--ink);padding:14px 30px 12px;white-space:nowrap;
+  border-radius:6px;text-align:center}
+.c2-legtxt{position:absolute;font-family:"InterSB",sans-serif;font-weight:600;font-size:32px;line-height:1.2;color:var(--ink2);white-space:nowrap;opacity:0}
+.c2-tab{font-size:44px}
+.c2-legtxt{font-size:40px}
+.ep-railend{font-size:40px}
+.ep-note{font-size:36px}

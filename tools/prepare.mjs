@@ -2,6 +2,7 @@
 // Makes a project folder complete before `hyperframes check` or `render` (HyperFrames only serves files
 // inside the project folder):
 //   1. copies productions/<production>/kit/ into <project>/assets/kit/   (generated copy, never committed)
+//      and, when the production has one, productions/<production>/ep/ into <project>/assets/ep/
 //   2. fetches the files listed under "vendor" in pipeline.json from npm at the pinned version, for example
 //      { "npm": "gsap@3.14.2", "file": "dist/gsap.min.js", "to": "assets/kit/gsap.min.js" }
 //      so third-party code is not redistributed from this repository.
@@ -38,6 +39,7 @@ function vendorFile(v) {
 }
 
 const kit = path.join(dir, "kit");
+const epDir = path.join(dir, "ep");
 for (const project of projects) {
   const pdir = path.join(dir, project);
   if (!fs.existsSync(path.join(pdir, "index.html"))) die("productions/" + name + "/" + project + "/index.html is missing");
@@ -45,6 +47,13 @@ for (const project of projects) {
     const dest = path.join(pdir, "assets", "kit");
     fs.rmSync(dest, { recursive: true, force: true });
     fs.cpSync(kit, dest, { recursive: true });
+  }
+  // episode library: assets/ep (generated copy). Only a production that has an ep/ folder gets one,
+  // so productions whose pages never load assets/ep are left exactly as they were.
+  if (fs.existsSync(epDir)) {
+    const epDest = path.join(pdir, "assets", "ep");
+    fs.rmSync(epDest, { recursive: true, force: true });
+    fs.cpSync(epDir, epDest, { recursive: true });
   }
   for (const v of cfg.vendor) {
     const to = path.join(pdir, v.to);

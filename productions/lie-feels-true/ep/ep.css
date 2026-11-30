@@ -1,0 +1,74 @@
+/* EPISODE STYLESHEET (ep.css) - EP1 "Why a Lie Starts to Feel True". Owner: Truth Episode Producer.
+   Loaded after kit.css and before scene.css in every chapter (synced copy in assets/ep/; never edit the copies).
+
+   THE ACCENT ("echo teal") has ONE meaning in this episode: encounters and the feeling of familiarity
+   (pips, their rings, the familiarity glow, "another encounter" / "three encounters", the thought bubble of "I've heard that before").
+   It is always paired with a shape (the pip circle sending a ring), a position (halo behind a card or round a head) or those words.
+   Never on correct answers, evidence, rating markers, name tags, arrows, notes. Set here only. */
+:root { --accent:#5fb7a6; --accent-ink:#23695e; --accent-on:#0f2a25; }
+
+/* ---------- the hero sentence card (EP.sentenceCard) : one size everywhere, 800 x 480 ---------- */
+.ep-sc{position:absolute;opacity:0}
+.ep-sc-glow{position:absolute;left:-300px;top:-260px;width:1400px;height:1000px;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side,var(--accent) 0%,rgba(95,183,166,.55) 38%,rgba(95,183,166,0) 100%)}
+.ep-sc-tilt{position:absolute;left:0;top:0;width:800px;height:560px}
+.ep-sc-card{left:0;top:0;width:800px;height:480px;border-radius:10px}
+.ep-sc-head{position:absolute;left:56px;top:34px;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.2;color:var(--ink);white-space:nowrap;letter-spacing:.01em}
+.ep-sc-rule{position:absolute;left:56px;top:98px;width:688px;height:3px;background:var(--ink);opacity:.55;border-radius:2px}
+.ep-sc-body{position:absolute;left:56px;top:196px;width:700px;font-family:"Geo",serif;font-size:52px;line-height:64px;color:var(--ink);white-space:nowrap}
+.ep-sc-merc{position:relative;display:inline-block}
+.ep-sc-strike{position:absolute;left:-4%;top:52%;width:108%;height:6px;background:var(--ink);border-radius:3px;display:block}
+.ep-sc-venus{transform:rotate(-3deg)}
+.ep-sc-boxes{position:absolute;left:56px;top:396px;height:48px;width:700px}
+.ep-sc-item{position:absolute;top:0;height:48px;display:flex;align-items:center;gap:16px;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1;color:var(--ink);white-space:nowrap}
+.ep-sc-box{position:relative;width:44px;height:44px;border:2px solid var(--ink);border-radius:5px;flex:none}
+.ep-sc-check{position:absolute;left:-6px;top:-22px;overflow:visible}
+.ep-sc-pips{position:absolute;left:24px;top:500px;width:800px;height:60px}
+.ep-sc-pipshead{position:absolute;left:0;top:4px;font-family:"Hand",sans-serif;font-size:44px;line-height:1;color:var(--accent);white-space:nowrap;-webkit-text-stroke:.8px currentColor}
+.ep-sc-pips .ep-pip,.ep-sc-pips .ep-pip-ring,.ep-sc-pips .ep-pip-ghost{top:4px;width:52px;height:52px}
+.ep-pip{position:absolute;top:4px;width:36px;height:36px;border-radius:50%;background:var(--accent);opacity:0}
+.ep-pip-ring{position:absolute;top:4px;width:36px;height:36px;border-radius:50%;border:3px solid var(--accent);opacity:0}
+.ep-pip-ghost{position:absolute;top:4px;width:36px;height:36px;border-radius:50%;border:3px dashed var(--accent);opacity:0}
+.ep-sc-trace{position:absolute;left:52px;top:362px;overflow:visible}
+
+/* ---------- evidence column (EP.evidenceColumn): squares = evidence, never accent ---------- */
+.ep-ev{border-radius:8px}
+.ep-ev-head{position:absolute;left:0;right:0;top:18px;text-align:center;font-family:"Hand",sans-serif;font-size:40px;line-height:1;color:var(--ink);white-space:nowrap;-webkit-text-stroke:.8px currentColor}
+.ep-ev-slot{position:absolute;left:50px;width:140px;height:140px;border:2px solid rgba(28,37,64,.6);border-radius:6px}
+.ep-ev-glyph{position:absolute;left:0;top:0;overflow:visible;opacity:0}
+.ep-chit{position:absolute;opacity:0;width:120px;height:120px;border-radius:6px;
+  background:linear-gradient(180deg,#f6f0e0 0%,#ebe2cb 100%);box-shadow:0 10px 22px rgba(0,0,0,.35),0 0 0 2px rgba(28,37,64,.55) inset}
+
+/* ---------- planet sketch (EP.planets) ---------- */
+.ep-pl{position:absolute;opacity:0}
+.ep-pl-label{position:absolute;font-family:"Hand",sans-serif;font-size:48px;line-height:1;color:var(--cream);white-space:nowrap;-webkit-text-stroke:.8px currentColor;transform:translateX(-50%)}
+
+/* ---------- generic pieces ---------- */
+.ep-paper{position:absolute;opacity:0;border-radius:8px;background:linear-gradient(180deg,#f2ead7 0%,#e7ddc5 100%);box-shadow:0 14px 30px rgba(0,0,0,.42)}
+.ep-paper.ep-dashed{background:linear-gradient(180deg,#efe7d3 0%,#e6dcc4 100%);box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.ep-bar{position:absolute;height:12px;border-radius:6px;background:rgba(28,37,64,.32)}
+.ep-tag{position:absolute;font-family:"InterSB",sans-serif;font-weight:600;font-size:32px;line-height:1.15;color:var(--ink);white-space:nowrap}
+.ep-note{position:absolute;opacity:0;font-family:"InterSB",sans-serif;font-weight:600;font-size:32px;line-height:1.2;letter-spacing:.02em;color:var(--cream2);white-space:nowrap}
+.k-ink .ep-note,.ep-note.ep-on-paper{color:var(--ink2)}
+.ep-marker{position:absolute;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:22px solid var(--ink)}
+.ep-railend{position:absolute;font-family:"InterSB",sans-serif;font-weight:600;font-size:34px;line-height:1.2;white-space:nowrap;opacity:0}
+
+/* ---------- stand-in person (only while the shared characters are not integrated) ---------- */
+.ep-standin{position:absolute;opacity:0;overflow:visible}
+
+/* ---------- card back (ch02 door) ---------- */
+.ep-sc-back{display:flex;align-items:center;justify-content:center}
+.ep-sc-backtext{font-family:"Geo",serif;font-weight:700;font-size:120px;line-height:1;color:var(--ink)}
+/* ---------- menu board (ch04A) ---------- */
+.ep-menu{position:absolute;opacity:0}
+.ep-slate{position:absolute;inset:0;border-radius:10px;background:radial-gradient(900px 500px at 40% 30%,#3a403c 0%,#2a2f2c 70%);
+  box-shadow:0 0 0 12px #6e5a42,0 0 0 15px #4a3b2b,0 26px 50px rgba(0,0,0,.55)}
+.ep-menu-glow{position:absolute;opacity:0;pointer-events:none;border-radius:40px;background:radial-gradient(closest-side,var(--accent),rgba(95,183,166,0))}
+/* ---------- balance (ch04B) ---------- */
+.ep-bal{position:absolute;opacity:0}
+.ep-bal-disc{position:absolute;width:68px;height:68px;border-radius:50%;background:var(--accent);opacity:0;box-shadow:0 0 30px rgba(95,183,166,.6)}
+.ep-bal-sq{position:absolute;width:68px;height:68px;border:4px dashed var(--cream2);border-radius:6px;opacity:0}
+/* ---------- street map, stack (ch04C, ch07A) ---------- */
+.ep-map{position:absolute}
+.ep-stack{position:absolute}
+.ep-sheet{box-shadow:0 4px 10px rgba(0,0,0,.25)}

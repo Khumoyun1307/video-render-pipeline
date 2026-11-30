@@ -3,6 +3,7 @@
 // Copies ONLY the render inputs of a production into productions/<name>/ and leaves everything else
 // (narration, script, storyboard, timing, cue phrases, manifests, renders) where it is:
 //   kit\kit.css, kit\*.js (not gsap), kit\fonts\*.woff2 + OFL-*.txt, kit\img\**
+//   ep\**  (the production's own episode library: .js, .css, images, open fonts with OFL-*.txt), if there is one
 //   chNN\index.html, hyperframes.json, scene.js, scene.css, cues.js, assets\img\**
 // Then writes pipeline.json (if there is none) and runs the guard over the result.
 // The source folder is only read. Re-running replaces the copies.
@@ -40,6 +41,22 @@ if (fs.existsSync(kit)) {
     else skipped.push("kit/fonts/" + f + "  (only open-licence .woff2 fonts go to GitHub; change kit.css to an open font)");
   }
   copyTree(path.join(kit, "img"), path.join(dest, "kit", "img"));
+}
+
+// ---- episode library (ep/: ep.js, ep.css, images, open fonts) ----
+const epSrc = path.join(src, "ep");
+fs.rmSync(path.join(dest, "ep"), { recursive: true, force: true });
+if (fs.existsSync(epSrc)) {
+  const OK = /\.(js|css|png|jpe?g|webp|gif|svg|woff2)$|^OFL-.*\.txt$/i;
+  const walkEp = (from, to) => {
+    for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+      const x = path.join(from, e.name), y = path.join(to, e.name);
+      if (e.isDirectory()) walkEp(x, y);
+      else if (OK.test(e.name)) copy(x, y);
+      else skipped.push("ep/" + path.relative(epSrc, x).split(path.sep).join("/") + "  (only .js .css images and open-licence .woff2 go to GitHub)");
+    }
+  };
+  walkEp(epSrc, path.join(dest, "ep"));
 }
 
 // ---- projects ----

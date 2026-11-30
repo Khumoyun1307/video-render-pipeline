@@ -1,0 +1,9 @@
+/* ch03 - styles that belong to this chapter only. Fonts: only "Geo", "Hand", "InterSB" (kit names). */
+.c3-flip{position:absolute;left:0;top:0;width:220px;height:130px}
+.c3-back{position:absolute;left:0;top:0;width:220px;height:130px;box-sizing:border-box;border-radius:8px;border:3.5px solid var(--ink);
+  background:linear-gradient(180deg,#f2ead7 0%,#e7ddc5 100%);box-shadow:0 14px 30px rgba(0,0,0,.42);opacity:0}
+.c3-back .ep-pip{top:47px;width:36px;height:36px}
+.c3-glow{position:absolute;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side,var(--accent) 0%,rgba(95,183,166,.55) 38%,rgba(95,183,166,0) 100%)}
+#c3kin .k-rep{bottom:132%}
+.ep-note{font-size:36px}

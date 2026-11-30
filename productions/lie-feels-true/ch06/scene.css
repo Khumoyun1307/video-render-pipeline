@@ -1,0 +1,11 @@
+/* ch06 - styles that belong to this chapter only. Use the kit's variables (var(--accent), var(--cream), var(--ink) ...).
+   Fonts: only "Geo" (Gelasio, open), "Hand" (Kalam Light), "InterSB" (Inter SemiBold) with a generic fallback (serif / sans-serif).
+   Never name a system font here (any face that is not loaded from assets/kit/fonts). Labels at least 32 px, essential text at least 36 px. */
+
+/* name tag: typeset, Gelasio 36 px ink on a cream chip (local; the library has no name tag) */
+.c6-name{padding:7px 22px 8px;font-family:"Geo",serif;font-weight:700;font-size:36px;line-height:1.15;color:var(--ink);white-space:nowrap;border-radius:8px}
+/* small tag clipped to the frame's top edge, Inter 34 px */
+.c6-tab{padding:6px 18px 8px;font-family:"InterSB",sans-serif;font-weight:600;font-size:44px;line-height:1.2;color:var(--ink);white-space:nowrap;border-radius:8px}
+/* scale-end labels: 36 px */
+.ep-railend{font-size:44px}
+.ep-note{font-size:40px}

@@ -1,0 +1,8 @@
+/* ch04 - styles that belong to this chapter only. */
+/* the "one explanation" tag: a small cream chip clipped to the label (Inter 34 px, ink on cream; never accent) */
+.ch4-tag{position:absolute;opacity:0;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1;color:var(--ink);
+  background:linear-gradient(180deg,#f6f0e0 0%,#ebe2cb 100%);padding:9px 18px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+/* paper-coloured patch behind a handwritten label that threads pass under (ink on paper) */
+.ch4-patch{background:rgba(239,230,210,.95);padding:4px 12px 6px;border-radius:8px}
+/* small round inset: the friend at the door, eye level */
+.ch4-inset{border-radius:50%;overflow:hidden;border:5px solid var(--ink);background:linear-gradient(180deg,#f6f0e0 0%,#e9dfc6 100%);box-shadow:0 8px 18px rgba(28,37,64,.28)}

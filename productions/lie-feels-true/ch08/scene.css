@@ -1,0 +1,23 @@
+/* ch08 - styles that belong to this chapter only. */
+/* name tag: typeset, Gelasio 36 px ink on a cream chip */
+.c8-name{padding:7px 22px 8px;font-family:"Geo",serif;font-weight:700;font-size:40px;line-height:1.15;color:var(--ink);white-space:nowrap;border-radius:8px}
+/* small tag under it, Inter 32 px */
+.c8-sub{padding:5px 18px 7px;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.2;color:var(--ink);white-space:nowrap;border-radius:8px}
+/* question tag: Inter SemiBold 36 px, clipped to the card, later grows to the question card */
+.c8-q{font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:68px;height:68px;width:260px;text-align:center;color:var(--ink);white-space:nowrap;border-radius:8px}
+.c8-clip{position:absolute;left:2px;top:-30px;overflow:visible}
+.c8-tick{position:absolute;overflow:visible}
+/* labels on the diagram ground (Inter 34 px, cream) */
+.c8-lab{font-family:"InterSB",sans-serif;font-weight:600;font-size:44px;line-height:1.2;color:var(--cream);white-space:nowrap}
+/* a plain ink dot on the source document (never accent) and the small pulse dots running down the threads */
+.c8-dot{border-radius:50%;background:var(--ink)}
+.c8-run{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--ink);opacity:0}
+/* nodes of the lanes: cream */
+.c8-node{border-radius:50%;background:var(--cream)}
+/* the familiarity glow, drawn locally, identical on both lane cards (same recipe as the hero card's glow) */
+.c8-glow{position:absolute;width:680px;height:460px;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side,var(--accent) 0%,rgba(95,183,166,.55) 38%,rgba(95,183,166,0) 100%)}
+/* cream bloom behind the glowing chit on paper (never accent) */
+.c8-halo{position:absolute;width:380px;height:380px;opacity:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,252,240,.98) 0%,rgba(255,251,236,.75) 45%,rgba(255,250,235,0) 100%)}
+.c8-rail .ep-note{font-size:36px}
