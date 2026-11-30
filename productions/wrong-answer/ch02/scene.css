@@ -1,0 +1,7 @@
+/* ch02 - styles of this chapter only. */
+.ch2-paper{background:radial-gradient(1300px 900px at 30% 22%,rgba(255,250,235,.6),rgba(255,250,235,0) 70%),linear-gradient(180deg,#efe6d2 0%,#e8dec6 100%)}
+.ch2-blank{border-radius:10px;background:#f6f0e2;outline:3px solid rgba(28,37,64,.70);outline-offset:-3px}
+.ch2-back{border-radius:10px;background:repeating-linear-gradient(135deg,#d9cdb1 0 10px,#e9dfc6 10px 20px);outline:3px solid rgba(28,37,64,.80);outline-offset:-3px}
+.ch2-pool{border-radius:50%;background:radial-gradient(closest-side,rgba(255,253,244,.95),rgba(255,253,244,.55) 60%,rgba(255,253,244,0))}
+.ch2-plan{border-radius:4px;background:linear-gradient(180deg,#f4ecd9 0%,#ebe1c9 100%);box-shadow:0 10px 16px -6px rgba(0,0,0,.6)}
+.ch2-count{font-family:"Geo",serif;font-weight:700;font-size:40px;line-height:46px;color:#f1e9d6;text-align:center;white-space:nowrap}

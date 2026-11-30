@@ -1,0 +1,14 @@
+/* ch05 - styles that belong to this chapter only. Fonts only "Geo", "Hand", "InterSB". */
+#nc5 .k-name-name{font-size:54px;line-height:1.06}
+#nc5 .k-name-role{font-size:40px}
+
+/* 5A: small copies of the group's C letters (plain cream letters, never the accent) */
+.c5-letter{position:absolute;width:44px;height:50px;text-align:center;font-family:"Geo",serif;font-weight:700;font-size:44px;line-height:50px;color:#f1e9d6}
+
+/* 5B: plain ink letters that cross the wall are the library's .ep-plain-letter; this just fixes their box */
+.c5-pl{position:absolute;width:56px;height:72px;text-align:center;font-family:"Geo",serif;font-weight:700;font-size:72px;line-height:72px;color:#1c2540}
+
+/* 5C: the frozen tableau */
+.c5-fold{position:absolute;width:3px;background:rgba(28,37,64,.25)}
+.c5-dot{position:absolute;border-radius:50%;background:#3f4558}
+.c5-head{position:absolute;text-align:center;white-space:nowrap}

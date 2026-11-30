@@ -1,0 +1,74 @@
+/* EPISODE STYLESHEET (ep.css) - EP2 "Would You Say the Wrong Answer If Everyone Else Did?"
+   Owner: Conformity Episode Producer. Loaded after kit.css and before scene.css in every chapter.
+   1. The ONE accent of this episode. Meaning: SAID ALOUD. It is used only by speech bubbles (fill, or the outline of the empty
+      "your turn" bubble). Never for highlights, guides, the B reveal, chart fills, labels or written notes.
+        --accent      rose on dark/warm grounds          (letter on it: --accent-on, about 7.2:1)
+        --accent-ink  darker rose on cream paper          (cream letter #f6efe0 on it, about 4.9:1)
+   2. Styles of the objects in ep.js. Fonts only "Geo", "Hand", "InterSB"; labels >= 32 px, essential text >= 36 px. */
+:root { --accent:#e58fae; --accent-ink:#a93f66; --accent-on:#1d1a22; }
+
+/* ---------- the line card (hero object) ---------- */
+.ep-card{border-radius:10px;background:linear-gradient(180deg,#f4ecd9 0%,#ece2cb 100%);
+  box-shadow:0 22px 34px -14px rgba(0,0,0,.55),0 4px 8px -4px rgba(0,0,0,.35);transform-origin:0 0}
+.ep-card.ep-card-ink{background:#f6f0e2;box-shadow:0 10px 18px -10px rgba(60,40,10,.30);outline:3px solid rgba(28,37,64,.70);outline-offset:-3px}
+.ep-card.ep-card-ghost{box-shadow:none;background:transparent}
+.ep-card svg.ep-bars{position:absolute;left:0;top:0;shape-rendering:geometricPrecision;overflow:visible}
+.ep-card .ep-letter{position:absolute;width:120px;text-align:right;font-family:"Geo",serif;font-weight:700;font-size:64px;line-height:1;color:#1c2540}
+.ep-card.ep-card-token .ep-letter{display:none}
+
+/* small framing labels: Illustration / Schematic (32 px, never scaled) */
+.ep-label{position:absolute;opacity:0;font-family:"InterSB",sans-serif;font-weight:600;font-size:32px;line-height:1;letter-spacing:.06em;
+  color:#cdbfa3;white-space:nowrap}
+.ep-label.ep-on-paper{color:#3f4558}
+.ep-label.ep-on-card{color:#3f4558;opacity:0}
+.ep-label.ep-right{text-align:right}
+
+/* the year door */
+.ep-door{border-radius:12px;background:linear-gradient(180deg,#f4ecd9 0%,#e9dfc6 100%);box-shadow:0 22px 40px -14px rgba(0,0,0,.6)}
+.ep-door .ep-door-face{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-family:"Geo",serif;font-weight:700;color:#1c2540;line-height:1}
+.ep-door .ep-door-back{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:12px;
+  background:repeating-linear-gradient(135deg,#e6dbc1 0 14px,#ece2cb 14px 28px)}
+
+/* soft pool of light on a seat (never the accent) */
+.ep-pool{border-radius:50%;background:radial-gradient(closest-side,rgba(255,232,190,.30),rgba(255,232,190,.10) 60%,rgba(255,232,190,0))}
+
+/* ---------- the room: flat wall band and floor band (muted, lighter than the bare ground; the card and bubbles stay brightest) ---------- */
+.ep-wall{background:linear-gradient(180deg,#2c251f 0%,#342b24 100%);opacity:0}
+.ep-floor{background:linear-gradient(180deg,#43372c 0%,#3b3027 100%);border-top:5px solid #5a4a3b;opacity:0}
+.ep-wall.ep-paper{background:linear-gradient(180deg,#ece3cd 0%,#e6dcc4 100%)}
+.ep-floor.ep-paper{background:#dbcfb3;border-top:4px solid rgba(28,37,64,.45)}
+
+/* ---------- meeting table, calendar leaf, notes, panels ---------- */
+.ep-table{border-radius:50%;background:radial-gradient(ellipse at 45% 40%,#7a6049 0%,#654e3b 70%,#5a4534 100%);
+  border:5px solid #2a1f17;box-sizing:border-box;box-shadow:0 22px 40px -12px rgba(0,0,0,.6)}
+.ep-leaf{border-radius:8px;background:#f1e9d6;box-shadow:0 8px 14px -6px rgba(0,0,0,.5);overflow:hidden}
+.ep-leaf .ep-leaf-band{position:absolute;left:0;top:0;width:100%;height:24%;background:#59637c}
+.ep-note{border-radius:6px;box-shadow:0 10px 16px -8px rgba(0,0,0,.55)}
+.ep-note .ep-note-face{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#f4ecd9 0%,#ebe1c9 100%)}
+.ep-note .ep-note-back{position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(135deg,#ddd1b6 0 10px,#e6dcc3 10px 20px)}
+.ep-panel{border-radius:16px;background:linear-gradient(180deg,#2e261f 0%,#3a2f26 100%);border:3px solid rgba(205,191,163,.55);box-sizing:border-box;overflow:hidden}
+
+/* ---------- booth (ch05 5B), ink on paper ---------- */
+.ep-wall-part{background:repeating-linear-gradient(45deg,#1c2540 0 3px,transparent 3px 10px);border:3px solid #1c2540;box-sizing:border-box}
+.ep-abox{border:3px solid #1c2540;border-radius:4px;box-sizing:border-box;background:#f6f0e2}
+.ep-plain-letter{font-family:"Geo",serif;font-weight:700;font-size:56px;line-height:1;color:#1c2540;text-align:center}
+
+/* ---------- framed rooms (ch07 7C) ---------- */
+.ep-frame{border:5px solid rgba(241,233,214,1);border-radius:10px;box-sizing:border-box;background:#2a221c;box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+.ep-frame .ep-frame-dash{position:absolute;inset:-5px;border:5px dashed rgba(241,233,214,.9);border-radius:10px}
+.ep-smudge{border-radius:50%;background:radial-gradient(closest-side,rgba(196,184,160,.97),rgba(196,184,160,.75) 55%,rgba(196,184,160,0));filter:blur(6px)}
+
+/* ---------- split frame (ch03 3B) ---------- */
+.ep-split{background:linear-gradient(180deg,#f1e8d4 0%,#e9dfc8 100%);box-shadow:-18px 0 30px -12px rgba(0,0,0,.6)}
+.ep-split .ep-split-dim{position:absolute;inset:0;background:#1a1715;opacity:0}
+
+/* ---------- stand-in characters and bubbles (used only until kit/people.js is integrated; see ep.js STANDIN) ---------- */
+.ep-si{position:absolute;opacity:0;pointer-events:none}
+.ep-si svg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 6px 9px rgba(0,0,0,.42))}
+.ep-si-bub{position:absolute;opacity:0;pointer-events:none}
+.ep-si-bub svg{position:absolute;left:0;top:0;overflow:visible}
+.ep-si-bub .ep-si-txt{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;
+  font-family:"Geo",serif;font-weight:700}
+.ep-si-bub .ep-si-txt.ep-si-it{font-style:italic;font-weight:400}
+.ep-si-bub .ep-si-txt.ep-si-hand{font-family:"Hand",sans-serif;font-weight:400;-webkit-text-stroke:.02em currentColor}

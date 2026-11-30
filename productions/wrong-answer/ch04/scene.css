@@ -1,0 +1,3 @@
+/* ch04 - 4A page furniture (fold, junction dot), same looks as ch05 5C so the final 4A picture is the 5C tableau. */
+.c4-fold{position:absolute;width:3px;background:rgba(28,37,64,.25)}
+.c4-dot{position:absolute;border-radius:50%;background:#3f4558}

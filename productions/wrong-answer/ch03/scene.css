@@ -1,0 +1,10 @@
+/* ch03 - chapter styles. Open fonts only (Geo, InterSB). */
+.c3-hdr{text-align:center;font-family:"Geo",serif;font-weight:700;font-size:76px;line-height:1.15;color:#f1e9d6;white-space:nowrap;opacity:0}
+.c3-hdr .w{position:relative;display:inline-block}
+.c3-hdr .w b{position:relative;font-weight:700}
+.c3-hdr .sw{position:absolute;left:-10px;right:-10px;top:2px;bottom:-2px;background:rgba(246,239,224,.35);border-radius:6px;transform-origin:0 50%;transform:scaleX(0)}
+.c3-hdr .ul{position:absolute;left:0;right:0;bottom:-4px;height:3px;background:#f1e9d6;transform-origin:0 50%;transform:scaleX(0)}
+.c3-src{position:absolute;font-family:"InterSB",sans-serif;font-weight:600;font-size:32px;line-height:1;color:#cdbfa3;opacity:0;white-space:nowrap}
+.c3-lbl{position:absolute;font-family:"Geo",serif;font-size:40px;line-height:1.1;white-space:nowrap;opacity:0}
+.c3-lbl.cream{font-style:italic;color:#f1e9d6}
+.c3-lbl.ink{color:#1c2540}
