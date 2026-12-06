@@ -24,6 +24,7 @@
 !/productions/*/kit/*.js
 !/productions/*/kit/fonts/*.woff2
 !/productions/*/kit/fonts/OFL-*.txt
+!/productions/*/kit/fonts/Apache-*.txt
 !/productions/*/kit/img/**
 # the episode library of a production (ep.js, ep.css, images, open fonts)
 !/productions/*/ep/*.css

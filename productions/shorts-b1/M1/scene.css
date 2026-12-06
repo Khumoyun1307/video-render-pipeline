@@ -1,0 +1,9 @@
+/* M1 - styles for this Short only. Fonts only "Cut" (Londrina Solid 900), "HandBold". */
+.m1-t{font-family:"Cut",sans-serif;font-weight:900;line-height:1;white-space:nowrap;text-align:center;color:#F3EBDD}
+.m1-word{font-size:200px;text-shadow:9px 9px 0 #34304A}
+.m1-amb{color:#F2A33A}
+.m1-ring{position:absolute;left:0;top:0;font-family:"Cut",sans-serif;font-weight:900;font-size:78px;line-height:1;white-space:nowrap;color:#F3EBDD;opacity:0}
+.m1-card{font-family:"HandBold",sans-serif;font-weight:700;font-size:48px;line-height:1;white-space:nowrap;text-align:center;color:#F3EBDD}
+.m1-dot{position:absolute;border-radius:50%;background:#F2A33A}
+.m1-svgt{font-family:"Cut",sans-serif;font-weight:900}
+.m1-ghost{font-weight:400}

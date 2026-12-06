@@ -1,0 +1,194 @@
+/* =====================================================================
+   Jizzakhiy Academy - SHORTS SCENE KIT v2-S (styles), stage 1080x1920
+   Single source of truth: shorts/visuals_base/kit/kit.css
+   Short projects use a synced read-only copy at <ID>/assets/kit/.
+   Never edit the copies; edit here and run: node tools/sync-kit.mjs
+   Open fonts only (SIL OFL, licence texts in fonts/). Do NOT name system fonts
+   (a Microsoft or Apple face, a common sans) anywhere in a font stack: the compiler would fetch
+   a web font for them. Use "Geo", "Hand", "InterSB" with a generic fallback.
+   Colour: the accent is set on purpose by the episode (--accent, --accent-ink,
+   --accent-on). Until it is set every part is neutral cream or ink.
+   ===================================================================== */
+@font-face{font-family:"Geo";font-weight:400;font-style:normal;src:url("fonts/gelasio-400.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Geo";font-weight:700;font-style:normal;src:url("fonts/gelasio-700.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Geo";font-weight:400;font-style:italic;src:url("fonts/gelasio-400-italic.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Hand";font-weight:400;font-style:normal;src:url("fonts/kalam-300.woff2") format("woff2");font-display:block}
+@font-face{font-family:"InterSB";font-weight:600;font-style:normal;src:url("fonts/inter-600.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Marker";font-weight:400;font-style:normal;src:url("fonts/permanent-marker-400.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Cut";font-weight:900;font-style:normal;src:url("fonts/londrina-solid-900.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Cut";font-weight:400;font-style:normal;src:url("fonts/londrina-solid-400.woff2") format("woff2");font-display:block}
+@font-face{font-family:"InterBlack";font-weight:900;font-style:normal;src:url("fonts/inter-900.woff2") format("woff2");font-display:block}
+@font-face{font-family:"HandBold";font-weight:700;font-style:normal;src:url("fonts/kalam-700.woff2") format("woff2");font-display:block}
+
+:root{
+  --ground:#1a1715; --glow:#2b2521;
+  --paper:#efe6d2; --paper2:#e8dec6;
+  --ink:#141414; --ink2:#3a3a3a;
+  --cream:#f1e9d6; --cream2:#cdbfa3;
+  --accent:#f1e9d6; --accent-ink:#1c2540; --accent-on:#241a0c;   /* neutral until an episode sets them (K.begin({accent}) or ep.css) */
+  --cool:#7a95a3; --cool2:#a9c3cf;
+  --rule:rgba(60,72,100,.20); --marginline:rgba(176,82,74,.38);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#12132b}
+#root{position:relative;width:100%;height:100%;overflow:hidden;color:var(--cream);font-family:"Geo",serif;background:#12132b}
+
+/* ---------- layers ---------- */
+.k-layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.k-fill{position:absolute;inset:0}
+#k-world{position:absolute;left:0;top:0}
+.k-scene{position:absolute;width:1080px;height:1920px;opacity:0;visibility:hidden}
+.k-abs{position:absolute}
+.k-obj{position:absolute;opacity:0}
+svg.k-svg{position:absolute;left:0;top:0;overflow:visible}
+
+/* ---------- grounds (fixed to the frame, do not move with the camera): flat colour only, no gradients ----------
+   Each look is a small preset of CSS variables. An episode-style library restyles a look by changing the variables (ep.css, or K.begin({vars})):
+     test    --test-bg   near-black navy ground, --test-ink  the stimulus, --test-hi  the one highlight (an instruction, a mark)
+     poster  --poster-bg one saturated flat colour, --poster-ink thick black lines and numerals, --poster-paper the light cards, --poster-hi the answer colour
+     doodle  --doodle-bg off-white paper, --doodle-ink marker black, --doodle-orange / --doodle-blue / --doodle-grey the marker colours (doodle.js)
+     captions --cap-bg, --cap-ink, --cap-hi (pill, text, spoken word) */
+:root{
+  --test-bg:#12132b; --test-ink:#f4f1e8; --test-hi:#ffd23f;
+  --poster-bg:#ff7a18; --poster-ink:#101010; --poster-paper:#fff6e6; --poster-hi:#ffffff;
+  --doodle-bg:#f8f6f0; --doodle-ink:#161514; --doodle-orange:#ee5f12; --doodle-blue:#8cc7e8; --doodle-grey:#a9a59e;
+  --cap-bg:#101010; --cap-ink:#fff8e8; --cap-hi:#ffd23f;
+}
+#k-grounds{z-index:0;isolation:isolate}
+.k-ground{position:absolute;inset:0;opacity:0}
+.k-g-test{background:var(--test-bg)}
+.k-g-poster{background:var(--poster-bg)}
+.k-g-doodle{background:var(--doodle-bg)}
+.k-g-doodle svg{position:absolute;left:0;top:0}
+
+/* ---------- HUD (optional wordmark, top-left, small; the bottom 420 px belong to the Shorts interface) ---------- */
+#k-hud{color:var(--cream2)}
+.k-mark{position:absolute;left:60px;top:80px;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.2;letter-spacing:.03em;white-space:nowrap;opacity:.85}
+#k-fade{position:absolute;inset:0;background:#12132b;opacity:0;pointer-events:none}
+
+/* ---------- burned-in captions (K.captions): flat pill, no shadow ---------- */
+.k-caps{position:absolute;z-index:50}
+.k-cap-line{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;visibility:hidden}
+.k-cap-pill{display:inline-block;background:var(--cap-bg);color:var(--cap-ink);font-family:"InterSB",sans-serif;font-weight:600;line-height:1.15;padding:14px 30px 20px;border-radius:28px;white-space:nowrap}
+.k-cap-w{display:inline}
+
+/* ---------- paper objects ---------- */
+.k-paper{position:absolute;background:
+  radial-gradient(700px 520px at 30% 18%,rgba(255,250,235,.55),rgba(255,250,235,0) 70%),
+  linear-gradient(180deg,#f0e8d4 0%,#e8dec6 100%);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.25) inset}
+.k-paper.k-onpaper{box-shadow:0 18px 44px rgba(40,30,10,.28),0 0 0 1px rgba(60,50,30,.10)}
+.k-clip{position:absolute;inset:0;overflow:hidden}
+.k-rules{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--pitch) - 2px),var(--rule) calc(var(--pitch) - 2px),var(--rule) var(--pitch));background-position:0 var(--off)}
+.k-margin{position:absolute;top:0;bottom:0;width:2px;background:var(--marginline)}
+.k-form-head{position:absolute;font-family:"InterSB",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4a4a52;white-space:nowrap;line-height:1}
+.k-form-rule{position:absolute;height:3px;background:#4a4a52;opacity:.75}
+.k-form-q{position:absolute;font-family:"Geo",serif;font-weight:700;color:#4a4a52;white-space:nowrap;line-height:1}
+.k-form-line{position:absolute;height:2px;background:rgba(60,72,100,.30)}
+.k-form-greek{position:absolute;height:9px;border-radius:4px;background:rgba(74,74,82,.42)}
+.k-card{border-radius:10px}
+.k-card .k-cardtop{position:absolute;left:0;right:0;height:3px;background:rgba(176,82,74,.5)}
+.k-note{position:absolute;background:linear-gradient(180deg,#f3ecd9 0%,#e9dfc8 100%);filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+.k-sticky{position:absolute;background:linear-gradient(180deg,#d9e0e2 0%,#c6d1d6 100%);box-shadow:0 18px 34px rgba(0,0,0,.5),0 -14px 18px rgba(255,255,255,.14) inset;
+  display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink);font-family:"Hand",sans-serif;line-height:1.05;padding:18px}
+.k-tape{position:absolute;width:150px;height:46px;background:rgba(235,222,190,.78);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.k-pin{position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#f7f2e6 0%,#cfc6b2 38%,#857c6a 100%);box-shadow:0 10px 12px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.4) inset}
+.k-print{position:absolute;background:#f3ecdc;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.k-print .k-photo{position:absolute;overflow:hidden;background:#222}
+.k-print img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.k-credit{position:absolute;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;color:#6d6551;letter-spacing:.03em;white-space:nowrap;line-height:1}
+.k-cal{position:absolute;background:linear-gradient(180deg,#f3ecd9 0%,#e8dec6 100%);border-radius:14px;box-shadow:0 26px 60px rgba(0,0,0,.6);text-align:center;color:var(--ink)}
+.k-cal .k-cal-month{position:absolute;left:0;right:0;top:0;border-radius:14px 14px 0 0;background:#8f3f38;color:#f6ecd8;font-family:"InterSB",sans-serif;font-weight:600;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;justify-content:center}
+.k-cal .k-cal-day{position:absolute;left:0;right:0;font-family:"Geo",serif;font-weight:700;line-height:1;white-space:nowrap}
+.k-cal .k-cal-year{position:absolute;left:0;right:0;font-family:"InterSB",sans-serif;font-weight:600;letter-spacing:.14em;color:var(--ink2);line-height:1;white-space:nowrap}
+.k-cal .k-cal-ring{position:absolute;top:-16px;width:16px;height:40px;border-radius:8px;background:linear-gradient(90deg,#8d8676,#d9d2c0 45%,#77705f);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.k-cal-leaf{position:absolute;left:0;right:0;background:linear-gradient(180deg,#f3ecd9 0%,#e8dec6 100%);border-radius:0 0 14px 14px;opacity:0}
+.k-folder{position:absolute}
+.k-folder .k-folder-body{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#d9b67a 0%,#c9a264 100%);border-radius:4px 10px 10px 10px;box-shadow:0 26px 60px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.22) inset}
+.k-folder .k-folder-tab{position:absolute;top:0;background:#d9b67a;border-radius:12px 12px 0 0;box-shadow:0 2px 0 rgba(255,255,255,.22) inset;display:flex;align-items:center;justify-content:center;
+  font-family:"InterSB",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#3b2c16;white-space:nowrap}
+
+/* ---------- handwriting ---------- */
+.k-hand{position:absolute;font-family:"Hand",sans-serif;line-height:1;white-space:nowrap;color:var(--ink);-webkit-text-stroke:2.2px currentColor;clip-path:inset(-30% 101% -30% -3%)}
+.k-hand.k-soft{color:var(--ink2)}
+.k-hand.k-accent{color:var(--accent)}
+.k-hand.k-cream{color:var(--cream)}
+.k-scrline{position:absolute;overflow:visible;clip-path:inset(-60% 101% -60% -3%)}
+
+/* ---------- typeset ---------- */
+.k-statement{position:absolute;padding-left:34px;opacity:0}
+.k-statement .k-bar{position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cream2);border-radius:3px}
+.k-lab{font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--cream2)}
+.k-big{margin-top:14px;font-weight:700;font-size:64px;line-height:1.12;color:var(--cream);text-wrap:balance}
+.k-sub{margin-top:14px;font-style:italic;font-size:54px;line-height:1.25;color:var(--cream2);text-wrap:balance}
+.k-quote{position:absolute}
+.k-quote .k-qmark{position:absolute;font-weight:700;line-height:1;color:var(--cream2);clip-path:inset(0% 100% 0% 0%);white-space:nowrap}
+.k-quote .k-qtext{font-style:italic;line-height:1.22;color:var(--cream);text-wrap:balance}
+.k-quote .k-qby{margin-top:30px;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.25;letter-spacing:.06em;color:var(--cream2);opacity:0}
+.k-quote .k-qnote{margin-top:10px;font-style:italic;font-size:40px;line-height:1.25;color:var(--cream2);opacity:0}
+.k-name{position:absolute;opacity:0}
+.k-name .k-name-rule{width:120px;height:5px;background:var(--cream2);border-radius:3px}
+.k-name .k-name-name{margin-top:22px;font-weight:700;font-size:76px;line-height:1.06;color:var(--cream)}
+.k-name .k-name-role{margin-top:14px;font-style:italic;font-size:44px;line-height:1.25;color:var(--cream2)}
+.k-name .k-name-meta{margin-top:16px;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--cream2)}
+.k-caption{position:absolute;font-style:italic;font-size:40px;line-height:1.25;color:var(--cream2);opacity:0;text-wrap:balance}
+.k-tag{position:absolute;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.2;letter-spacing:.04em;color:var(--cream2);opacity:0;white-space:nowrap}
+.k-tag.k-boxed{padding:8px 16px;border:2px solid rgba(205,191,163,.55);border-radius:8px}
+.k-chip{position:absolute;display:flex;align-items:stretch;opacity:0;border-radius:10px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.k-chip .k-chip-lab{display:flex;align-items:center;background:var(--cream2);color:#241a0c;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;white-space:nowrap}
+.k-chip .k-chip-text{display:flex;align-items:center;background:rgba(38,32,28,.94);color:var(--cream);font-family:"Geo",serif;font-size:54px;line-height:1.2;padding:14px 26px;white-space:nowrap}
+.k-counter{position:absolute;opacity:0}
+.k-counter .k-num{font-weight:700;line-height:1;color:var(--cream);white-space:nowrap;font-variant-numeric:tabular-nums}
+.k-counter .k-unit{font-style:italic;line-height:1.2;color:var(--cream2);white-space:nowrap}
+.k-counter .k-src{margin-top:14px;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.2;letter-spacing:.04em;color:var(--cream2)}
+.k-kin{position:absolute;line-height:1.2;color:var(--cream)}
+.k-kin .k-w{display:inline-block;position:relative;opacity:0;white-space:nowrap}
+.k-kin .k-core{display:inline-block;position:relative}
+.k-kin .k-em{color:var(--accent)}      /* *word* in the text is a deliberate emphasis: it takes the accent */
+.k-kin .k-strike{position:absolute;left:-3%;top:56%;width:106%;height:.075em;background:var(--cream);border-radius:.04em;display:block}
+.k-kin .k-rep{position:absolute;left:50%;bottom:92%;display:block;width:max-content;color:var(--cream);opacity:0;white-space:nowrap}
+.k-kin .k-rep.k-rep-after{position:relative;left:auto;bottom:auto;display:inline-block}
+
+/* on-paper (inverted, ink on cream) variants */
+.k-ink .k-big,.k-ink .k-name-name,.k-ink .k-qtext,.k-ink.k-kin,.k-ink .k-num{color:var(--ink)}
+.k-ink .k-sub,.k-ink .k-name-role,.k-ink .k-qby,.k-ink .k-qnote,.k-ink.k-caption,.k-ink.k-tag,.k-ink .k-src{color:var(--ink2)}
+.k-ink .k-lab,.k-ink .k-name-meta,.k-ink .k-unit{color:var(--ink2)}
+.k-ink.k-tag.k-boxed{border-color:rgba(63,69,88,.5)}
+.k-ink .k-caption{color:var(--ink2)}
+.k-ink.k-meter .k-caption,.k-ink.k-people .k-caption{color:var(--ink)}
+.k-ink .k-qmark{color:var(--ink2)}
+.k-ink .k-name-rule,.k-ink .k-bar,.k-ink .k-cr-rule{background:var(--ink2)}
+.k-ink.k-kin .k-strike{background:var(--ink)}
+.k-ink.k-kin .k-rep{color:var(--ink)}
+/* opt-in accent (class k-acc on the component, set by {accent:true}); on paper it is the darker --accent-ink */
+.k-acc .k-bar,.k-acc .k-name-rule,.k-acc .k-cr-rule{background:var(--accent)}
+.k-acc .k-lab,.k-acc .k-name-meta,.k-acc .k-unit,.k-acc .k-cr-role,.k-acc .k-qmark{color:var(--accent)}
+.k-acc .k-chip-lab{background:var(--accent);color:var(--accent-on)}
+.k-acc.k-kin .k-strike{background:var(--accent)}
+.k-acc.k-kin .k-rep{color:var(--accent)}
+.k-ink.k-acc .k-bar,.k-ink.k-acc .k-name-rule,.k-ink.k-acc .k-cr-rule{background:var(--accent-ink)}
+.k-ink.k-acc .k-lab,.k-ink.k-acc .k-name-meta,.k-ink.k-acc .k-unit,.k-ink.k-acc .k-qmark{color:var(--accent-ink)}
+.k-ink.k-acc.k-kin .k-em,.k-ink.k-kin .k-em{color:var(--accent-ink)}
+.k-ink.k-acc.k-kin .k-strike{background:var(--accent-ink)}
+.k-ink.k-acc.k-kin .k-rep{color:var(--accent-ink)}
+
+/* ---------- diagrams ---------- */
+.k-dlabel{position:absolute;text-align:center;opacity:0}
+.k-dlabel .k-a{font-weight:700;font-size:54px;line-height:1.15;color:var(--cream)}
+.k-dlabel .k-b{margin-top:6px;font-style:italic;font-size:40px;line-height:1.2;color:var(--cream2)}
+.k-ink .k-dlabel .k-a,.k-ink.k-dlabel .k-a{color:var(--ink)}
+.k-ink .k-dlabel .k-b,.k-ink.k-dlabel .k-b{color:var(--ink2)}
+.k-small{position:absolute;font-style:italic;font-size:40px;line-height:1.2;color:var(--cream2);white-space:nowrap;opacity:0}
+.k-smallcaps{position:absolute;font-family:"InterSB",sans-serif;font-weight:600;font-size:40px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:var(--cream2);white-space:nowrap;opacity:0}
+.k-ink .k-small,.k-ink.k-small,.k-ink .k-smallcaps,.k-ink.k-smallcaps{color:var(--ink2)}
+
+/* ---------- utility ---------- */
+
+/* ---------- meter ---------- */
+.k-meter-track{position:absolute;left:0;top:0;background:rgba(205,191,163,.28);overflow:hidden}
+.k-ink .k-meter-track,.k-ink.k-meter .k-meter-track{background:rgba(63,69,88,.22)}
+.k-meter-fill{position:absolute;inset:0;background:var(--cream2)}
+.k-ink .k-meter-fill,.k-ink.k-meter .k-meter-fill{background:var(--ink2)}
+.k-acc .k-meter-fill{background:var(--accent)}
+.k-ink.k-acc .k-meter-fill{background:var(--accent-ink)}
+.k-meter-tick{position:absolute;top:0;bottom:0;width:3px;background:rgba(26,23,21,.55)}

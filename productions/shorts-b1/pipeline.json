@@ -1,0 +1,17 @@
+{
+  "fps": 30,
+  "quality": "high",
+  "workers": 4,
+  "sliceSeconds": 45,
+  "format": "vertical",
+  "projects": [
+    "M1"
+  ],
+  "vendor": [
+    {
+      "npm": "gsap@3.14.2",
+      "file": "dist/gsap.min.js",
+      "to": "assets/kit/gsap.min.js"
+    }
+  ]
+}
