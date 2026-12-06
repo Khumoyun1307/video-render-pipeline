@@ -6,7 +6,8 @@
   "format": "vertical",
   "projects": [
     "M1",
-    "M2"
+    "M2",
+    "T2"
   ],
   "vendor": [
     {
