@@ -85,11 +85,11 @@
   var mShear = XEND / AXW * kyF;                                       // px of lift per px of x that flattens the diagonal
 
   /* ---------- the scene ---------- */
-  var tAx = tDraw0 - 0.5;
+  var tAx = 0.1;                      /* the plate stands by the first word; the staircase still starts on its cue (tDraw0) */
   /* the chapter opens on bare paper; the plate border comes in together with the axes */
   K.borderEl.style.opacity = "0";
   tl.set(K.borderEl, { opacity: 0 }, 0);
-  ft(tl, K.borderEl, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.inOut" }, tAx);
+  ft(tl, K.borderEl, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.inOut" }, tAx);
   K.draw(tl, tAx, ax.lines[0], { dur: 0.6 });
   K.draw(tl, tAx, xline, { dur: 0.6 });
   K.draw(tl, tAx + 0.1, xt, { dur: 0.4, stagger: 0.02 });
@@ -121,7 +121,7 @@
   K.cam.to(tl, tSame + 0.1, { x: 960, y: 540, zoom: 1 }, { dur: 1.2, ease: "power2.inOut" });
   /* the baseline would sit below the safe area during the travel: it leaves for the travel and returns with the camera */
   K.fadeOut(tl, tS5, [xline], { dur: 0.6 });
-  K.fadeIn(tl, tSame + 0.1, [xline], { dur: 1.0 });
+  K.fadeIn(tl, tSame + 1.3, [xline], { dur: 0.8 });          /* only after the camera has settled (it would sit below y 850 earlier) */
   /* the plot is clipped to the plate interior in screen space: static clip on the drift layer, which the camera does not move */
   K.driftEl.style.clipPath = "inset(68px)";
 

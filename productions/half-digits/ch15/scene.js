@@ -13,7 +13,7 @@
   function pulseW(t, path, w0, w1) { ft(tl, path, { attr: { "stroke-width": w0 } }, { attr: { "stroke-width": w1 }, duration: 0.3, ease: "power2.out" }, t); ft(tl, path, { attr: { "stroke-width": w1 } }, { attr: { "stroke-width": w0 }, duration: 0.5, ease: "power2.inOut" }, t + 0.3); }
   /* closest-pair bracket outside its column, padded so that even a tiny gap reads as a bracket */
   function vbr(parent, x, ya, yb, side) {
-    return K.vbracket(parent, { x: x, y1: Math.min(ya, yb) - 16, y2: Math.max(ya, yb) + 16, arm: 20, side: side, width: 3 });
+    return K.vbracket(parent, { x: x, y1: Math.min(ya, yb) - 8, y2: Math.max(ya, yb) + 8, arm: 11, side: side, width: 3 });   /* span = the pair's two dot centres + 8 px each side; arms stop 8 px short of the column line */
   }
   /* camera pose that keeps the screen point (px, py) fixed at zoom z */
   function fixAt(px, py, z) { return { x: px - (px - 960) / z, y: py - (py - 540) / z, zoom: z }; }
@@ -39,7 +39,7 @@
   gl["in"](tl, tMont + 0.3, { dur: 0.8, ease: "power1.inOut" });
   var rdots = PO.points.map(function (h) { return K.dot(sA, { x: XR, y: yOf(h), r: 7, color: "fg2", hollow: true, width: 2.5 }); });
   rdots.forEach(function (d, i) { d["in"](tl, tMont + 0.8 + i * 0.045, { dur: 0.3 }); });
-  var rp = K.label(sA, { x: XR, y: 128, text: "random points", size: 36, italic: true, color: "fg2", align: "center", valign: "top" });
+  var rp = K.label(sA, { x: XR, y: 131, text: "random points", size: 36, italic: true, color: "fg2", align: "center", valign: "top" });
   rp["in"](tl, tMont + 0.6, { dur: 0.6 });
   var slM = K.slip(sA, { text: "HUGH MONTGOMERY · 1972", x: 148, y: 732 });
   slM["in"](tl, tMont + 2.7, { dur: 0.4 });                                       /* on the spoken name */
@@ -53,7 +53,7 @@
   for (var gi = 0; gi < 19; gi++) {
     var gz = K.line(sA, { x1: XL - 14, y1: (yOf(Z[gi]) + yOf(Z[gi + 1])) / 2, x2: XL - 14 - ZD.gaps[gi] * 50, y2: (yOf(Z[gi]) + yOf(Z[gi + 1])) / 2, width: 6 });
     var pa = PO.points[gi], pb = PO.points[gi + 1], gr = K.line(sA, { x1: XR + 14, y1: (yOf(pa) + yOf(pb)) / 2, x2: XR + 14 + PO.gaps[gi] * 50, y2: (yOf(pa) + yOf(pb)) / 2, color: "fg2", width: 6 });
-    gz["in"](tl, tDist + gi * 0.03, { dur: 0.3 }); gr["in"](tl, tDist + 0.5 + gi * 0.03, { dur: 0.3 }); gbars.push(gz, gr);
+    gz["in"](tl, tDist + gi * 0.03, { dur: 0.3 }); gr["in"](tl, tDist + 0.3 + gi * 0.03, { dur: 0.3 }); gbars.push(gz, gr);
   }
   /* beat 4: the right pair pulses (the bracket and the two dots) */
   [tClose + 0.9, tClose + 2.3].forEach(function (tp) {
@@ -144,11 +144,11 @@
   /* beat 13: hold on the histogram, a single pulse on the computed curve */
   pulseW(tStr + 2.2, gue.path, 4, 7);
   /* beat 14: the histogram clears; slip HILBERT · PÓLYA; the left column returns (red line, 20 red dots) */
-  K.hide(tl, tHil, sD, { dur: 0.5 });
+  K.hide(tl, tHil - 0.2, sD, { dur: 0.16 });                                         /* histogram fully clear (58.33 to 58.53) before the slip, the zoom and the column start */
   var slH = K.slip(sB, { text: "HILBERT · PÓLYA", x: 148, y: 640 });               /* mid-height: it stays in frame while the camera frames the returned column */
   slH["in"](tl, tHil, { dur: 0.4 });
   var sE = K.scene("return");
-  K.show(tl, tHil + 0.3, sE, { dur: 0.3 });
+  K.show(tl, tHil, sE, { dur: 0.1 });
   /* the ladder is built first so the red dots sit on top of the rungs */
   var LX = 780, LW = 300, ys = Z.map(yOf), yLo = Math.max.apply(null, ys) + 26, yHi = Math.min.apply(null, ys) - 26, SHIFT = 620;
   var lad = [K.line(sE, { x1: LX - LW, y1: yLo, x2: LX - LW, y2: yHi, color: "fg2", width: 3 }), K.line(sE, { x1: LX + LW, y1: yLo, x2: LX + LW, y2: yHi, color: "fg2", width: 3 })];
@@ -156,9 +156,9 @@
   lad.forEach(function (l) { l["in"](tl, tHid - 0.01, { dur: 0.01 }); ft(tl, l.el, { x: SHIFT, opacity: 0 }, { x: 0, opacity: 1, duration: 1.6, ease: "power2.inOut" }, tHid); });
   var rb3 = K.ribbon(sE, { x: LX, yBottom: YB, yTop: YT, lo: LO, hi: HI, clip: [YT, YB], ticks: [], zeros: Z,
     pieces: [{ from: LO, to: HI, kind: "red", shown: false }] });
-  rb3.frame(tl, tHil + 0.35);
-  rb3.rise(tl, tHil + 0.45, 0, { dur: 0.5, ease: "power1.inOut" });
-  rb3.dotsIn(tl, tHil + 0.8, { stagger: 0.02 });
+  rb3.frame(tl, tHil);
+  rb3.rise(tl, tHil + 0.1, 0, { dur: 0.5, ease: "power1.inOut" });
+  rb3.dotsIn(tl, tHil + 0.45, { stagger: 0.02 });
   /* beat 15: the rungs meet the dots (done above); the dots breathe as each rung lands */
   ft(tl, rb3.dots, { attr: { r: 7 } }, { attr: { r: 10 }, duration: 0.3, ease: "power2.out" }, tHid + 1.7);
   ft(tl, rb3.dots, { attr: { r: 10 } }, { attr: { r: 7 }, duration: 0.5, ease: "power2.inOut" }, tHid + 2.0);

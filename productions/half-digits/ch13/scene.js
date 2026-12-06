@@ -11,6 +11,8 @@
   var sW = K.scene("walls");
   K.show(tl, 0, sW, { dur: 0.001 });
   var w = K.walls(sW, { shares: SH, sliver: SL });
+  /* the 0.999 label sits just inside the strip top, left of its dashed line, so its top is below y 124 at identity framing */
+  w.n999.el.style.top = (parseFloat(w.n999.el.style.top) + 22) + "px"; w.n999.el.style.left = (parseFloat(w.n999.el.style.left) - 10) + "px";
   K.cam.set(tl, 0, { x: 730, y: 540, zoom: 1 });
   /* J0 is bare paper: the plate border comes in with the first content */
   tl.set(K.borderEl, { opacity: 0 }, 0);
@@ -70,7 +72,7 @@
   /* the push would carry the 0 / 1/2 / 1 numerals below y 850: they step aside while the sliver is large and return with the pull-back */
   var tickEls = w.ticks.map(function (n) { return n.el; });
   tl.set(tickEls, { opacity: 0 }, tWall - 0.003);
-  K.fadeIn(tl, tCount + 1.0, tickEls, { dur: 0.5 });
+  K.fadeIn(tl, tHardy + 0.2, tickEls, { dur: 0.5 });      /* numerals return with the pull-back, which now waits for the share half */
   var sv0 = 680 / 1080, sv1 = 491 / 1080, sv2 = 125 / 1080;
   function clip(f) { return "inset(" + (f * 100).toFixed(2) + "% 0% 0% 0%)"; }
   w.sliver.el.style.clipPath = clip(sv0); tl.set(w.sliver.el, { opacity: 1 }, tWall - 0.003);
@@ -80,7 +82,7 @@
   w.line999In(tl, t999);
 
   /* ============ 13B: counting from the other side ============ */
-  K.cam.to(tl, tCount, { x: 960, y: 540, zoom: 1 }, { dur: 1.2 });
+  K.cam.to(tl, tHardy, { x: 960, y: 540, zoom: 1 }, { dur: 0.8 });   /* the pushed framing holds to the hardy cue */
   w.line999Out(tl, tHardy);
   w.sharesIn(tl, tHardy);                                  /* the start line and 100% rule come with the first bar */
   [[tHardy,0],[tConrey+0.05,1],[tConrey+0.9,2],[tFifths+0.45,3],[tFifths+1.4,4]].forEach(function (a) { tl.set(w.rows[a[1]].bar.el, { opacity: 1 }, a[0]); });
@@ -98,7 +100,7 @@
     var l = K.dot(sW, { x: X(1 - p[0]), y: p[1], r: 9, color: "fg2", hollow: true, width: 2.5 });
     K.fadeIn(tl, tExc + i * 0.4, [r.el, l.el], { dur: 0.4 });
   });
-  var hyp = K.label(sW, { x: 350, y: 200, text: "HYPOTHETICAL", align: "center", valign: "bottom", size: 32, color: "fg2" });
+  var hyp = K.label(sW, { x: 358, y: 200, text: "HYPOTHETICAL", align: "center", valign: "bottom", size: 32, color: "fg2", spacing: ".1em" });
   hyp["in"](tl, tExc, { dur: 0.4 });
 
   w.rows.forEach(function (r) { gsap.set(r.bar.el, { opacity: 0 }); });

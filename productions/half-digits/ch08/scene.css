@@ -6,4 +6,8 @@
 /* archive pages (version A): crop by the box, not by enlarging (DENSITY_NOTES rule 6) */
 #fE img { object-position: 50% 0%; }
 /* the two Riemann pages sit in the paper (multiply, flat: set in scene.js); 30 px off the right edge removes the scanner's edge marks */
-#fP1, #fP2 { clip-path: inset(0 30px 0 0); }
+#fP1 { clip-path: inset(0 30px 46px 0); }   /* the foot marks below the last line are cropped */
+#fP2 { clip-path: inset(0 30px 0 0); }
+/* printed pages: the scan's own paper is brought to white, then turned into ink-only (the filter #hfInk, defined in scene.js), so no box, backing or shadow remains */
+.inkpage { background: transparent !important; box-shadow: none !important; }
+.inkpage img, .inkpage .inkghost img { mix-blend-mode: multiply; filter: brightness(1.03) contrast(1.12) url(#hfInk) !important; }

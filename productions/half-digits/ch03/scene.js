@@ -4,6 +4,15 @@
   var VERSION = { book: "A", encke: "A" };   /* A = the real scans (ARCHIVE_PLACEMENT.md); B = the typeset stand-ins, kept behind the switch */
   var at = K.at;
   var tl = K.begin({ register: "record", drift: 0 });
+  /* ink-only filter for the Werke page: white (after the CSS grayscale/brightness/contrast) becomes transparent, ink keeps the ink colour */
+  (function () {
+    if (document.getElementById("hfInkDefs")) return;
+    var ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"); sv.setAttribute("id", "hfInkDefs");
+    sv.setAttribute("width", "0"); sv.setAttribute("height", "0"); sv.setAttribute("style", "position:absolute;left:0;top:0");
+    sv.setAttribute("data-layout-ignore", "");
+    sv.innerHTML = '<filter id="hfInk" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.18  -0.36 -0.708 -0.132 0 1.12"/></filter>';
+    document.body.appendChild(sv);
+  })();
   var P = K.data("d_primes"), DG = K.data("d_digits"), ST = K.data("d_staircase");
 
   /* ================= 3A: 1791, the logarithm table (beat 1-2) ================= */
@@ -94,9 +103,10 @@
     var row = tickRow(sB, J.lo, all, BY2);
     row.el.style.opacity = "0";
     brOut(prevB, J.t);
-    if (prevRow) { K.fadeOut(tl, J.t, prevRow.el, { dur: 0.3 }); K.ft(tl, prevRow.el, { x: 0 }, { x: -260, duration: 0.35, ease: "power2.in" }, J.t); }
-    else { base2 = K.line(sB, { x1: NX0, y1: BY2, x2: NX0 + 1600, y2: BY2, width: 2.2, color: "fg" }); base2["in"](tl, J.t, { dur: 0.4 }); }
-    K.ft(tl, row.el, { x: 280, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, J.t + 0.2);
+    var tRowIn = ji === 0 ? tStart - 0.14 : J.t + 0.2;       /* the lower row comes in early, so the upper row never stands alone for long */
+    if (prevRow) { K.fadeOut(tl, J.t, prevRow.el, { dur: 0.3 }); K.ft(tl, prevRow.el, { x: 0 }, { x: -60, duration: 0.35, ease: "power2.in" }, J.t); }
+    else { base2 = K.line(sB, { x1: NX0, y1: BY2, x2: NX0 + 1600, y2: BY2, width: 2.2, color: "fg" }); base2["in"](tl, tRowIn, { dur: 0.35 }); }
+    K.ft(tl, row.el, { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, tRowIn);
     var bb = K.bracket(sB, { x1: NX0 + 1600 - 160 + 5, x2: NX0 + 1600 - 5, y: BY2 - TH - 46, h: 24, width: 3, label: String(cnt[J.k]), size: 56 });
     bb.lab.el.classList.add("k-lining");
     brIn(bb, J.t + 0.65);
@@ -118,7 +128,7 @@
   z.zoom(tl, tStep + 0.9, 1e6, { dur: tFour - tStep - 1.1, ease: "power1.inOut" });
   K.cam.to(tl, tFour + 0.8, { x: 960, y: 520, zoom: 1.04 }, { dur: tTwo - 0.3 - tFour - 0.8, ease: "sine.inOut" });   /* a slow push on 1/14 while it stands */
   var tW14 = (K.words("w14") || [0, 32.707])[1], tW230 = at("w230", 38.092);
-  var f14 = K.formula(sC, { x: 1560, y: 450, html: K.tex.frac("1", "14"), size: 64, align: "center", valign: "middle" });
+  var f14 = K.formula(sC, { x: 1560, y: 450, html: K.tex.frac("1", "14"), size: 88, align: "center", valign: "middle" });
   f14["in"](tl, tW14, { dur: 0.4 });
   f14.out(tl, tTwo - 0.05, { dur: 0.05 });
   /* beat 7: cut - the plot becomes a small inset at lower left; set apart at top right: 1/230 with 10^100 */
@@ -128,18 +138,20 @@
   tl.set(z.el.querySelector("path"), { attr: { "stroke-width": 3 } }, tAdd - 0.3);
   tl.set(frm.el.querySelectorAll("path,line"), { attr: { "stroke-width": 2.2 } }, tAdd - 0.3);
   var f230 = K.formula(sC, { x: 1290, y: 540, html: K.tex.frac("1", "230"), size: 220, align: "center", valign: "middle" });
-  var p100 = K.num(sC, { x: 1470, y: 500, text: K.fmt.pow10(100), html: true, size: 96, align: "left", valign: "middle" });
+  var p100 = K.num(sC, { x: 1290, y: 270, text: K.fmt.pow10(100), html: true, size: 96, align: "center", valign: "middle" });
   p100.el.classList.add("k-lining");
   f230["in"](tl, tW230, { dur: 0.3 }); p100["in"](tl, tTwo + 0.55, { dur: 0.4, from: "up" });
   K.cam.to(tl, tTwo + 0.8, { x: 960, y: 500, zoom: 1.05 }, { dur: 10.5, ease: "sine.inOut" });          /* a slow approach on 1/230 */
   K.cam.to(tl, tAdd - 0.5, { x: 960, y: 540, zoom: 1 }, { dur: 0.7, ease: "power2.inOut" });
-  K.cam.to(tl, tAdd + 2.0, { x: 1000, y: 520, zoom: 1.06 }, { dur: tOpen - tAdd - 2.2, ease: "sine.inOut" });   /* the plot stands while the narration works through the counts */
+  K.cam.to(tl, tAdd + 2.0, { x: 960, y: 520, zoom: 1.06 }, { dur: tOpen - tAdd - 2.2, ease: "sine.inOut" });   /* the plot stands while the narration works through the counts */
   /* beat 8: the plot comes back to full size and the grey li curve is laid along the staircase in one stroke */
   f230.out(tl, tAdd - 0.5, { dur: 0.4 }); p100.out(tl, tAdd - 0.5, { dur: 0.4 });
   K.ft(tl, [z.el, frm.el], { scale: 0.5, y: -40 }, { scale: 1, y: 0, duration: 0.8, ease: "power2.inOut" }, tAdd - 0.3);
   z.liIn(tl, tAdd + 0.6, { dur: 1.2 });
   /* beat 9: the guess row of ch01 slides across the bottom and out */
-  var guess = K.digits(sC, { x: 960, baseline: 800, text: DG.pair.guess, size: 64, cellPx: 40, groups: 16, bold: true, align: "center", state: "grey" });
+  var gclip = K.obj(sC, "k-win", { x: 0, y: 0, w: 1920, h: 1080, show: true });      /* the row slides inside the plate interior only (camera 1.06 at x 960) */
+  gclip.el.style.clipPath = "inset(78px 82px 78px 162px)"; gclip.el.setAttribute("data-layout-ignore", "");
+  var guess = K.digits(gclip, { x: 960, baseline: 760, text: DG.pair.guess, size: 64, cellPx: 40, groups: 16, bold: true, align: "center", state: "grey" });
   guess.el.style.opacity = "1"; tl.set(guess.el, { x: 1500 }, 0);
   K.ft(tl, guess.el, { x: 1500 }, { x: -1500, duration: 2.0, ease: "none" }, tOpen);
 
@@ -157,10 +169,10 @@
   if (isA) {
     /* version A: the letter as printed in Gauss's Werke II (a later printing: `later copy`). The leaf is kept small (about 0.35 of its source),
        so the table figures are far too small to read; no mask patch. Box inside x 120..1800, never larger than the source. */
-    var fe = K.archive(sD, { id: "ch03-werke", x: 1060, y: 100, w: 480, h: 726, src: "assets/img/gauss_werke2_leaf_n454.jpg", srcW: 1588, srcH: 2400, alt: "Gauss, Werke II, p. 445" });
+    var fe = K.archive(sD, { id: "ch03-werke", x: 760, y: 180, w: 1000, h: 421, rot: 0, pos: "50% 0%", blend: "multiply", flat: true, src: "assets/img/gauss_werke2_leaf_n454.jpg", srcW: 1588, srcH: 2400, alt: "Gauss, Werke II, p. 445" });
     fe["in"](tl, tNever + 0.4, { dur: 0.9 });        /* the leaf is laid in as soon as the plot is gone */
-    fe.el.style.transformOrigin = "50% 22%";
-    fe.push(tl, tNever + 1.4, { to: 1.06, dur: K.dur - tNever - 2.8 });
+    fe.el.style.transformOrigin = "50% 100%";        /* the foot stays put: the crop above the table never moves down */
+    fe.push(tl, tNever + 1.4, { to: 1.03, dur: K.dur - tNever - 2.8 });
   } else {
     K.cam.to(tl, tEnc, { x: 960, y: 540, zoom: 1.06 }, { dur: 5.2, ease: "sine.out" });
   }

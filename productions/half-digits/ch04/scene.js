@@ -22,7 +22,7 @@
   var SPL = 960, rows = [], N = R.length;
   function pw(n) { return "10<sup>" + n + "</sup>"; }
   R.forEach(function (d, i) {
-    var n = d.n, small = !!d.set_apart, sz = 50, cell = 32;
+    var n = d.n, small = !!d.set_apart, sz = 50, cell = 36;
     var Lc = small ? 70 + (n - 1) * 120 : 720 + (n - 6) * 120, gOff = 54;
     var RX = SPL - d.shared * cell + d.count.length * cell, MX = RX + 40;     /* every row is parted at x 960: the agreeing digits stand left of the line, the rest right of it */
     var count = K.digits(strip, { x: RX, align: "right", baseline: Lc, text: d.count, size: sz, cellPx: cell, bold: true, state: "ink" });
@@ -53,7 +53,7 @@
   K.cam.set(tl, 0, { x: cx1, y: 505, zoom: 3.0 });
   K.cam.to(tl, tM, { x: cx2, y: 505, zoom: 3.0 }, { dur: 0.8, ease: "power2.inOut" });
   /* b3: the 10^24 row lands 150 px below the 10^6 row, camera 1.8 framing both; on b4 it glides to its table slot */
-  K.cam.to(tl, tTT - 0.9, { x: cx3, y: 580, zoom: 1.3 }, { dur: 0.9, ease: "power2.inOut" });
+  K.cam.to(tl, tTT - 0.9, { x: cx3, y: 580, zoom: 1.15 }, { dur: 0.9, ease: "power2.inOut" });
   var dy24 = (r6.Lc + 150) - r24.Lc;
   [r24.count, r24.guess, r24.ex, r24.plus, r24.miss].forEach(function (h) {
     var top0 = parseFloat(h.el.style.top) || 0;
@@ -61,7 +61,7 @@
     K.ft(tl, h.el, { top: top0 + dy24 }, { top: top0, duration: 1.2, ease: "power2.inOut" }, tRows - 0.1);
   });
   /* b4 to b8: one fixed framing (zoom 1.15, centred x 1020: the widest rows stay inside x 120..1800) so the table block fills the frame */
-  K.cam.to(tl, tRows - 0.1, { x: 1020, y: 540, zoom: 1.15 }, { dur: 1.2, ease: "power2.inOut" });
+  K.cam.to(tl, tRows - 0.1, { x: 1046, y: 540, zoom: 1.04 }, { dur: 1.2, ease: "power2.inOut" });
   enterRow(r6, tHow, 0.6);
   enterMiss(r6, tM);
   enterRow(r24, tTT, 0.6);
@@ -79,7 +79,7 @@
 
   /* beat 5: a 2 px grey tick at the half-way digit of every row, drawn down the column */
   var ticks = rows.map(function (r) {
-    var x = r.RX - r.len * r.cell / 2;
+    var x = r.RX - r.len * r.cell + Math.ceil(r.len / 2) * r.cell;      /* the centre of the inter-digit gap nearest the half-way digit (cell 36: about 4 px clear of each glyph) */
     return K.line(strip, { x1: x, y1: r.Lc - r.sz * 0.8 - 3, x2: x, y2: r.Lc + r.gOff + 8, width: 2, color: "fg2" });
   });
   K.draw(tl, tHalf, ticks.map(function (t) { return t.path; }), { dur: 0.4, stagger: 0.8 / 28, ease: "power1.inOut" });

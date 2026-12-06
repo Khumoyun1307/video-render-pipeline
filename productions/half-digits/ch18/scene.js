@@ -4,6 +4,7 @@
 (function () {
   var at = K.at, ft = K.ft;
   var tl = K.begin({ register: "counter", drift: 0 });
+  K.driftEl.style.clipPath = "inset(68px)";                          /* static clip of the camera layer to the plate interior: the zoomed axis never runs through the double border */
   var DG = K.data("d_digits"), D = DG.pair, CE = K.data("d_ceiling"), DV = K.data("d_divisor");
 
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }
@@ -55,8 +56,8 @@
   var gnum = K.num(s2, { x: GX + CW / 2, y: BASE - GH - 12, text: CE.ceiling, size: 56, color: "fg2", align: "center", valign: "bottom" });
   lining(gnum); gnum["in"](tl, tAllow, { dur: 0.4 });
   var inum = K.num(s2, { x: IX + CW + 30, y: BASE - 52, text: CE.miss, size: 56, align: "left", valign: "middle" });
-  lining(inum); inum["in"](tl, tFar, { dur: 0.4 });
-  K.cam.to(tl, tFar + 0.1, { x: 1370, y: 740, zoom: 1.8 }, { dur: tDiv - tFar - 0.1, ease: "power2.inOut" });   /* the push runs on to the flip */
+  lining(inum); inum["in"](tl, tFar, { dur: 0.3, ease: "power2.out" });
+  K.cam.to(tl, tFar, { x: 1370, y: 740, zoom: 1.8 }, { dur: tDiv - tFar, ease: "power2.inOut" });   /* the push runs on to the flip */
 
   /* ================= 18C: twelve and twenty-eight (WK) ================= */
   /* the ground flips to ink from the pushed framing; the 18B plate fades under the flip and the camera resets only once it is gone */

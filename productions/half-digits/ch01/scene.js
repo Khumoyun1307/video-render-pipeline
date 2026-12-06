@@ -10,7 +10,7 @@
   sc0.el.style.opacity = "1"; sc0.el.style.visibility = "visible";
   var scl = ST.scales[2];                                  /* X = 1000: li(x) from 2 to 1000, shape only */
   var xs = K.linspace(0, scl.X, scl.li.length);
-  var ax = K.axes(sc0, { x: 412, y: 230, w: 1096, h: 530, x0: 0, x1: scl.X, y0: 0, y1: 185, frame: "none" });
+  var ax = K.axes(sc0, { x: 412, y: 180, w: 1096, h: 470, x0: 0, x1: scl.X, y0: 0, y1: 185, frame: "none" });
   var li = K.curve(ax, { xs: xs, ys: scl.li, color: "fg2", width: 4 });
 
   /* ---- scene one: the 10^24 pair ---- */
@@ -36,7 +36,7 @@
   /* beat 3: one grey li curve crosses behind both rows, then fades */
   var tCurve = at("curve", 16.48);
   /* the plot is laid out so that, under the camera at this moment, its span is screen x 160..1760 (nothing off-frame) */
-  li.draw(tl, tCurve, { dur: 1.5, ease: "power1.inOut" });
+  li.draw(tl, tCurve, { dur: 1.5, ease: "power1.out" });
   li.out(tl, tCurve + 1.6, { dur: 1.2 });
 
   /* beat 4: the 12 true matches turn ink, left to right, finishing just before the pause */

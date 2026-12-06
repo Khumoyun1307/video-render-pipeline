@@ -1,2 +1,4 @@
-/* ch07: A01 renders are white scans: they sit in the paper (multiply), no sepia. */
-#f680 img { mix-blend-mode: multiply; filter: none; }
+/* ch07: the p. 680 page is a printed page: paper to white, then the ink-only filter #hfInk (defined in scene.js): white becomes alpha 0,
+   so no box, backing or shadow remains on the film's ground. */
+#f680 { background: transparent !important; box-shadow: none !important; }
+#f680 img { mix-blend-mode: multiply; filter: grayscale(1) brightness(1.03) contrast(1.12) url(#hfInk) !important; }

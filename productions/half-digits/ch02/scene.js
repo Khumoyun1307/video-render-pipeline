@@ -99,6 +99,8 @@
   var B = P.blocks;
   var bars = K.bars(ax, { xs: B.map(function (v, i) { return i + 0.5; }), values: B, width: 84, color: "fg", size: 44 });
   bars.nums.forEach(function (nm) { nm.el.classList.add("k-lining"); });
+  /* the bars below the level line (107, 110, 112): their numerals stand clear above the line (glyph bottoms at least 8 px over it) */
+  [[7, 20], [8, 11], [9, 3]].forEach(function (u) { var el = bars.nums[u[0]].el; el.style.top = (parseFloat(el.style.top) - u[1]) + "px"; });
   var keys = ["b1", "b2", "b3", "b4", "b5", "b6"], fb = [34.37, 36.45, 38.74, 40.64, 41.84, 43.25];
   /* bars 1 to 6: bar 1 rises on its cue; for 3 and 6 the numeral (60 % into the rise) lands on the spoken number */
   var numAt = { 2: K.words("b3") ? K.words("b3")[4] : 39.846, 5: K.words("b6") ? K.words("b6")[2] : 44.293 };

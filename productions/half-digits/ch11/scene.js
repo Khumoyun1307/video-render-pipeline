@@ -34,7 +34,7 @@
     [page, pageV].forEach(function (pg) { pg.el.style.overflow = "hidden"; pg.img.style.transform = "scale(1.07)"; });
     gsap.set(page.el, { transformOrigin: "530px 415px" });          /* world (1250, 540) in each leaf's own box */
     gsap.set(pageV.el, { transformOrigin: "-8px 415px" });
-    page["in"](tl, tDrawer - 0.3); pageV["in"](tl, tDrawer - 0.2);
+    page["in"](tl, tDrawer - 0.3, { dur: 0.25 }); pageV["in"](tl, tDrawer - 0.2, { dur: 0.25 });   /* quick fade at the final tone */
     page.push(tl, tDrawer + 0.7, { to: 1.04, dur: tSieg - tDrawer - 0.7 });
     pageV.push(tl, tDrawer + 0.7, { to: 1.04, dur: tSieg - tDrawer - 0.7 });
     ft(tl, [page.el, pageV.el], { opacity: 1 }, { opacity: 0.7, duration: 0.6, ease: "power1.inOut" }, tRed);
@@ -43,9 +43,9 @@
     ft(tl, pageV.el, { x: 0 }, { x: 760, duration: 0.9, ease: "power2.in" }, tSieg + 0.1);
     K.enter(tl, tDrawer, slipR, { from: "up", dist: 20, dur: 0.4, ease: "power3.out" });
     K.enter(tl, tRed, slipH, { from: "up", dist: 20, dur: 0.5, ease: "power3.out" });
-    K.exit(tl, tSieg, slipR, { dur: 0.5 });
-    K.exit(tl, tSieg, slipH, { dur: 0.5 });
-    K.enter(tl, tSieg + 0.1, slipS, { from: "up", dist: 20, dur: 0.5, ease: "power3.out" });
+    K.exit(tl, tSieg, slipR, { dur: 0.15 });                 /* the outgoing slips are fully gone before the incoming one appears */
+    K.exit(tl, tSieg, slipH, { dur: 0.15 });
+    K.enter(tl, tSieg + 0.2, slipS, { from: "up", dist: 20, dur: 0.4, ease: "power3.out" });
   } else {
     K.enter(tl, tDrawer, slipR, { from: "up", dist: 26, dur: 0.6, ease: "power3.out" });
     K.enter(tl, tRed, slipH, { from: "up", dist: 26, dur: 0.5, ease: "power3.out" });
@@ -175,7 +175,16 @@
   var tRise = tNight;
   rb.breakIn(tl, tNight - 0.05, 0);
   m1104.out(tl, tNight, { dur: 0.3 });
-  rb.view(tl, tRise, { lo: BAND.from - 40, hi: BAND.to + 40 }, { dur: 2.0, ease: "power2.inOut" });
+  /* the rise is one 2.0 s move (power2.inOut). Its path keeps the line and the break in view as long as it can: the view top climbs
+     exponentially to the band while the low end stays near the foot, then the low end follows in the last part and the view closes on the band */
+  var LO1 = BAND.from - 40, HI1 = BAND.to + 40, QR = { e: 0 }, lnH0 = Math.log(1600), lnH1 = Math.log(HI1), KR = 19;
+  function riseRender() {
+    var e = QR.e, lo = LO1 * Math.pow(e, KR), hi = Math.exp(lnH0 + (lnH1 - lnH0) * Math.pow(Math.min(1, e / 0.9), 1.8));
+    rb.state.lo = lo; rb.state.ls = Math.log(Math.max(1, hi - lo)); rb.render();
+  }
+  K.drive(tl, tRise, QR, { e: 0 }, { e: 1 }, 2.0, "power2.inOut", riseRender);
+  rb.cur = { lo: LO1, hi: HI1 };
+  rb.ticksOut(tl, tRise);
   rb.bandIn(tl, tRise + 2.0, 0, { dur: 0.6 });
 
   var sC = K.scene("clock");

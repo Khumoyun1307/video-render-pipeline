@@ -72,15 +72,22 @@
   var sl3 = K.slip(s1, { text: "BOMBIERI", x: 150, y: 560, ink: true });
   sl1["in"](tl, tWeil, { dur: 0.4 });
   sl2["in"](tl, tDel, { dur: 0.4 });
-  sl1.out(tl, tBom, { dur: 0.4 }); sl2.out(tl, tBom, { dur: 0.4 });
-  sl3["in"](tl, tBom, { dur: 0.4 });
+  sl1.out(tl, tBom, { dur: 0.2 }); sl2.out(tl, tBom, { dur: 0.2 });   /* old slips clear first, then the new one comes in on the same spot */
+  sl3["in"](tl, tBom + 0.2, { dur: 0.2 });
 
   /* ---- beat 9: the ring closes and brightens; the ring (and its clock) drifts left; the dimmed line runs on, unclosed ---- */
   K.draw(tl, tGeo, [circ], { dur: 1.2, ease: "power1.inOut" });
   ft(tl, R.el, { opacity: 0.92 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, tGeo);
   [R.el, M.el].forEach(function (e) { ft(tl, e, { x: 0 }, { x: -230, duration: 2.0, ease: "power2.inOut" }, tGeo); });
-  /* beat 10: hold to the out */
+  /* beat 10: hold to the out; the ring and its clock ease back toward the frame centre once the drift has ended */
+  [R.el, M.el].forEach(function (e) { ft(tl, e, { x: -230 }, { x: -110, duration: 1.5, ease: "power1.inOut" }, tGeo + 2.0); });
 
-  K.joinOut(tl, { to: "counter" });   /* scenes fade and the ground returns to paper: the last frame is bare paper */
+  var tj = K.joinOut(tl, { to: "counter" });   /* scenes fade and the ground returns to paper: the last frame is bare paper */
+  /* ring, clock, line and slip are gone before the ground passes mid-grey (no dark negative ghost) */
+  var tg = tj + 0.19;
+  ft(tl, R.el, { opacity: 1 }, { opacity: 0, duration: tg - tj, ease: "none" }, tj);
+  ft(tl, M.el, { opacity: 1 }, { opacity: 0, duration: tg - tj, ease: "none" }, tj);
+  ft(tl, line.el, { opacity: 0.4 }, { opacity: 0, duration: tg - tj, ease: "none" }, tj);
+  ft(tl, sl3.el, { opacity: 1 }, { opacity: 0, duration: tg - tj, ease: "none" }, tj);
   K.end();
 })();

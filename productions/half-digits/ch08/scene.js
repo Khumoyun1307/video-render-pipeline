@@ -3,6 +3,24 @@
 (function () {
   var at = K.at, ft = K.ft, f1 = function (n) { return (Math.round(n * 10) / 10).toString(); };
   var tl = K.begin({ register: "record", red: true, drift: 0 });
+  /* ink-only printing: the scan's white becomes transparent (alpha = darkness), so a printed page leaves no box on the ground */
+  if (!document.getElementById("hfInkDefs")) {
+    var NS = "http://www.w3.org/2000/svg", sv0 = document.createElementNS(NS, "svg");
+    sv0.setAttribute("id", "hfInkDefs"); sv0.setAttribute("width", "0"); sv0.setAttribute("height", "0"); sv0.style.cssText = "position:absolute;width:0;height:0";
+    sv0.innerHTML = '<filter id="hfInk" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.18  -0.36 -0.708 -0.132 0 1.12"/></filter>';
+    document.body.appendChild(sv0);
+  }
+  function inkPage(f) { f.el.classList.add("inkpage"); return f; }
+  /* a full-strength copy of the page seen only through a soft-edged window; the page itself is dimmed by opacity, so no veil colour is laid on the ground */
+  function ghost(f, rects, w, h, src, pos) {
+    var wrap = document.createElement("div"), im = document.createElement("img");
+    var g = rects.map(function (r) { return '<rect x="' + (r.x - 5) + '" y="' + (r.y - 4) + '" width="' + (r.w + 10) + '" height="' + (r.h + 8) + '"/>'; }).join("");
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter><g filter="url(#b)" fill="#fff">' + g + '</g></svg>';
+    var m = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
+    wrap.className = "inkghost"; wrap.style.cssText = "position:absolute;left:0;top:0;width:" + w + "px;height:" + h + "px;pointer-events:none;-webkit-mask-image:" + m + ";mask-image:" + m + ";-webkit-mask-size:" + w + "px " + h + "px;mask-size:" + w + "px " + h + "px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat";
+    im.src = src; im.alt = ""; im.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:" + pos;
+    wrap.appendChild(im); f.el.appendChild(wrap); return wrap;
+  }
   var VERSION = { euler: "A", zeta: "A" };   /* archive beats: "A" = real scan laid in (placed by the producer), "B" = dated slip and typeset stand-in */
   var Z = K.data("d_zeros20"), SV = K.data("d_sieve"), SC = K.data("d_scanA"), RB = K.data("d_rebuild20");
   function pulse(tl2, t, el, a, b, dur) { ft(tl2, el, { opacity: a }, { opacity: b, duration: dur / 2, ease: "power1.out" }, t); ft(tl2, el, { opacity: b }, { opacity: a, duration: dur / 2, ease: "power1.in" }, t + dur / 2); }
@@ -72,9 +90,9 @@
   function sieveStep(t, step, lead) {
     step.drop.forEach(function (m, j) {
       var b = bars.bars[m - 1], t0 = t + j * 0.012;
-      ft(tl, b, { y: 0, opacity: 1 }, { y: -16, duration: lead, ease: "power2.out" }, t0);
-      /* the bar sinks into the baseline as it shrinks (bottom-anchored), so nothing is ever drawn below the baseline */
-      ft(tl, b, { y: -16, scaleY: 1, opacity: 1 }, { y: 0, scaleY: 0, opacity: 0, duration: 0.5, ease: "power2.in" }, t0 + lead);
+      /* each falling bar shrinks from its own bottom edge to height 0 on the baseline and is hidden only after that; nothing lifts, nothing detaches */
+      ft(tl, b, { scaleY: 1 }, { scaleY: 0, duration: 0.5, ease: "power2.in" }, t0 + lead);
+      tl.set(b, { opacity: 0 }, t0 + lead + 0.5);
       stackBar(t0 + lead, m - 1, 1, 0, 0.5, "power2.in");
     });
   }
@@ -138,11 +156,13 @@
   ft(tl, zeta.el, { scale: 1.0 }, { scale: 1.1, duration: 7.5, ease: "power1.inOut" }, tZ + 0.7);
   if (VERSION.zeta === "A") {
     var PG = { blend: "multiply", flat: true, srcW: 1280, srcH: 1904 };              /* print on paper: multiply on the plate's ground, no sepia, no shadow, no edge line */
-    var fP1 = K.archive(sR, Object.assign({ id: "fP1", x: 640, y: 30, w: 1100, h: 420, rot: 0, pos: "50% 100%", src: "assets/img/riemann_1859_p671.jpg", alt: "Riemann 1859, p. 671" }, PG));
-    var fP2 = K.archive(sR, Object.assign({ id: "fP2", x: 640, y: 450, w: 1100, h: 600, rot: 0, pos: "50% 0%", src: "assets/img/riemann_1859_p672.jpg", alt: "Riemann 1859, p. 672" }, PG));
+    var P2W = 1100, P2H = 336, P2POS = "50% 0%";   /* p. 671: the top crop falls in the gap between two lines (row 1376 of the scan); p. 672: the bottom crop in the gap under the sentence's paragraph (row 391) */
+    var fP1 = inkPage(K.archive(sR, Object.assign({ id: "fP1", x: 640, y: 70, w: 1100, h: 454, rot: 0, pos: "50% 100%", src: "assets/img/riemann_1859_p671.jpg", alt: "Riemann 1859, p. 671" }, PG)));
+    var fP2 = inkPage(K.archive(sR, Object.assign({ id: "fP2", x: 640, y: 470, w: P2W, h: P2H, rot: 0, pos: P2POS, src: "assets/img/riemann_1859_p672.jpg", alt: "Riemann 1859, p. 672" }, PG)));
     fP1["in"](tl, tZeta + 0.2, { dur: 0.6 }); fP2["in"](tl, tZeta + 0.3, { dur: 0.6 });
     ft(tl, sR.el, { y: 0 }, { y: -60, duration: 10, ease: "none" }, tZeta + 0.8);
-    fP2.windows(tl, tZ, [{ x: 215, y: 198, w: 855, h: 108 }]);   /* the first full sentence of p. 672: "... bezeichne ich durch zeta(s)" */
+    var gW = ghost(fP2, [{ x: 215, y: 198, w: 855, h: 108 }], P2W, P2H, "assets/img/riemann_1859_p672.jpg", P2POS);   /* the first full sentence of p. 672, kept at full strength */
+    ft(tl, fP2.img, { opacity: 1 }, { opacity: 0.3, duration: 0.8, ease: "power1.inOut" }, tZ);   /* the rest of the page steps back */
     ft(tl, fP1.el, { opacity: 1 }, { opacity: 0.45, duration: 0.8, ease: "power1.inOut" }, tZ);   /* p. 671 steps back while the window opens on p. 672 */
     fP1.out(tl, tPagesOut, { dur: 0.4, from: 0.45 }); fP2.out(tl, tPagesOut, { dur: 0.4 });
   } else {
@@ -161,6 +181,15 @@
   tl.set(K.driftEl, { clipPath: "inset(69px 69px 69px 69px)" }, tPlate);
   var pl = K.plane(sP, { x0: 720, y: 1380, re0: -5.5, re1: 9.5, top: -300 });   /* texture extends past the plate (clipped) so it can pan with the ribbon; its own axis is never drawn */
   pl.hatch.el.querySelector("pattern line").setAttribute("stroke-width", "1.5");  /* finer, lighter engraving */
+  /* the hatching is knocked out behind the glyphs "1" and "2" (their boxes plus 6 px): a mask in the hatch region's own pixels (region at x 840, y -300) */
+  (function () {
+    var hx = pl.X(1), hy = -300, g1 = 863, g2 = 960, top = 778 - hy, hh = 50;
+    var d = "M0 0H2400V2000H0Z M" + (g1 - 20 - hx) + " " + top + "h40v" + hh + "h-40Z M" + (g2 - 20 - hx) + " " + top + "h40v" + hh + "h-40Z";
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2000"><path fill-rule="evenodd" d="' + d + '"/></svg>';
+    var m = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
+    var st = pl.hatch.el.style;
+    st.webkitMaskImage = m; st.maskImage = m; st.webkitMaskSize = "2400px 2000px"; st.maskSize = "2400px 2000px"; st.webkitMaskRepeat = "no-repeat"; st.maskRepeat = "no-repeat"; st.webkitMaskPosition = "0 0"; st.maskPosition = "0 0";
+  })();
   Array.prototype.forEach.call(pl.stipple.el.querySelectorAll("pattern circle"), function (c) { c.setAttribute("r", "1.7"); });   /* a firmer stipple */
   var axB = K.axes(sP, { x: 60, y: 750, w: 1800, h: 10, x0: -5.5, x1: 9.5, y0: 0, y1: 1, frame: "x", xticks: [0, 0.5, 1, 2], xlabels: ["0", '<span class="k-math">½</span>', "1", "2"], size: 40 });
   axB.labels[2].style.marginLeft = "24px";                                           /* the tick label 1 stands clear of the edge line (14 px to its right) */
@@ -211,8 +240,10 @@
 
   /* ================= beat 17 : the turning axis (hold 5 s: slide and turn in the first 2 s) ================= */
   [m2, m3].forEach(function (m) { m.out(tl, tS8 - 0.1, { dur: 0.35 }); });
-  var plate = K.scanPlate(sK, { data: SC, x: 160, y: 200, w: 1600, h: 360, amax: 0.16, humpSize: 40 });   /* 60 px lower: its top stays inside the border while it turns */
+  var plate = K.scanPlate(sK, { data: SC, x: 160, y: 240, w: 1600, h: 360, amax: 0.16, humpSize: 40 });   /* 100 px lower than first drafted: its peaks stay inside the border while it turns */
   plate.tickLabels.forEach(function (e) { e.style.fontSize = "36px"; });             /* the plate's pitch numerals stay at 36 px or more */
+  var TL = plate.tickLabels;                                                           /* the end numerals sit 24 px inside the plate's ends; "20" clears the red line by 12 px or more */
+  TL[0].style.left = "24px"; TL[TL.length - 1].style.left = (1600 - 24) + "px"; TL[3].style.left = (plate.X(20) - 32) + "px";
   K.fadeIn(tl, tS8 - 0.15, plate.el, { dur: 0.3 });
   ft(tl, plate.el, { x: -1900 }, { x: 0, duration: 0.75, ease: "power3.out" }, tS8 - 0.15);
   plate.labelsIn(tl, tS8 + 0.4, { dur: 0.3, stagger: 0.05 });

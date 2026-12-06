@@ -5,6 +5,15 @@
   var at = K.at, ft = K.ft;
   var VERSION = { suggested: "A" };                 // beat 11: "A" = p. 680 (K.archive), "B" = the small plate with ticks (kept behind the switch)
   var tl = K.begin({ register: "plate", drift: 0 });
+  /* ink-only filter for the p. 680 page: white (after the CSS grayscale/brightness/contrast) becomes transparent, type keeps the ink colour */
+  (function () {
+    if (document.getElementById("hfInkDefs")) return;
+    var ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"); sv.setAttribute("id", "hfInkDefs");
+    sv.setAttribute("width", "0"); sv.setAttribute("height", "0"); sv.setAttribute("style", "position:absolute;left:0;top:0");
+    sv.setAttribute("data-layout-ignore", "");
+    sv.innerHTML = '<filter id="hfInk" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.18  -0.36 -0.708 -0.132 0 1.12"/></filter>';
+    document.body.appendChild(sv);
+  })();
   /* J0: frame 0 is bare paper; the plate border draws in with the first content */
   tl.set(K.borderEl, { opacity: 0 }, 0);
   K.ft(tl, K.borderEl, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 0.2);
@@ -36,7 +45,8 @@
   var STAG = [0, 0, 0, 36, 0, 0, 36, 0];
   var HL = SC.humps.map(function (h, hi) {
     var l = K.num(sA, { x: 160 + pl.X(h.g), y: 300 + pl.Ya(h.a) - 14 - STAG[hi], text: h.g.toFixed(2), size: 36, align: "center", valign: "bottom" });
-    l.el.style.opacity = "0"; return l;
+    l.el.style.opacity = "0"; l.el.style.webkitTextStroke = "9px var(--paper)"; l.el.style.paintOrder = "stroke fill";   /* paper halo: the faint rules never cut a numeral */
+    return l;
   });
   K.fadeIn(tl, tCar + 1.2, HL.map(function (l) { return l.el; }), { dur: 0.4, stagger: 0.12 });
   function lift(t, i, dy, size) { ft(tl, HL[i].el, { y: 0, scale: 1 }, { y: -dy, scale: size / 36, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.out" }, t); }
@@ -69,11 +79,13 @@
     return { line: d, fill: d + " L" + (WX[w.k] + WW) + " " + BY + " L" + WX[w.k] + " " + BY + " Z" };
   }
   var camTop = BY - (WN.plain[2].hump * KP) + 250;                       // world y of the camera centre when the tall hump's top is in frame
-  var tUp = tFlip + 0.8;
-  K.cam.to(tl, tUp, { x: 960, y: camTop, zoom: 1 }, { dur: 3.0, ease: "power2.inOut" });                  // up the tall hump once the flip has finished
-  K.cam.to(tl, tSteady, { x: 960, y: 540, zoom: 1 }, { dur: 2.0, ease: "power2.inOut" });                 // beat 4: back as the right hump falls
+  var tUp = tFlip + 1.8;
+  K.cam.to(tl, tUp, { x: 960, y: camTop, zoom: 1 }, { dur: tSteady - tUp - 0.05, ease: "power2.inOut" });                  // up the tall hump once the flip has finished
+  K.cam.to(tl, tSteady, { x: 960, y: 540, zoom: 1 }, { dur: 1.3, ease: "power1.inOut" });                 // beat 4: back as the right hump falls
   /* the windows are clipped to the plate interior in screen space (static clip on the drift layer; the camera does not move it) */
   K.driftEl.style.clipPath = "inset(68px)";
+  /* a soft 40 px fade at the clip edge, so a hump running up to the plate border fades out instead of ending as a flat slab */
+  K.driftEl.style.webkitMaskImage = "linear-gradient(to bottom, transparent 68px, #000 108px)"; K.driftEl.style.maskImage = K.driftEl.style.webkitMaskImage;
 
   /* ½ between the equal humps, then the print flip */
   var half = K.formula(sB, { x: 960, y: 600, html: K.tex.half, size: 140, align: "center", valign: "middle" });
@@ -151,7 +163,7 @@
   /* every moving shape that depends on history is a function of the time alone */
   var DRs = { p: 0 };
   K.drive(tl, 0, DRs, { p: 0 }, { p: 1 }, K.dur, "none", function () {
-    var t = DRs.p * K.dur, e = io2((t - tSteady) / 2.0);
+    var t = DRs.p * K.dur, e = io2((t - tSteady) / 1.3);
     wins.forEach(function (w) { var p = winPath(w, e); w.line.setAttribute("d", p.line); w.fill.setAttribute("d", p.fill); });
   });
 

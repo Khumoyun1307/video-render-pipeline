@@ -31,15 +31,15 @@
      mirrors to the left at the same height; the whole build is done inside the one-second move */
   ft(tl, eq.el, { y: 0, scale: 1 }, { y: -280, scale: 0.8, duration: 0.9, ease: "power2.inOut" }, tMir);
   var FX = 960, FY0 = 340, FY1 = 830, PY = 585, PD = 280;
-  var rline = K.line(sA, { x1: FX, y1: FY1, x2: FX, y2: FY0, color: "red", width: 4 });
+  var rline = K.line(sA, { x1: FX, y1: FY1, x2: FX, y2: FY0, color: "red", width: 5 });
   rline["in"](tl, tMir + 0.05, { dur: 0.55, ease: "power1.inOut" });
-  var dR = K.dot(sA, { x: FX + PD, y: PY, r: 8, color: "fg2", hollow: true, width: 3 });
-  var dL = K.dot(sA, { x: FX - PD, y: PY, r: 8, color: "fg2", hollow: true, width: 3 });
+  var dR = K.dot(sA, { x: FX + PD, y: PY, r: 11, color: "fg2", hollow: true, width: 3.5 });
+  var dL = K.dot(sA, { x: FX - PD, y: PY, r: 11, color: "fg2", hollow: true, width: 3.5 });
   dR["in"](tl, tMir + 0.3, { dur: 0.3 });
   ft(tl, dL.el, { x: 2 * PD, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power2.inOut" }, tMir + 0.4);   /* the mirror image appears from across the line */
   var guide = K.line(sA, { x1: FX - PD + 16, y1: PY, x2: FX + PD - 16, y2: PY, color: "fg2", width: 2, dash: "7 6" });
   guide["in"](tl, tMir + 0.7, { dur: 0.3 });
-  var sch = K.label(sA, { x: FX + PD / 2, y: PY - 50, text: "schematic", size: 40, italic: true, color: "fg2", align: "center", valign: "middle" });
+  var sch = K.label(sA, { x: FX + PD / 2, y: PY - 50, text: "schematic", size: 48, italic: true, color: "fg2", align: "center", valign: "middle" });
   sch["in"](tl, tMir + 0.5, { dur: 0.4 });
   /* beat 4: the old formula is fully gone, then the generic series arrives in its place in grey; the fold stays */
   var v = K.tex.v, sub = K.tex.sub, sup = K.tex.sup, fr = K.tex.frac;
@@ -50,7 +50,7 @@
   /* beat 5: the grey pair stays off the line beside the series; nothing moves it (a single swell only) */
   pulseS(tOff + 0.8, dR.el, 1.5);
   /* beat 6: the fold, the pair and its label dim to 30 % */
-  [rline.path, dR.el, dL.el, guide.path, sch.el].forEach(function (e) { ft(tl, e, { opacity: 1 }, { opacity: 0.3, duration: 0.6, ease: "power1.inOut" }, tEnough); });
+  [[rline.path, 0.75], [dR.el, 0.6], [dL.el, 0.6], [guide.path, 0.6], [sch.el, 0.6]].forEach(function (e) { ft(tl, e[0], { opacity: 1 }, { opacity: e[1], duration: 0.6, ease: "power1.inOut" }, tEnough); });   /* dimmed but readable: the red line stays above 0.7 */
 
   /* a slow push on the dimmed fold while it waits */
   K.cam.to(tl, tEnough + 0.25, fixAt(FX, 585, 1.06), { dur: 22.7 - (tEnough + 0.25), ease: "none" });
@@ -71,7 +71,7 @@
   var sS = K.scene("slips");
   K.show(tl, tSar - 0.4, sS, { dur: 0.01 });
   var RX = 1300, RYB = 820, RYT = 180, RHI = (RYB - RYT) / 120;
-  var pl = K.plane(sS, { x0: RX - 60, re0: (60 - (RX - 60)) / 120, re1: (1860 - (RX - 60)) / 120, top: 60, y: 1020 });
+  var pl = K.plane(sS, { x0: RX - 60, re0: (-120 - (RX - 60)) / 120, re1: (2040 - (RX - 60)) / 120, top: -120, y: 1200 });   /* texture bleeds 120 px past every frame edge so no rectangle edge shows under the push */
   pl.dim(tl, 0, { to: 0.25, dur: 0.001 });
   pl.hatchIn(tl, tSar - 0.3, { dur: 0.8 }); pl.stippleIn(tl, tSar - 0.3, { dur: 0.8 });
   var rbS = K.ribbon(sS, { x: RX, yBottom: RYB, yTop: RYT, lo: 0, hi: RHI, clip: [140, 850], ticks: [],

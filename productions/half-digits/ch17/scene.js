@@ -20,7 +20,9 @@
   var sA = K.scene("walls");
   K.show(tl, 0, sA, { dur: 0.6 });
   var w = K.walls(sA, { shares: SH, sliver: SL });
-  w.setState(tl, 0, { strip: true, edge: true, sliver: true, line999: true, shares: true, rows: [0, 1, 2, 3, 4], names: false });
+  /* the 0.999 label sits just inside the strip top, left of its dashed line, so its top is below y 124 at identity framing */
+  w.n999.el.style.top = (parseFloat(w.n999.el.style.top) + 22) + "px"; w.n999.el.style.left = (parseFloat(w.n999.el.style.left) - 10) + "px";
+  w.setState(tl, 0,{ strip: true, edge: true, sliver: true, line999: true, shares: true, rows: [0, 1, 2, 3, 4], names: false });
   /* beat 2: row 6, the 2026-08 bar to two thirds, the tag under the share half */
   var r6 = w.rows[5];
 
@@ -84,6 +86,6 @@
 
   K.joinOut(tl, { to: "counter" });
   /* the last stamp is gone before the final frames: bare paper on the last three frames */
-  K.fadeOut(tl, K.dur - 0.45 - 1 / K.FPS, a3.el, { dur: 0.37 });
+  K.fadeOut(tl, K.dur - 0.45 - 1 / K.FPS - 0.40, a3.el, { dur: 0.40 });   /* the stamp is at 0 when the ink to paper flip begins */
   K.end();
 })();

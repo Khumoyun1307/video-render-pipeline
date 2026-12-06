@@ -27,7 +27,7 @@
   var col = K.obj(sA, "k-misscol", { x: 0, y: 0, w: 1920, h: 1080, show: true });
   var rows = [];
   for (var n = 6; n <= 24; n += 2) {
-    var nm = K.num(col, { x: 1680, y: 170 + (n - 6) / 2 * 64, text: "+" + DG.rows[n - 1].miss, size: 40, align: "right", valign: "middle" });
+    var nm = K.num(col, { x: 1160, y: 170 + (n - 6) / 2 * 70, text: "+" + DG.rows[n - 1].miss, size: 52, align: "right", valign: "middle" });
     nm.el.classList.add("k-lining"); nm.el.style.opacity = "1"; rows.push(nm);
   }
   var tFold = tTable + 1.1, tFoldEnd = tToo - 0.01;
@@ -59,6 +59,7 @@
   var dsh = K.obj(sA, "k-gapdash", { x: 0, y: 0, w: 3400, h: 1080, show: true });
   var dss = K.svgIn(dsh.el, 3400, 1080);
   K.sv("path", { d: "M" + g.xEnd + " 620 H3400", fill: "none", "stroke-width": 2.2, "stroke-dasharray": "12 8", style: "stroke:var(--fg2)" }, dss);
+  gsap.set(dsh.el, { opacity: 0 });                              /* nothing of the dashed line shows before it draws */
   K.fadeIn(tl, tInf, dsh.el, { dur: 1.0, ease: "power1.out" });
   K.cam.to(tl, tInf + 1.5, { x: 1850, zoom: 1.04 }, { dur: tD317 - tInf - 1.5, ease: "power1.inOut" });
   g.bigIn(tl, tD317);
@@ -100,7 +101,7 @@
   rb.frame(tl, tPlatt, { dur: 0.6 });
   rb.breakIn(tl, tPlatt + 0.3, 0, { dur: 0.3 });
   rb.litIn(tl, tPlatt + 0.4, 0, { dur: 0.6 });
-  var slPT = K.slip(sC, { text: "DAVE PLATT · TIM TRUDGIAN · 2020", x: 150, y: 760 });
+  var slPT = K.slip(sC, { text: "DAVE PLATT · TIM TRUDGIAN · 2020", x: 880, y: 760 });   /* right of the strip: the whole width clears x 700..860 */
   slPT["in"](tl, tPlatt, { dur: 0.4 });
 
   /* beat 10: on `height` the break closes and the line extends solid as one move with the exponential pull-back (5 s), on to exactly 3 x 10^12 */
@@ -130,9 +131,9 @@
   gsap.set(dl.el, { clipPath: "inset(" + (yTop + 4).toFixed(1) + "px 0px 0px 0px)" });
   ft(tl, dl.el, { clipPath: "inset(" + (yTop + 4).toFixed(1) + "px 0px 0px 0px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: 1.0, ease: "power1.inOut" }, tEvid);
   /* beat 13: Platt and Trudgian's slip gives way to Sarnak's */
-  slPT.out(tl, tSarnak, { dur: 0.4 });
+  slPT.out(tl, tSarnak, { dur: 0.15 });                                     /* fully gone before the next slip appears */
   var slSar = K.slip(sC, { text: "PETER SARNAK", x: 150, y: 760 });
-  slSar["in"](tl, tSarnak + 0.1, { dur: 0.4 });
+  slSar["in"](tl, tSarnak + 0.2, { dur: 0.4 });
   /* beats 14-15: the camera rises along the grey dashed line; the solid red falls out of the bottom; only the dashed line, rising.
      Both labels are carried down with the red top and leave the frame with it */
   tl.set(dl.el, { opacity: 0 }, tBeyond - 0.02);
