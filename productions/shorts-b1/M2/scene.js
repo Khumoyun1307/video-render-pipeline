@@ -210,7 +210,7 @@
   var L1c = cc.stroke([[120, 170], [900, 510]], { w: 18, smooth: false, seed: 4, wob: 2.5, color: INK });
   /* second, thicker lines (they carry no values, no ticks, no time scale) */
   var L2r = rc.stroke([[120, 180], [900, 180]], { w: 26, smooth: false, seed: 5, wob: 2, color: INK });
-  var L2c = cc.stroke([[120, 170], [570, 366]], { w: 26, smooth: false, seed: 6, wob: 2, color: INK });
+  var L2c = cc.stroke([[120, 170], [900, 510]], { w: 26, smooth: false, seed: 6, wob: 2, color: INK });
   function ghost(canvas, a, b) { var g = sv("path", { d: "M" + a[0] + " " + a[1] + " L" + b[0] + " " + b[1], fill: "none", stroke: INK, "stroke-width": 6, "stroke-dasharray": "18 14", "stroke-linecap": "round", opacity: 0 }, canvas.svg); return g; }
   var gR = ghost(rc, [120, 180], [900, 520]), gC = ghost(cc, [120, 170], [900, 510]);
   tl.set([L1r, L1c], { opacity: 0 }, tOnly); tl.set([gR, gC], { opacity: 1 }, tOnly);
