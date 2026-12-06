@@ -1,0 +1,2 @@
+/* ch07: A01 renders are white scans: they sit in the paper (multiply), no sepia. */
+#f680 img { mix-blend-mode: multiply; filter: none; }

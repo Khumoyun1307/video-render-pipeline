@@ -18,7 +18,7 @@
     var fb = K.archive(sA, { id: "ch03-schulze", x: 700, y: 40, w: 1000, h: 1000, src: "assets/img/schulze_1778_v1_scan284.jpg", alt: "Schulze 1778, p. 259" });
     fb["in"](tl, tBook, { dur: 0.9 });
     fb.el.style.transformOrigin = "12% 40%";
-    fb.push(tl, tBook + 0.9, { to: 1.06, dur: tAcc - 0.2 - tBook - 0.9 });
+    fb.push(tl, tBook + 0.9, { to: 1.06, dur: tAcc - 0.8 - tBook - 0.9 });
     K.src(sA, { x: 150, y: 712, text: "Schulze, 1778 · SUB Göttingen" })["in"](tl, tBook + 0.3, { dur: 0.4 });
   } else {
     var win = K.obj(sA, "k-win", { x: 130, y: 130, w: 1660, h: 580, show: true });
@@ -62,14 +62,14 @@
     return hd;
   }
   var sB = K.scene("blocks");
-  K.hide(tl, tAcc - 0.2, sA, { dur: 0.7 });
+  K.hide(tl, tAcc - 0.75, sA, { dur: 0.5 });          /* the page is gone before the plate border comes in */
   K.show(tl, tAcc, sB, { dur: 0.4 });
   K.register(tl, tAcc, "plate", { dur: 0.6 });
   K.slip(sB, { text: "GAUSS · 1791" })["in"](tl, tAcc + 0.1, { dur: 0.4 });
   var base1 = K.line(sB, { x1: NX0, y1: BY, x2: NX0 + 1600, y2: BY, width: 2.2, color: "fg" });
   base1["in"](tl, tAcc + 0.2, { dur: 0.7 });
   var row1 = tickRow(sB, 0, pr.filter(function (p) { return p <= 10000; }));
-  K.wipeIn(tl, tAcc + 0.5, row1.el, { dur: 1.3, from: "left", ease: "power1.inOut" });
+  K.wipeIn(tl, tAcc + 0.65, row1.el, { dur: 1.3, from: "left", ease: "power1.inOut" });
   function brIn(b, t) { K.draw(tl, t, b.path, { dur: 0.25 }); K.enter(tl, t + 0.1, b.lab, { from: "up", dist: 14, dur: 0.25 }); }
   function brOut(b, t) { K.fadeOut(tl, t, [b.el, b.lab.el], { dur: 0.15 }); }
   var brs = [];
@@ -119,9 +119,13 @@
   f14["in"](tl, tFour + 0.2, { dur: 0.4 });
   f14.out(tl, tTwo - 0.05, { dur: 0.05 });
   /* beat 7: cut - the plot becomes a small inset at lower left; set apart at top right: 1/230 with 10^100 */
-  tl.set([z.el, frm.el], { transformOrigin: "0px 480px", scale: 0.5 }, tTwo);
-  var f230 = K.formula(sC, { x: 1290, y: 440, html: K.tex.frac("1", "230"), size: 220, align: "center", valign: "middle" });
-  var p100 = K.num(sC, { x: 1470, y: 400, text: K.fmt.pow10(100), html: true, size: 96, align: "left", valign: "middle" });
+  tl.set([z.el, frm.el], { transformOrigin: "0px 480px", scale: 0.5, y: -40 }, tTwo);
+  tl.set(z.el.querySelector("path"), { attr: { "stroke-width": 6 } }, tTwo);                       /* the inset keeps a 3 px line */
+  tl.set(frm.el.querySelectorAll("path,line"), { attr: { "stroke-width": 4 } }, tTwo);
+  tl.set(z.el.querySelector("path"), { attr: { "stroke-width": 3 } }, tAdd - 0.3);
+  tl.set(frm.el.querySelectorAll("path,line"), { attr: { "stroke-width": 2.2 } }, tAdd - 0.3);
+  var f230 = K.formula(sC, { x: 1290, y: 540, html: K.tex.frac("1", "230"), size: 220, align: "center", valign: "middle" });
+  var p100 = K.num(sC, { x: 1470, y: 500, text: K.fmt.pow10(100), html: true, size: 96, align: "left", valign: "middle" });
   p100.el.classList.add("k-lining");
   f230["in"](tl, tTwo, { dur: 0.3 }); p100["in"](tl, tTwo + 0.55, { dur: 0.4, from: "up" });
   K.cam.to(tl, tTwo + 0.8, { x: 960, y: 500, zoom: 1.05 }, { dur: 10.5, ease: "sine.inOut" });          /* a slow approach on 1/230 */
@@ -129,7 +133,7 @@
   K.cam.to(tl, tAdd + 2.0, { x: 1000, y: 520, zoom: 1.06 }, { dur: tOpen - tAdd - 2.2, ease: "sine.inOut" });   /* the plot stands while the narration works through the counts */
   /* beat 8: the plot comes back to full size and the grey li curve is laid along the staircase in one stroke */
   f230.out(tl, tAdd - 0.5, { dur: 0.4 }); p100.out(tl, tAdd - 0.5, { dur: 0.4 });
-  K.ft(tl, [z.el, frm.el], { scale: 0.5 }, { scale: 1, duration: 0.8, ease: "power2.inOut" }, tAdd - 0.3);
+  K.ft(tl, [z.el, frm.el], { scale: 0.5, y: -40 }, { scale: 1, y: 0, duration: 0.8, ease: "power2.inOut" }, tAdd - 0.3);
   z.liIn(tl, tAdd + 0.6, { dur: 1.2 });
   /* beat 9: the guess row of ch01 slides across the bottom and out */
   var guess = K.digits(sC, { x: 960, baseline: 800, text: DG.pair.guess, size: 64, cellPx: 40, groups: 16, bold: true, align: "center", state: "grey" });
@@ -148,10 +152,10 @@
   sl["in"](tl, isA ? tNever + 1.3 : tEnc, { dur: 0.6 });
   if (isA) {
     /* version A: the letter as printed in Gauss's Werke II (a later printing: `later copy`); held wide so no table row is legible */
-    var fe = K.archive(sD, { id: "ch03-werke", x: 820, y: 20, w: 1040, h: 1040, src: "assets/img/gauss_werke2_leaf_n454.jpg", srcW: 1588, srcH: 2400, alt: "Gauss, Werke II, p. 445" });
+    var fe = K.archive(sD, { id: "ch03-werke", x: 900, y: 20, w: 960, h: 1040, src: "assets/img/gauss_werke2_leaf_n454.jpg", srcW: 1588, srcH: 2400, alt: "Gauss, Werke II, p. 445" });
     /* the six-row table stays illegible: a paper wash over it (the kit's mask idiom), so the leaf can still run the full frame height */
     var wash = K.mk("div", "k-fac-mask", fe.el);
-    wash.style.cssText += ";left:156px;top:423px;width:742px;height:282px;opacity:0.95";
+    wash.style.cssText += ";left:144px;top:391px;width:686px;height:260px;opacity:0.95";
     fe["in"](tl, tNever + 0.4, { dur: 0.9 });        /* the leaf is laid in as soon as the plot is gone, so the slip never waits on bare paper */
     fe.el.style.transformOrigin = "50% 22%";
     fe.push(tl, tNever + 1.4, { to: 1.06, dur: K.dur - tNever - 2.8 });

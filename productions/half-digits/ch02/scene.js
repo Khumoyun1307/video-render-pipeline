@@ -15,7 +15,7 @@
   hair["in"](tl, 0.05, { dur: 0.55, ease: "power2.inOut" });
 
   var dots = [];
-  for (var n = 1; n <= 100; n++) dots.push(K.dot(sA, { x: xOf(n), y: CY, r: 4, color: "fg" }));
+  for (var n = 1; n <= 100; n++) dots.push(K.dot(sA, { x: xOf(n), y: CY, r: 6, color: "fg" }));
   var tStart = at("start", 0.66);
   K.ft(tl, dots.map(function (d) { return d.el; }), { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 1.2 / 99, ease: "back.out(2)" }, tStart);
 
@@ -26,8 +26,8 @@
   K.cam.to(tl, W2[1] + 0.3, { x: 960, y: 540, zoom: 1.0 }, { dur: 1.2, ease: "power2.inOut" });
   var tRest = W2[2];
   primes.forEach(function (p, i) {
-    var h = i % 2 === 0 ? 66 : 120;                         /* alternate heights keep neighbouring numerals (2 steps apart) from touching */
-    var nm = K.num(sA, { x: xOf(p), y: CY - h, text: String(p), size: 40, align: "center", valign: "middle" });
+    var h = i % 2 === 0 ? 84 : 160;                         /* alternate heights keep neighbouring numerals (2 steps apart) from touching */
+    var nm = K.num(sA, { x: xOf(p), y: CY - h, text: String(p), size: 52, align: "center", valign: "middle" });
     nm.el.classList.add("k-lining");
     numerals[p] = nm;
     var t = i < 6 ? tPrime[i] : tRest + 0.1 + (i - 6) * 0.045;
@@ -40,9 +40,9 @@
   var tBuilt = at("built", 12.34), x60 = xOf(60), d60 = dots[59];
   K.ft(tl, d60.el, { y: 0 }, { y: 120, duration: 0.55, ease: "power3.inOut" }, tBuilt + 0.4);
   [2, 2, 3, 5].forEach(function (f, i) {
-    var xi = x60 + (i - 1.5) * 84, ti = tBuilt + 1.5 + i * 0.28;
-    K.line(sA, { x1: x60, y1: CY + 120, x2: xi, y2: CY + 205, width: 1.8, color: "fg" })["in"](tl, ti, { dur: 0.4 });
-    var nm = K.num(sA, { x: xi, y: CY + 240, text: String(f), size: 48, align: "center", valign: "middle" });
+    var xi = x60 + (i - 1.5) * 110, ti = tBuilt + 1.5 + i * 0.28;
+    K.line(sA, { x1: x60, y1: CY + 120, x2: xi, y2: CY + 215, width: 3, color: "fg" })["in"](tl, ti, { dur: 0.4 });
+    var nm = K.num(sA, { x: xi, y: CY + 255, text: String(f), size: 56, align: "center", valign: "middle" });
     nm.el.classList.add("k-lining");
     nm["in"](tl, ti + 0.2, { from: "up", dur: 0.4 });
   });
@@ -83,7 +83,7 @@
   K.enter(tl, tRun0 + tRunDur, right, { from: "right", dist: 50, dur: 0.5, ease: "power3.out" });
 
   /* ============ 2B: blocks of a thousand (plate) ============ */
-  /* the run of composites stays on screen through the next sentence (a slow push on it), and the plate
+  /* the run of composites stays on screen through the sentence that introduces the block counts (a slow push on it), and the plate
      cuts in 0.9 s before the first count, so its border never waits alone: the first bar rises within 0.6 s of the axes (density rule 5) */
   var tBl = at("b1", 34.37) - 0.9;
   K.cam.to(tl, tRun0 + tRunDur + 0.6, { x: X0 + nGap * DX + 150, zoom: 1.12 }, { dur: tBl - (tRun0 + tRunDur + 0.6) - 0.1, ease: "sine.inOut" });

@@ -1,0 +1,3 @@
+/* ch18: styles that belong to this chapter only. Use the kit's variables (var(--fg), var(--fg2), var(--redc), var(--paper), var(--ink)).
+   Fonts: only "Plate" (Gelasio), "PMath" / "PMathI" (KaTeX) from assets/kit/fonts, with a generic fallback (serif).
+   Never name a system font here. Labels at least 32 px, essential text at least 36 px, nothing below y 850. */
