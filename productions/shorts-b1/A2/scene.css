@@ -1,0 +1,9 @@
+/* A2 - poster look: signal yellow, ink, rose only for "answers" and the "wrong" part of the bar. */
+.a2-t{position:absolute;font-family:"InterBlack","InterSB",sans-serif;font-weight:900;color:#141414;white-space:nowrap;line-height:1;text-align:center}
+.a2-l{text-align:left}
+.a2-hand{font-family:"InterBlack","InterSB",sans-serif;font-weight:900;font-size:42px;color:#141414;position:absolute;white-space:nowrap;line-height:1}
+.a2-num{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;font-family:"InterBlack",sans-serif;font-weight:900;font-size:200px;line-height:1;letter-spacing:-0.02em;color:#141414}
+.a2-q span.w{position:relative;display:inline-block}
+.a2-q span.w svg{position:absolute;left:0;top:86%;width:100%;height:22px;overflow:visible}
+.a2-cut{font-family:"Cut","InterBlack",sans-serif;font-weight:900;color:#141414;position:absolute;text-align:center;line-height:.95;white-space:nowrap}
+.a2-ab{overflow:hidden}
