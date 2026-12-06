@@ -1,0 +1,5 @@
+/* BATCH STYLESHEET (ep.css) - the batch's own library, loaded after the kit and before scene.css in every Short.
+   1. Restyle a look by changing its variables (defined in kit/kit.css :root), for example:
+        :root { --poster-bg:#2a5bd7; --poster-hi:#ffd23f; --test-bg:#0e1020; --doodle-orange:#e4572e; --cap-hi:#ffd23f; }
+   2. The accent (one colour, one meaning, never alone): :root { --accent:#rrggbb; --accent-ink:#rrggbb; --accent-on:#rrggbb; }
+   3. Styles of the objects defined in ep.js. Fonts only "Geo", "Hand", "InterSB" with a generic fallback; small labels >= 40 px, essential text >= 54 px. */

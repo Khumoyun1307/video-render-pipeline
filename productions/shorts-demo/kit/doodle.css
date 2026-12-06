@@ -1,0 +1,3 @@
+/* SHORTS KIT: styles of the marker-doodle look (doodle.js). The paper ground itself is .k-g-doodle in kit.css. */
+.k-doodle{pointer-events:none}
+.k-doodle-svg{overflow:visible}

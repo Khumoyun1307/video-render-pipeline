@@ -1,0 +1,7 @@
+/* SHORTS KIT: styles of the test and poster look helpers (looks.js). Flat colour only. Variables are defined in kit.css (:root). */
+.k-stim{display:flex;align-items:center;justify-content:center;text-align:center}
+.k-stim-t{font-family:"InterSB",sans-serif;font-weight:600;line-height:1;white-space:nowrap;color:var(--test-ink);letter-spacing:-.01em}
+.k-numeral{font-family:"InterSB",sans-serif;font-weight:600;line-height:.92;letter-spacing:-.045em;white-space:nowrap;color:var(--poster-ink)}
+.k-line{position:absolute}
+.k-slab{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center}
+.k-slab-t{font-family:"InterSB",sans-serif;font-weight:600;line-height:1.05;white-space:nowrap}
