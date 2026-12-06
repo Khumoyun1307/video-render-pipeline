@@ -226,7 +226,7 @@
   var nameT = txt(tagB, "t1-lab", "Brashier et al., 2020", 98, 548, 600, 50, 48);
   tagT.el.style.opacity = "1"; nameT.el.style.opacity = "1";
 
-  var RX0 = 130, RX1 = 870, RXN = 500, RXR2 = RXN + Math.round(0.07 * (RX1 - RX0));
+  var RX0 = 105, RX1 = 885, RXN = 495, RXR2 = RXN + Math.round(0.07 * (RX1 - RX0));
   var TINT_O = "#F9CDA6", TINT_B = "#BFDDF3";
   function card(parent, x, y, w, h, seed, o) {
     var g = wrap(parent); g.el.style.opacity = "0";
@@ -235,44 +235,43 @@
     c.poly(rect(x, y, w, h), o.tint, { wob: 1.2, seed: seed + 2 });
     c.stroke(closeP(rect(x, y, w, h)), { w: 13, seed: seed + 1, smooth: false });
     var r = K.rng(seed * 7);
-    [0, 1, 2].forEach(function (i) { c.stroke([[x + 30, y + 40 + i * 46], [x + 30 + (w - 150) * (i === 2 ? 0.5 : 0.8 + r() * 0.2), y + 40 + i * 46]], { w: 28, color: GREY, seed: seed + 5 + i }); });
+    [0, 1, 2].forEach(function (i) { c.stroke([[x + 34, y + 52 + i * 60], [x + 34 + (w - 170) * (i === 2 ? 0.5 : 0.8 + r() * 0.2), y + 52 + i * 60]], { w: 34, color: GREY, seed: seed + 5 + i }); });
     var out = { g: g, dots: [] };
-    if (o.tick) { var tc = cv(g, x + w - 100, y + h - 90, 100, 90, true); tc.stroke([[x + w - 78, y + h - 42], [x + w - 58, y + h - 20], [x + w - 20, y + h - 66]], { w: 14, seed: seed + 9, smooth: false }); }
-    if (o.dots) o.dots.forEach(function (n, i) { out.dots.push(dot(g, x + 24 + i * 78, y + 2, n, 36)); });
+    if (o.tick) { var tc = cv(g, x + w - 130, y + h - 120, 130, 120, true); tc.stroke([[x + w - 100, y + h - 60], [x + w - 72, y + h - 28], [x + w - 24, y + h - 92]], { w: 17, seed: seed + 9, smooth: false }); }
+    if (o.dots) o.dots.forEach(function (n, i) { out.dots.push(dot(g, x + 30 + i * 90, y + 2, n, 42)); });
     return out;
   }
   /* a round marker on the rail with a label and a short leader line; above = the label sits over the rail */
   function marker(parent, rx, ry, r, color, above, label) {
     var g = wrap(parent); g.el.style.opacity = "0";
-    var c = cv(g, rx - 140, ry - 130, 280, 260, true);
-    var s1 = above ? -1 : 1;
+    var c = cv(g, rx - 170, ry - 200, 340, 400, true);
     c.blob(ell(rx, ry, r, r, 10), color, { seed: above ? 3 : 4, dx: 0, dy: 0, wob: 1 });
-    c.loop(rx, ry, r, r, { w: above ? 12 : 9, seed: above ? 5 : 6 });
-    var sy = above ? ry - r - 66 : ry + 52, SR = rect(rx - 122, sy, 244, 62);
-    c.poly(SR, INK, { dx: 6, dy: 7, wob: 0.6, seed: 2 }); c.poly(SR, WHITE, { wob: 0.6, seed: 3 }); c.stroke(closeP(SR), { w: 6, seed: 4, smooth: false });
-    var l = txt(g, "t1-lab", label, rx - 140, above ? ry - r - 62 : ry + 56, 280, 50, 50); l.el.style.opacity = "1";
+    c.loop(rx, ry, r, r, { w: above ? 14 : 10, seed: above ? 5 : 6 });
+    var sy = above ? ry - r - 76 : ry + 66, SR = rect(rx - 145, sy, 290, 70);
+    c.poly(SR, INK, { dx: 7, dy: 8, wob: 0.6, seed: 2 }); c.poly(SR, WHITE, { wob: 0.6, seed: 3 }); c.stroke(closeP(SR), { w: 7, seed: 4, smooth: false });
+    var l = txt(g, "t1-lab", label, rx - 170, sy + 6, 340, 56, 56); l.el.style.opacity = "1";
     return g;
   }
   function rail(parent, ry) {
-    var c = cv(parent, 90, ry - 50, 840, 100, false);
-    c.stroke([[RX0, ry], [RXN - 160, ry + 3], [RX1, ry - 2]], { w: 24, seed: 3, taper: [0.9, 0.9] });
-    [RX0, RX0 + 185, RX0 + 370, RX0 + 555, RX1].forEach(function (x, i) { c.stroke([[x - 2, ry - (i % 4 ? 20 : 34)], [x + 2, ry + (i % 4 ? 20 : 34)]], { w: 12, seed: 7 + i }); });
+    var c = cv(parent, 70, ry - 60, 880, 120, false);
+    c.stroke([[RX0, ry], [RXN - 160, ry + 3], [RX1, ry - 2]], { w: 30, seed: 3, taper: [0.9, 0.9] });
+    [0, 1, 2, 3, 4].forEach(function (k, i) { var x = RX0 + k * 195; c.stroke([[x - 2, ry - (i % 4 ? 24 : 40)], [x + 2, ry + (i % 4 ? 24 : 40)]], { w: 14, seed: 7 + i }); });
     return c;
   }
   function rowAt(parent, RY, o) {
-    var top = RY - 380, out = {};
-    out.cL = card(parent, 108, top, 360, 170, o.sd, { tint: TINT_O, tick: o.tick, dots: o.dotsL });
-    out.cR = card(parent, 520, top, 360, 170, o.sd + 6, { tint: TINT_B, tick: o.tick, dots: o.dotsR });
+    var top = RY - 450, out = {};
+    out.cL = card(parent, 98, top, 385, 225, o.sd, { tint: TINT_O, tick: o.tick, dots: o.dotsL });
+    out.cR = card(parent, 508, top, 385, 225, o.sd + 6, { tint: TINT_B, tick: o.tick, dots: o.dotsR });
     out.rl = rail(parent, RY);
-    out.pr = marker(parent, RXN, RY, 50, ORG, true, "repeated");
-    out.pn = marker(parent, RXN, RY, 26, BLUE, false, "new");
+    out.pr = marker(parent, RXN, RY, 62, ORG, true, "repeated");
+    out.pn = marker(parent, RXN, RY, 34, BLUE, false, "new");
     return out;
   }
-  var row1 = wrap(B), RY1 = 1010;
+  var row1 = wrap(B), RY1 = 1090;
   gsap.set(row1.el, { transformOrigin: "0px 0px" });
   var r1 = rowAt(row1, RY1, { sd: 31, tick: true, dotsL: [1, 2] });
-  var noEff = txt(B, "t1-lab", "no repetition effect", 100, 1170, 790, 60, 56); 
-  var sch1 = txt(B, "t1-lab", "schematic, not study data", 100, 1296, 790, 46, 40); sch1.el.style.color = "#4a463f";
+  var noEff = txt(B, "t1-lab", "no repetition effect", 100, 1262, 790, 60, 56); 
+  var sch1 = txt(B, "t1-lab", "schematic, not study data", 100, 1350, 790, 46, 40); sch1.el.style.color = "#4a463f";
   /* beat 4 */
   K.tx.cut(tl, tStudy, A, B, { ground: "doodle" });
   tl.set(tagB.el, { opacity: 0 }, 0);
@@ -286,21 +285,24 @@
   });
   pop(tNo, noEff, 0.3);
   /* beat 5 */
-  var redC = cv(B, 70, 600, 900, 260, false);
-  [108, 520].forEach(function (x0, i) { redC.loop(x0 + 360 - 40, 630 + 170 - 44, 54, 50, { w: 11, color: RED, seed: 7 + i, over: 1.08 }); });
+  var redC = cv(B, 70, 600, 900, 330, false);
+  [98, 508].forEach(function (x0, i) { redC.loop(x0 + 385 - 62, 640 + 225 - 60, 64, 58, { w: 11, color: RED, seed: 7 + i, over: 1.08 }); });
   K.doodle.reveal(tl, tOnly, redC.hd, { dir: "left", dur: 0.4 });
   var t5 = BIG(B, 'ONLY CLAIMS<br>THEY COULD <span class="t1-red">JUDGE</span>', 70, 236, 850, 76);
   t5.el.style.lineHeight = "1.05"; t5.el.style.height = "170px";
   pop(tOnly, t5, 0.3);
+  var t6 = BIG(B, 'WHEN THEY DIDN&#39;T:<br><span class="t1-red">STILL</span> SEEMED TRUER', 70, 236, 850, 72);
+  t6.el.style.lineHeight = "1.05"; t6.el.style.height = "170px";
+  pop(tWhen, t6, 0.3);
   /* beat 6: row 1 becomes a miniature at the top, row 2 below at full size */
   tl.set(row1.el, { opacity: 0 }, tWhen);
   [tagB.el, noEff.el, sch1.el, t5.el, redC.hd.el].forEach(function (e) { tl.set(e, { opacity: 0 }, tWhen); });
   r1.cL.dots.forEach(function (d) { tl.set(d.el, { opacity: 0 }, tWhen); });
-  var RY2 = 1050, row2 = wrap(B);
-  var r2 = rowAt(row2, RY2, { sd: 53, tick: false, dotsL: null, dotsR: [1, 2] });
-  var sch2 = txt(B, "t1-lab", "schematic, not study data", 100, 1236, 790, 46, 40); sch2.el.style.color = "#4a463f";
+  var RY2 = 1090, row2 = wrap(B);
+  var r2 = rowAt(row2, RY2, { sd: 53, tick: false, dotsL: [1, 2], dotsR: null });
+  var sch2 = txt(B, "t1-lab", "schematic, not study data", 100, 1330, 790, 46, 40); sch2.el.style.color = "#4a463f";
   [[r2.cL, 0.15], [r2.cR, 0.3]].forEach(function (p) { K.enter(tl, tWhen + p[1], H(p[0].g.el), { from: "drop", dur: 0.45 }); });
-  r2.cR.dots.forEach(function (d, i) { pop(tWhen + 0.6 + i * 0.2, d, 0.3); });
+  r2.cL.dots.forEach(function (d, i) { pop(tWhen + 0.6 + i * 0.2, d, 0.3); });
   K.doodle.reveal(tl, tWhen + 0.35, r2.rl.hd, { dir: "left", dur: 0.4 });
   [r2.pr, r2.pn].forEach(function (p, i) { K.enter(tl, tWhen + 0.75 + i * 0.08, H(p.el), { from: "pop", dur: 0.3 }); });
   K.enter(tl, tWhen + 0.9, H(sch2.el), { from: "fade", dur: 0.3 });
@@ -315,15 +317,15 @@
   var boxC = tickbox(C, 110, 690, 90); boxC.hd.el.style.opacity = "1";
   var t7 = BIG(C, "ASK IT EARLY", 70, 246, 850, 120);
   pop(tEarly, t7, 0.3);
-  var megaC = megaphone(C, 640, 890, 1.1);
+  var megaC = megaphone(C, 660, 880, 1.0);
   pop(tEarly + 0.15, megaC.hd, 0.35);
-  var arcC = cv(C, 300, 800, 700, 600, false); dashedArc(arcC, [650, 1015], [570, 1110], [660, 1215]);
+  var arcC = cv(C, 300, 800, 700, 600, false); dashedArc(arcC, [680, 985], [600, 1110], [650, 1210]);
   var gC = wrap(C), bubC = bubble(gC, 540, 1215, 260, 165, [590, 1390], 71), dotC = dot(gC, 795, 1225, 1, 38);
   dotC.el.style.opacity = "0";
   var tFly = tEarly + 0.45;
-  gsap.set(gC.el, { x: -129, y: -225 });
-  K.ft(tl, gC.el, { x: -129 }, { x: 0, duration: 0.6, ease: "power1.out" }, tFly);
-  K.ft(tl, gC.el, { y: -225 }, { y: 0, duration: 0.6, ease: "power2.in" }, tFly);
+  gsap.set(gC.el, { x: -111, y: -245 });
+  K.ft(tl, gC.el, { x: -111 }, { x: 0, duration: 0.6, ease: "power2.in" }, tFly);
+  K.ft(tl, gC.el, { y: -245 }, { y: 0, duration: 0.6, ease: "power1.out" }, tFly);
   K.ft(tl, bubC.el, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, tFly);
   pop(tFly + 0.5, dotC, 0.3);
   K.doodle.reveal(tl, tFly, arcC.hd, { dir: "right", dur: 0.6 }); off(tFly + 1.0, arcC.hd);
