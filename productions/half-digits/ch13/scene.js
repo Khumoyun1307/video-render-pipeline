@@ -5,22 +5,31 @@
   var SH = K.data("d_shares"), SL = K.data("d_sliver"), RT = K.data("d_ratio"), DG = K.data("d_digits").pair;
   var tSlow = at("slowly", 0.64), tThin = at("thinning", 4.8), tEdge = at("edge", 13.68), tFirst = at("firstpart", 17.38), tRough = at("rough", 25.64), tProp = at("proportion", 28.57);
   var tReach = at("reach", 31.14), tWall = at("wall", 33.92), tCent = at("century", 36.55), t999 = at("999", 40.3), tCount = at("counted", 45.36), tHardy = at("hardy", 49.22);
-  var tConrey = at("conrey", 54.57), tFifths = at("fifths", 57.01), tHund = at("hundred", 59.65), tExc = at("exceptions", 63.5);
+  var tHad = at("hadamard", 8.68), tConrey = at("conrey", 54.57), tFifths = at("fifths", 57.01), tHund = at("hundred", 59.65), tExc = at("exceptions", 63.5);
 
   /* ============ 13A: the edge (the strip half of the walls plate) ============ */
   var sW = K.scene("walls");
   K.show(tl, 0, sW, { dur: 0.001 });
   var w = K.walls(sW, { shares: SH, sliver: SL });
   K.cam.set(tl, 0, { x: 730, y: 540, zoom: 1 });
+  /* J0 is bare paper: the plate border comes in with the first content */
+  tl.set(K.borderEl, { opacity: 0 }, 0);
+  ft(tl, K.borderEl, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, tSlow);
   w.stripIn(tl, tSlow, { dur: 1.0 });
   /* density: the hatching right of the edge (Re > 1), drawn with the strip, fading as the share bars arrive */
   var hatch = K.region(sW, { x: 840, y: 140, w: 420, h: 540, kind: "hatch", gap: 9, width: 1.2, color: "fg2" });
   hatch["in"](tl, tSlow + 0.1, { from: "left", dur: 1.2 });
-  K.fadeOut(tl, tCount, hatch.el, { dur: 0.8 });
+  K.fadeOut(tl, tHardy, hatch.el, { dur: 0.4 });
+  /* beats 1-4: the strip block is drawn 4 % larger about its centre (the slips are separate and stay put); back to 1 on the cut */
+  /* (camera x 730 puts screen x 955 at world x 725); a small lift keeps the top inside y 120 and the numerals clear of the slips */
+  [w.el, hatch.el].forEach(function (e) { tl.set(e, { scale: 1.04, y: -8, transformOrigin: "725px 400px" }, 0); tl.set(e, { scale: 1, y: 0 }, tRough); });
+  var tickEls0 = w.ticks.map(function (n) { return n.el; });
+  tl.set(tickEls0, { y: -14 }, 0); tl.set(tickEls0, { y: 0 }, tRough);
+  tl.set(w.sliver.el, { opacity: 0 }, 0);
   /* beat 2: the two slips of 1896 (the walls plate's slip places, x 200, y 740 and below) */
-  var sH = K.slip(sW, { text: "HADAMARD · 1896", x: 200, y: 740 });
-  var sP = K.slip(sW, { text: "DE LA VALLÉE POUSSIN · 1896", x: 200, y: 798 });
-  sH["in"](tl, tThin + 3.6, { dur: 0.4 });                 /* on "Hadamard" */
+  var sH = K.slip(sW, { text: "HADAMARD · 1896", x: 200, y: 728 });
+  var sP = K.slip(sW, { text: "DE LA VALLÉE POUSSIN · 1896", x: 200, y: 786 });
+  sH["in"](tl, tHad, { dur: 0.4 });                        /* on the first name */
   sP["in"](tl, tThin + 5.7, { dur: 0.4 });                 /* on "de la Vallée Poussin" */
   sH.out(tl, tRough - 0.4, { dur: 0.3 }); sP.out(tl, tRough - 0.4, { dur: 0.3 });
   w.edgeSolid(tl, tEdge, { dur: 1.0 });                    /* beat 3: the right edge rules solid, bottom to top */
@@ -42,6 +51,7 @@
   rdots.forEach(function (d, i) { d["in"](tl, tProp + i * 0.08); });
 
   /* ============ beat 7: the digit pair, bracket in grey (CT, no border) ============ */
+  K.cam.set(tl, tReach, { x: 960, y: 480, zoom: 1.34 });   /* the pair framed about 1110 px wide */
   K.hide(tl, tReach, sR, { dur: 0.001 });
   K.register(tl, tReach, "counter", { dur: 0.001 });
   var sD = K.scene("pair");
@@ -56,14 +66,14 @@
   K.register(tl, tWall - 0.001, "plate", { dur: 0.001 });
   K.show(tl, tWall - 0.001, sW, { dur: 0.001 });
   K.cam.set(tl, tWall - 0.002, { x: 730, y: 540, zoom: 1 });
-  K.cam.to(tl, tWall, { x: 700, y: 440, zoom: 1.25 }, { dur: 1.2 });
+  K.cam.to(tl, tWall, { x: 700, y: 430, zoom: 1.22 }, { dur: 1.2 });
   /* the push would carry the 0 / 1/2 / 1 numerals below y 850: they step aside while the sliver is large and return with the pull-back */
   var tickEls = w.ticks.map(function (n) { return n.el; });
   tl.set(tickEls, { opacity: 0 }, tWall - 0.003);
   K.fadeIn(tl, tCount + 1.0, tickEls, { dur: 0.5 });
   var sv0 = 680 / 1080, sv1 = 491 / 1080, sv2 = 125 / 1080;
   function clip(f) { return "inset(" + (f * 100).toFixed(2) + "% 0% 0% 0%)"; }
-  w.sliver.el.style.opacity = "1"; w.sliver.el.style.clipPath = clip(sv0);
+  w.sliver.el.style.clipPath = clip(sv0); tl.set(w.sliver.el, { opacity: 1 }, tWall - 0.003);
   w.notToScale["in"](tl, tWall + 0.2); w.breaksIn(tl, tWall + 0.2);
   ft(tl, w.sliver.el, { clipPath: clip(sv0) }, { clipPath: clip(sv1), duration: 1.2, ease: "power1.inOut" }, tWall + 0.3);
   ft(tl, w.sliver.el, { clipPath: clip(sv1) }, { clipPath: clip(sv2), duration: 2.0, ease: "power1.inOut" }, tCent);
@@ -71,8 +81,8 @@
 
   /* ============ 13B: counting from the other side ============ */
   K.cam.to(tl, tCount, { x: 960, y: 540, zoom: 1 }, { dur: 1.2 });
-  w.line999Out(tl, tCount);
-  w.sharesIn(tl, tCount + 0.1);
+  w.line999Out(tl, tHardy);
+  w.sharesIn(tl, tHardy);                                  /* the start line and 100% rule come with the first bar */
   [[tHardy,0],[tConrey+0.05,1],[tConrey+0.9,2],[tFifths+0.45,3],[tFifths+1.4,4]].forEach(function (a) { tl.set(w.rows[a[1]].bar.el, { opacity: 1 }, a[0]); });
   w.row(tl, tHardy, 0, { dur: 0.5 });
   w.row(tl, tConrey + 0.05, 1, { dur: 0.4 });
@@ -88,10 +98,11 @@
     var l = K.dot(sW, { x: X(1 - p[0]), y: p[1], r: 9, color: "fg2", hollow: true, width: 2.5 });
     K.fadeIn(tl, tExc + i * 0.4, [r.el, l.el], { dur: 0.4 });
   });
-  var hyp = K.label(sW, { x: X(0.51), y: 200, text: "HYPOTHETICAL", align: "left", valign: "bottom", size: 32, color: "fg2" });
+  var hyp = K.label(sW, { x: 350, y: 200, text: "HYPOTHETICAL", align: "center", valign: "bottom", size: 32, color: "fg2" });
   hyp["in"](tl, tExc, { dur: 0.4 });
 
   w.rows.forEach(function (r) { gsap.set(r.bar.el, { opacity: 0 }); });
   K.joinOut(tl);
+  ft(tl, K.borderEl, { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in" }, K.dur - 0.45 - 1 / K.FPS);   /* J0 is bare paper */
   K.end();
 })();

@@ -10,7 +10,7 @@
   sc0.el.style.opacity = "1"; sc0.el.style.visibility = "visible";
   var scl = ST.scales[2];                                  /* X = 1000: li(x) from 2 to 1000, shape only */
   var xs = K.linspace(0, scl.X, scl.li.length);
-  var ax = K.axes(sc0, { x: 160, y: 230, w: 1600, h: 530, x0: 0, x1: scl.X, y0: 0, y1: 185, frame: "none" });
+  var ax = K.axes(sc0, { x: 412, y: 230, w: 1096, h: 530, x0: 0, x1: scl.X, y0: 0, y1: 185, frame: "none" });
   var li = K.curve(ax, { xs: xs, ys: scl.li, color: "fg2", width: 4 });
 
   /* ---- scene one: the 10^24 pair ---- */
@@ -22,22 +22,28 @@
 
   /* beat 1: slow push 1.00 -> 1.04 once the voice is under way (nothing moves for the first second) */
   var tCount = at("count", 0.4);
+  /* frame 0 already carries the final framing: set the camera directly, not by a tween that starts after it */
+  gsap.set(K.worldEl, { x: 0, y: 60 }); gsap.set(K.camEl, { scale: 1.35, rotation: 0 });
+  K.cam.pose = { x: 960, y: 480, zoom: 1.35, rot: 0 };
   K.cam.set(tl, 0, { x: 960, y: 480, zoom: 1.35 });                       /* density notes rule 3: the pair is always under this framing */
   K.cam.to(tl, tCount + 0.6, { x: 960, y: 480, zoom: 1.40 }, { dur: 5.0, ease: "sine.inOut" });
 
   /* beat 2: the guess slides up into place beneath, grey */
   var tGuess = at("guess", 6.445);
   pair.guess["in"](tl, tGuess, { from: "up", dur: 0.8 });
-  K.cam.to(tl, tGuess + 1.0, { x: 960, y: 480, zoom: 1.43 }, { dur: 8.8, ease: "sine.inOut" });   /* the push goes on through the Gauss sentence */
+  /* producer-approved exception: one slow linear push over the long hold, centred on the pair, ending before the next move */
+  K.cam.to(tl, 7.3, { x: 960, y: 480, zoom: 1.46 }, { dur: 9.1, ease: "none" });
   /* beat 3: one grey li curve crosses behind both rows, then fades */
   var tCurve = at("curve", 16.48);
-  li.draw(tl, tCurve, { dur: 1.0, ease: "power1.inOut" });
-  li.out(tl, tCurve + 1.25, { dur: 1.5 });
+  /* the plot is laid out so that, under the camera at this moment, its span is screen x 160..1760 (nothing off-frame) */
+  li.draw(tl, tCurve, { dur: 1.5, ease: "power1.inOut" });
+  li.out(tl, tCurve + 1.6, { dur: 1.2 });
 
   /* beat 4: the 12 true matches turn ink, left to right, finishing just before the pause */
   var tRead = at("read", 18.945), tP1 = at("p1", 20.535);
-  var span = Math.max(1.2, tP1 - 0.04 - tRead - 0.25);
-  pair.light(tl, tRead, { stagger: span / (D.shared - 1), dur: 0.25 });
+  var tLight = tRead - 0.1;   /* the first ink change must read on the cue word */
+  var span = Math.max(1.2, tP1 - 0.04 - tLight - 0.25);
+  pair.light(tl, tLight, { stagger: span / (D.shared - 1), dur: 0.25 });
   /* beat 5: hold 2 s: nothing moves */
 
   /* beats 6, 7: brackets */

@@ -15,20 +15,20 @@
     var slipE = K.slip(sE, { text: "EULER · 1737", x: 150, y: 760 });
     var fE = K.archive(sE, { id: "fE", x: 700, y: 40, w: 1000, h: 1000, src: "assets/img/euler_e72_leaf_n207.jpg", alt: "Euler, E72, p. 160" });   /* 1669 x 2400, cropped by the box (heading + opening paragraph), shown at 1000 px wide */
     fE["in"](tl, 0.0, { dur: 0.7 });
-    fE.push(tl, 0.7, { to: 1.05, dur: 3.5 });
+    fE.push(tl, 0.7, { to: 1.05, dur: 4.3 });
     K.enter(tl, tEuler - 0.2, slipE, { from: "up", dist: 20, dur: 0.5, ease: "power3.out" });
-    fE.out(tl, 4.0, { dur: 0.4 }); K.exit(tl, 4.0, slipE, { dur: 0.4 });
+    fE.out(tl, 5.0, { dur: 0.5 }); K.exit(tl, 5.0, slipE, { dur: 0.5 });          /* the page holds to 5.0, then leaves inside the flip to ink */
   } else {
     var slipE = K.slip(sE, { text: "EULER · 1737", x: 960, y: 540, align: "center", valign: "middle" });
     K.enter(tl, tEuler - 0.5, slipE, { from: "up", dist: 26, dur: 0.5, ease: "power3.out" });
     ft(tl, slipE.el, { scale: 1.0 }, { scale: 1.06, duration: 3.6, ease: "none" }, tEuler);
-    K.exit(tl, 4.0, slipE, { dur: 0.4 });
+    K.exit(tl, 5.0, slipE, { dur: 0.5 });
   }
 
   /* ================= beats 2-4 : the sixty bars and the sieve (Working) ================= */
-  K.tx.ink(tl, 4.5, { to: "working", dur: 0.8 });
+  K.tx.ink(tl, 5.0, { to: "working", dur: 0.5 });
   var sB = K.scene("bars");
-  K.show(tl, 5.3, sB, { dur: 0.001 });
+  K.show(tl, 5.25, sB, { dur: 0.001 });
   var NB = 60, BH = 380, BASE = 745, ax = K.axes(sB, { x: 160, y: BASE - BH, w: 1320, h: BH, x0: 0.5, x1: 60.5, y0: 0, y1: 1, frame: "x" });
   var vals = SV.heights, xs = K.range(1, NB + 1);
   var bars = K.bars(ax, { xs: xs, values: vals, width: 14, nums: false });
@@ -37,7 +37,7 @@
     if (h < 2.5) { b.style.top = (ax.Y(0) - 2.5) + "px"; b.style.height = "2.5px"; }
   });
   var tSum = at("sum", 5.7);
-  ax.lines.forEach(function (p) { K.draw(tl, 5.35, p, { dur: 0.5 }); });
+  ax.lines.forEach(function (p) { K.draw(tl, 5.3, p, { dur: 0.35 }); });          /* the baseline is ruled before the first bar rises */
   var stg = (1.2 - 0.5) / (NB - 1);
   xs.forEach(function (n, i) { bars.grow(tl, tSum + i * stg, i, { dur: 0.5 }); });
   var nums = [];
@@ -73,7 +73,8 @@
     step.drop.forEach(function (m, j) {
       var b = bars.bars[m - 1], t0 = t + j * 0.012;
       ft(tl, b, { y: 0, opacity: 1 }, { y: -16, duration: lead, ease: "power2.out" }, t0);
-      ft(tl, b, { y: -16, opacity: 1 }, { y: 70, opacity: 0, duration: 0.5, ease: "power2.in" }, t0 + lead);
+      /* the bar sinks into the baseline as it shrinks (bottom-anchored), so nothing is ever drawn below the baseline */
+      ft(tl, b, { y: -16, scaleY: 1, opacity: 1 }, { y: 0, scaleY: 0, opacity: 0, duration: 0.5, ease: "power2.in" }, t0 + lead);
       stackBar(t0 + lead, m - 1, 1, 0, 0.5, "power2.in");
     });
   }
@@ -83,7 +84,13 @@
   for (var k2 = 4; k2 < SV.steps.length; k2++) sieveStep(tRest + (k2 - 4) * (1.1 / (rest - 1)), SV.steps[k2], 0.14);
   /* beat 4: bar 1 stands alone, then all sixty return; then the prime-numbered bars pulse on "primes" */
   var tWorks = at("works", 16.89), tRet = tWorks + 0.85;
-  bars.bars.forEach(function (b, i) { if (i === 0) return; ft(tl, b, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, tRet + i * (0.8 / 59)); stackBar(tRet + i * (0.8 / 59), i, 0, 1, 0.55, "power2.out"); });
+  bars.bars.forEach(function (b, i) { if (i === 0) return; ft(tl, b, { y: 0, scaleY: 0, opacity: 0 }, { y: 0, scaleY: 1, opacity: 1, duration: 0.55, ease: "power2.out" }, tRet + i * (0.8 / 59)); stackBar(tRet + i * (0.8 / 59), i, 0, 1, 0.55, "power2.out"); });   /* each bar grows up out of the baseline */
+  /* the even numerals leave with their bars (first sieve step) and come back with them */
+  nums.forEach(function (m, i) {
+    var n2 = i + 1; if (n2 % 2) return;
+    ft(tl, m.el, { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in" }, st0 + 0.22);
+    ft(tl, m.el, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, tRet + (n2 - 1) * (0.8 / 59));
+  });
   var primes = []; SV.steps.forEach(function (s) { primes.push(s.p); });
   var tPr = tWorks + 2.78;
   primes.forEach(function (p, j) {
@@ -110,6 +117,7 @@
   ft(tl, L, { opacity: 1 }, { opacity: 0.32, duration: 0.4, ease: "power2.out" }, tRight);
   ft(tl, L, { opacity: 0.32 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, tRight + 2.9);   /* (spoken line): both sides, equal */
   K.tx.print(tl, tDis, { dur: 0.8 });
+  K.move(tl, tDis, fq, { dy: 230, dur: 0.9, ease: "power2.inOut" });                 /* during the flip the equation settles at the centre of the plate (y 500) */
 
   /* ================= 8B. beat 8 : RIEMANN · 1859 and zeta (Record) ================= */
   var tZeta = at("zeta", 33.89), tCatch0 = at("catch", 45.03);
@@ -118,58 +126,74 @@
   var sR = K.scene("riemann");
   K.show(tl, tZeta - 0.05, sR, { dur: 0.001 });
   var zetaX = VERSION.zeta === "A" ? 380 : 960, zetaY = VERSION.zeta === "A" ? 380 : 450;
-  var slipR = K.slip(sR, VERSION.zeta === "A" ? { text: "RIEMANN · 1859", x: 150, y: 760 } : { text: "RIEMANN · 1859", x: 960, y: 700, align: "center", valign: "middle" });
+  var tPagesOut = tCatch0 - 0.9;                                                     /* pages, formula and slip are gone before the plate's border starts */
+  var sRs = K.scene("riemannslip");                                                  /* the slip lives outside the pushed group, so it stays put */
+  K.show(tl, tZeta - 0.05, sRs, { dur: 0.001 });
+  K.hide(tl, tPagesOut, sRs, { dur: 0.4 });
+  var slipR = K.slip(sRs, VERSION.zeta === "A" ? { text: "RIEMANN · 1859", x: 150, y: 760 } : { text: "RIEMANN · 1859", x: 960, y: 700, align: "center", valign: "middle" });
   K.enter(tl, tZeta, slipR, { from: "up", dist: 22, dur: 0.5, ease: "power3.out" });
   var zeta = K.formula(sR, { x: zetaX, y: zetaY, html: K.tex.v("ζ") + "(" + K.tex.v("s") + ")", size: 160, align: "center", valign: "middle" });
   var tZ = tZeta + 4.5;                                                              /* "the Greek letter zeta" */
   K.enter(tl, tZ, zeta, { from: "up", dist: 30, dur: 0.7, ease: "power3.out" });
   ft(tl, zeta.el, { scale: 1.0 }, { scale: 1.1, duration: 7.5, ease: "power1.inOut" }, tZ + 0.7);
   if (VERSION.zeta === "A") {
-    var fP1 = K.archive(sR, { id: "fP1", x: 640, y: 30, w: 1100, h: 420, rot: 0, src: "assets/img/riemann_1859_p671.jpg", alt: "Riemann 1859, p. 671" });
-    var fP2 = K.archive(sR, { id: "fP2", x: 640, y: 450, w: 1100, h: 600, rot: 0, src: "assets/img/riemann_1859_p672.jpg", alt: "Riemann 1859, p. 672" });
+    var PG = { blend: "multiply", flat: true, srcW: 1280, srcH: 1904 };              /* print on paper: multiply on the plate's ground, no sepia, no shadow, no edge line */
+    var fP1 = K.archive(sR, Object.assign({ id: "fP1", x: 640, y: 30, w: 1100, h: 420, rot: 0, pos: "50% 100%", src: "assets/img/riemann_1859_p671.jpg", alt: "Riemann 1859, p. 671" }, PG));
+    var fP2 = K.archive(sR, Object.assign({ id: "fP2", x: 640, y: 450, w: 1100, h: 600, rot: 0, pos: "50% 0%", src: "assets/img/riemann_1859_p672.jpg", alt: "Riemann 1859, p. 672" }, PG));
     fP1["in"](tl, tZeta + 0.2, { dur: 0.6 }); fP2["in"](tl, tZeta + 0.3, { dur: 0.6 });
     ft(tl, sR.el, { y: 0 }, { y: -60, duration: 10, ease: "none" }, tZeta + 0.8);
     fP2.windows(tl, tZ, [{ x: 215, y: 198, w: 855, h: 108 }]);   /* the first full sentence of p. 672: "... bezeichne ich durch zeta(s)" */
-    fP1.out(tl, tCatch0 - 0.5, { dur: 0.4 }); fP2.out(tl, tCatch0 - 0.5, { dur: 0.4 });
+    ft(tl, fP1.el, { opacity: 1 }, { opacity: 0.45, duration: 0.8, ease: "power1.inOut" }, tZ);   /* p. 671 steps back while the window opens on p. 672 */
+    fP1.out(tl, tPagesOut, { dur: 0.4, from: 0.45 }); fP2.out(tl, tPagesOut, { dur: 0.4 });
   } else {
     ft(tl, slipR.el, { scale: 1.0 }, { scale: 1.04, duration: 10, ease: "none" }, tZeta + 0.5);
   }
 
   /* ================= beats 9-10 : the plane (Plate) ================= */
   var tCatch = at("catch", 45.03), tExt = at("extended", 50.71), tWalk = at("walk", 60.7);
-  K.hide(tl, tCatch - 0.6, sR, { dur: 0.5 });
-  K.register(tl, tCatch - 0.6, "plate", { dur: 0.5 });
+  K.hide(tl, tPagesOut, sR, { dur: 0.4 });
+  var tPlate = tCatch - 0.4;                                                        /* the cut lands on the plane with its axis and edge already ruled */
+  K.register(tl, tPlate, "plate", { dur: 0.4 });
   var sP = K.scene("plane");
-  K.show(tl, tCatch - 0.1, sP, { dur: 0.3 });
-  var pl = K.plane(sP, { x0: 720, y: 1020, re0: -5.5, re1: 9.5, top: 60 });   /* texture plane out to the plate border; its own axis (y 1010) is never drawn */
+  K.show(tl, tPlate, sP, { dur: 0.4 });
+  /* nothing drawn in the camera layer may cross the plate's double border: clip the camera layer (a screen-space clip on its container)
+     to the border's inner rectangle from the moment the plate stands */
+  tl.set(K.driftEl, { clipPath: "inset(69px 69px 69px 69px)" }, tPlate);
+  var pl = K.plane(sP, { x0: 720, y: 1380, re0: -5.5, re1: 9.5, top: -300 });   /* texture extends past the plate (clipped) so it can pan with the ribbon; its own axis is never drawn */
+  pl.hatch.el.querySelector("pattern line").setAttribute("stroke-width", "1.5");  /* finer, lighter engraving */
+  Array.prototype.forEach.call(pl.stipple.el.querySelectorAll("pattern circle"), function (c) { c.setAttribute("r", "1.7"); });   /* a firmer stipple */
   var axB = K.axes(sP, { x: 60, y: 750, w: 1800, h: 10, x0: -5.5, x1: 9.5, y0: 0, y1: 1, frame: "x", xticks: [0, 0.5, 1, 2], xlabels: ["0", '<span class="k-math">½</span>', "1", "2"], size: 40 });
-  axB.draw(tl, tCatch + 0.1, { dur: 1.2 });
-  pl.hatchIn(tl, tCatch + 0.3, { dur: 2.6 });
-  pl.edgeIn(tl, tCatch + 4.9, { dur: 0.7 });
+  axB.labels[2].style.marginLeft = "24px";                                           /* the tick label 1 stands clear of the edge line (14 px to its right) */
+  axB.draw(tl, tPlate, { dur: 0.35 });
+  pl.edgeIn(tl, tPlate, { dur: 0.35 });
+  pl.hatchIn(tl, tCatch + 0.07, { dur: 1.0 });
   pl.stippleIn(tl, tExt + 0.4, { dur: 1.3 });
   pulse(tl, tExt + 8.2, pl.hatch.el, 1, 0.45, 0.8);                                  /* "where the sum works" */
-  K.cam.to(tl, tExt + 0.8, { zoom: 1.05 }, { dur: 9, ease: "power1.inOut" });
+  K.cam.to(tl, tCatch + 1.3, { zoom: 1.05 }, { dur: 10.5, ease: "power1.inOut" });   /* the slow push starts as the hatching finishes, so the plane never stands still */
+  K.cam.to(tl, tExt + 8.0, { zoom: 1 }, { dur: 2.0, ease: "power2.inOut" });         /* one slow breath: the camera is back at 1.00 before the walk begins */
 
   /* ================= beat 11 : walk up the line (the first red), the ribbon ================= */
-  K.cam.to(tl, tWalk - 0.2, { zoom: 1 }, { dur: 1.0, ease: "power2.inOut" });
   var sK = K.scene("ribbon");
   K.show(tl, tWalk - 0.2, sK, { dur: 0.001 });
   var XC = pl.X(0.5);                                                                /* 780 */
   ft(tl, axB.el, { opacity: 1 }, { opacity: 0, duration: 0.5 }, tWalk - 0.2);
-  var rb = K.ribbon(sK, { x: XC, yBottom: 760, yTop: 140, lo: 0, clip: [120, 850], ticks: [0, 10, 20, 30], zeros: Z.heights.slice(0, 3),
-    pieces: [{ from: 0, to: 5.5, kind: "red", shown: false }, { from: 5.5, to: Infinity, kind: "red", shown: false }],
+  var rb = K.ribbon(sK, { x: XC, yBottom: 760, yTop: 140, lo: 0, clip: [68, 1012], ticks: [0, 10, 20, 30], zeros: Z.heights.slice(0, 3),   /* strip wash and line run the plate's full height */
+    pieces: [{ from: -3, to: 5.5, kind: "red", shown: false }, { from: 5.5, to: Infinity, kind: "red", shown: false }],
     arrivals: [{ heights: [Z.heights[0]], w: 30 }, { heights: [Z.heights[1]], w: 30 }, { heights: [Z.heights[2]], w: 30 }] });
   rb.rise(tl, tWalk, 0, { dur: 1.0, ease: "power1.inOut" });
   rb.rise(tl, tWalk + 1.0, 1, { dur: 0.01 });
   /* the pan: the ribbon's view and the plane slide together, so the plane gives way to the ribbon as the camera climbs */
   var tPan = tWalk + 1.5, tPlain = at("plain", 69.01), tZ1 = at("z1", 77.83), tZ2 = at("z2", 81.74), tZ3 = at("z3", 83.89), tS8 = at("s8", 85.69);
+  /* the ribbon is alone in the plane: the hatching steps back, and the texture pans slowly with the climb (it sits in world space) */
+  ft(tl, pl.hatch.el, { opacity: 1 }, { opacity: 0.6, duration: 1.0, ease: "power1.inOut" }, tWalk - 0.2);
+  ft(tl, pl.el, { y: 0 }, { y: 150, duration: tS8 - tWalk, ease: "none" }, tWalk);
   rb.frame(tl, tPan + 1.0);
   rb.view(tl, tPan, { lo: 11.5 }, { dur: tZ1 - 0.8 - tPan, ease: "power2.inOut" });
   /* faint ruled lines at heights 0, 10, 20, 30, 40 that follow the ribbon's view (the plane stays behind, only its axis goes) */
   var VP = { lo: 0, unit: 120 }, ruleSvg = K.svgIn(sK, 1920, 1080), rules = [0, 10, 20, 30, 40].map(function (h) {
     return { h: h, el: K.sv("line", { x1: 60, x2: 1860, y1: 0, y2: 0, "stroke-width": 1, style: "stroke:var(--fg);opacity:0.14" }, ruleSvg) };
   });
-  function rulesRender() { rules.forEach(function (r) { var y = 760 - (r.h - VP.lo) * VP.unit; r.el.setAttribute("y1", y); r.el.setAttribute("y2", y); r.el.style.display = (y < 120 || y > 850) ? "none" : ""; }); }
+  function rulesRender() { rules.forEach(function (r) { var y = 760 - (r.h - VP.lo) * VP.unit; r.el.setAttribute("y1", y); r.el.setAttribute("y2", y); r.el.style.display = (y < 70 || y > 1010) ? "none" : ""; }); }
   rulesRender();
   var VPc = { lo: 0, unit: 120 };
   function vp(t, to, dur, ease) { var b = { lo: to.lo, unit: to.unit != null ? to.unit : VPc.unit }; K.drive(tl, t, VP, { lo: VPc.lo, unit: VPc.unit }, b, dur, ease, rulesRender); VPc = b; }
@@ -187,13 +211,14 @@
 
   /* ================= beat 17 : the turning axis (hold 5 s: slide and turn in the first 2 s) ================= */
   [m2, m3].forEach(function (m) { m.out(tl, tS8 - 0.1, { dur: 0.35 }); });
-  var plate = K.scanPlate(sK, { data: SC, x: 160, y: 140, w: 1600, h: 360, amax: 0.16 });
+  var plate = K.scanPlate(sK, { data: SC, x: 160, y: 200, w: 1600, h: 360, amax: 0.16, humpSize: 40 });   /* 60 px lower: its top stays inside the border while it turns */
+  plate.tickLabels.forEach(function (e) { e.style.fontSize = "36px"; });             /* the plate's pitch numerals stay at 36 px or more */
   K.fadeIn(tl, tS8 - 0.15, plate.el, { dur: 0.3 });
   ft(tl, plate.el, { x: -1900 }, { x: 0, duration: 0.75, ease: "power3.out" }, tS8 - 0.15);
   plate.labelsIn(tl, tS8 + 0.4, { dur: 0.3, stagger: 0.05 });
   rb.ticksOut(tl, tS8 + 0.1);
   plate.turnOnto(tl, tS8 + 0.55, rb, { dur: 1.45 });
-  ft(tl, pl.hatch.el, { opacity: 1 }, { opacity: 0.25, duration: 1.0, ease: "power1.inOut" }, tS8 + 0.55);
+  ft(tl, pl.hatch.el, { opacity: 0.6 }, { opacity: 0.25, duration: 1.0, ease: "power1.inOut" }, tS8 + 0.55);
   var pairs = [];
   [0, 1, 2].forEach(function (i) {
     var p = K.num(sK, { x: XC - 130, y: rb.yOf(Z.heights[i]), text: SC.humps[i].g.toFixed(2) + "  " + Z.label4[i], size: 48, align: "right", valign: "middle" });
@@ -212,12 +237,12 @@
   [92.5, 94.45].forEach(function (tp) { rb.dotsGrow(tl, tp, 23, { dur: 0.2 }); rb.dotsGrow(tl, tp + 0.25, 18, { dur: 0.3 }); });
   [106.7, 108.6].forEach(function (tp) { rb.dotsGrow(tl, tp, 23, { dur: 0.2 }); rb.dotsGrow(tl, tp + 0.25, 18, { dur: 0.3 }); });   /* (spoken line) */
   pulse(tl, 104.35, plate.el, 1, 0.55, 0.8);                                         /* "stopping at ten million" */
-  pairs.forEach(function (p, i) { ft(tl, p.el, { opacity: 0.6 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, tTiny + i * 0.3); });
+  pairs.forEach(function (p, i) { ft(tl, p.el, { opacity: 0.6 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, tTiny + i * 0.3); });   /* darkening is visible from the first frame of the word */
 
   /* ================= beats 20-21 : von Mangoldt, the staircase rebuilt (Plate) ================= */
   K.hide(tl, tMang - 0.2, sK, { dur: 0.2 });
   K.hide(tl, tMang - 0.2, sP, { dur: 0.2 });
-  K.cam.set(tl, tMang - 0.3, { x: 960, y: 540, zoom: 1 });
+  K.cam.set(tl, tMang, { x: 960, y: 540, zoom: 1 });                                 /* the 1.30 push holds through the cut; the cut does the reset */
   var sM = K.scene("psi");
   K.show(tl, tMang, sM, { dur: 0.15 });
   var slipM = K.slip(sM, { text: "VON MANGOLDT · 1895", x: 150, y: 760 });
@@ -244,10 +269,10 @@
     tm = tMinus + it[1];
     ft(tl, cur, { attr: { d: dpath(prev) } }, { attr: { d: dpath(RB.N[String(it[0])]) }, duration: it[2], ease: "power2.inOut" }, tm);
     prev = RB.N[String(it[0])];
-    labs[i]["in"](tl, tm, { dur: 0.3 });
-    if (i < 2) labs[i].out(tl, tm + it[2] + 0.1, { dur: 0.25 });
+    if (i > 0) labs[i - 1].out(tl, tm, { dur: 0.15 });                               /* the old label leaves, then the new one arrives: never both */
+    labs[i]["in"](tl, tm + (i > 0 ? 0.15 : 0), { dur: 0.15 });
   });
 
-  K.joinOut(tl);
+  K.joinOut(tl, { to: "counter" });   /* J0: scenes, border and any ink ground leave together, last frame is bare paper */
   K.end();
 })();

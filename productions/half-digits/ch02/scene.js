@@ -19,7 +19,9 @@
   var tStart = at("start", 0.66);
   K.ft(tl, dots.map(function (d) { return d.el; }), { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 1.2 / 99, ease: "back.out(2)" }, tStart);
 
-  K.cam.set(tl, 0, { x: 300, y: 520, zoom: 3.0 });          /* density notes: open close on the first primes (about 120 px), pull back on "teens" */
+  gsap.set(K.worldEl, { x: 660, y: 20 }); gsap.set(K.camEl, { scale: 2.6, rotation: 0 }); K.cam.pose = { x: 300, y: 520, zoom: 2.6, rot: 0 };   /* frame 0 already framed */
+  K.cam.set(tl, 0, { x: 300, y: 520, zoom: 2.6 });          /* dots only, so a slow ease is allowed */
+  K.cam.to(tl, tStart, { x: 300, y: 520, zoom: 3.0 }, { dur: 3.0, ease: "sine.inOut" });          /* density notes: open close on the first primes (about 120 px), pull back on "teens" */
   var primes = P.primes_to_100, numerals = {};
   var W1 = K.words("primes") || [3.65, 4.27, 5.02, 5.72], W2 = K.words("teens") || [6.53, 7.42, 8.34, 8.53];
   var tPrime = [W1[0], W1[1], W1[2], W1[3], W2[0], W2[1]];
@@ -38,9 +40,9 @@
 
   /* beat 3: 60 drops out of the line and splits into 2 2 3 5, joined by thin rules (factors, not a sum) */
   var tBuilt = at("built", 12.34), x60 = xOf(60), d60 = dots[59];
-  K.ft(tl, d60.el, { y: 0 }, { y: 120, duration: 0.55, ease: "power3.inOut" }, tBuilt + 0.4);
+  K.ft(tl, d60.el, { y: 0 }, { y: 120, duration: 0.55, ease: "power3.inOut" }, tBuilt);
   [2, 2, 3, 5].forEach(function (f, i) {
-    var xi = x60 + (i - 1.5) * 110, ti = tBuilt + 1.5 + i * 0.28;
+    var xi = x60 + (i - 1.5) * 110, ti = tBuilt + 1.33 + i * 0.28;
     K.line(sA, { x1: x60, y1: CY + 120, x2: xi, y2: CY + 215, width: 3, color: "fg" })["in"](tl, ti, { dur: 0.4 });
     var nm = K.num(sA, { x: xi, y: CY + 255, text: String(f), size: 56, align: "center", valign: "middle" });
     nm.el.classList.add("k-lining");
@@ -85,20 +87,25 @@
   /* ============ 2B: blocks of a thousand (plate) ============ */
   /* the run of composites stays on screen through the sentence that introduces the block counts (a slow push on it), and the plate
      cuts in 0.9 s before the first count, so its border never waits alone: the first bar rises within 0.6 s of the axes (density rule 5) */
-  var tBl = at("b1", 34.37) - 0.9;
+  var tBl = at("b1", 34.37) - 0.4;
   K.cam.to(tl, tRun0 + tRunDur + 0.6, { x: X0 + nGap * DX + 150, zoom: 1.12 }, { dur: tBl - (tRun0 + tRunDur + 0.6) - 0.1, ease: "sine.inOut" });
   K.cam.set(tl, tBl, { x: 960, y: 540, zoom: 1 });
   K.hide(tl, tBl, sC, { dur: 0.001 });
-  K.register(tl, tBl, "plate", { dur: 0.6 });
+  K.register(tl, tBl, "plate", { dur: 0.4 });
   var sD = K.scene("bars");
   K.show(tl, tBl, sD, { dur: 0.001 });
   var ax = K.axes(sD, { x: 260, y: 240, w: 1400, h: 560, x0: 0, x1: 10, y0: 0, y1: 168, frame: "x" });
-  ax.draw(tl, tBl + 0.15, { dur: 0.6 });
+  ax.draw(tl, tBl, { dur: 0.4 });
   var B = P.blocks;
   var bars = K.bars(ax, { xs: B.map(function (v, i) { return i + 0.5; }), values: B, width: 84, color: "fg", size: 44 });
   bars.nums.forEach(function (nm) { nm.el.classList.add("k-lining"); });
   var keys = ["b1", "b2", "b3", "b4", "b5", "b6"], fb = [34.37, 36.45, 38.74, 40.64, 41.84, 43.25];
-  keys.forEach(function (key, i) { bars.grow(tl, at(key, fb[i]) + 0.35, i, { dur: 0.5 }); });
+  /* bars 1 to 6: bar 1 rises on its cue; for 3 and 6 the numeral (60 % into the rise) lands on the spoken number */
+  var numAt = { 2: K.words("b3") ? K.words("b3")[4] : 39.846, 5: K.words("b6") ? K.words("b6")[2] : 44.293 };
+  keys.forEach(function (key, i) {
+    if (numAt[i] != null) bars.grow(tl, numAt[i] - 0.5, i, { dur: 0.8333 });
+    else bars.grow(tl, at(key, fb[i]) + (i === 0 ? 0 : 0.35), i, { dur: 0.5 });
+  });
   var tB7 = at("b7", 44.97), tP2 = at("p2", 46.4);
   bars.grow(tl, tB7 + 0.55, 6, { dur: 0.5 });
   [7, 8, 9].forEach(function (i, j) { bars.grow(tl, tP2 - 0.6 + j * 0.06, i, { dur: 0.4 }); });
@@ -106,14 +113,14 @@
 
   /* beat 16: a faint level line from the top of bar 6; bar 7 pokes above it */
   var tThin = at("thin", 48.4), Y6 = ax.Y(B[5]), xr = ax.X(5.5) + 42;
-  var lvl = K.line(ax, { x1: xr, y1: Y6, x2: ax.X(6.5) + 70, y2: Y6, width: 2, color: "fg" });
-  lvl.path.style.opacity = "0.5";
+  var lvl = K.line(ax, { x1: xr, y1: Y6, x2: 1400, y2: Y6, width: 2, color: "fg" });
+  lvl.path.style.opacity = "0.6";
   lvl["in"](tl, tThin + 0.1, { dur: 0.6, ease: "power2.inOut" });
   var tSv = at("seventh", 50.76);
   K.ft(tl, bars.bars[6], { scaleY: 1 }, { scaleY: 1.035, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1 }, tSv + 0.4);
   K.ft(tl, bars.nums[6].el, { y: 0 }, { y: -6, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1 }, tSv + 0.4);
   /* beat 17: hold to out */
 
-  K.joinOut(tl);
+  K.joinOut(tl, { to: "counter" });   /* J0: scenes, border and any ink ground leave together, last frame is bare paper */
   K.end();
 })();

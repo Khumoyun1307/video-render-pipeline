@@ -8,11 +8,11 @@
 
   function ovl(parent, x, y, w, h) { var hd = K.obj(parent, "k-ovl", { x: x, y: y, w: w, h: h, show: true }); hd.svg = K.svgIn(hd.el, w, h); return hd; }
 
-  var tSet = at("setting", 0.3), tWhole = at("whole", 3.0), tBuilt = at("built", 6.0), tClock = at("clock", 10.0), tOwn = at("own", 14.0);
+  var tSet = at("setting", 0.64), tWhole = at("whole", 3.0), tBuilt = at("built", 6.0), tClock = at("clock", 10.0), tOwn = at("own", 14.0);
   var tWeil = at("weil", 17.0), tDel = at("deligne", 20.0), tBom = at("bombieri", 24.0), tGeo = at("geometry", 28.0), tInt = at("integers", 33.0);
 
   var s1 = K.scene("one");
-  K.show(tl, 0, s1, { dur: 0.001 });
+  K.show(tl, tSet, s1, { dur: 0.001 });   /* bare paper (J0) until the first cue, then a hard cut to the dot line */
 
   /* ---- beats 1-2: the line of whole-number dots, off both edges, slides to y 800 and dims to 40 % ---- */
   var line = ovl(s1, 0, 520, 1920, 40);
@@ -45,7 +45,7 @@
   /* ---- beat 4: a marker steps 5 -> 6 -> 0 -> 1; 5 + 3 = 1 beside the ring ---- */
   var M = K.obj(s1, "k-ovl", { x: 0, y: 0, show: true });
   var p5 = px(5), mk = K.dot(M, { x: p5.x, y: p5.y, r: 26, hollow: true, width: 4 });
-  var path = [5, 6, 0, 1], t0 = tClock + 0.1, cum = { x: 0, y: 0 };
+  var path = [5, 6, 0, 1], t0 = tClock, cum = { x: 0, y: 0 };
   mk.el.style.opacity = "0";
   ft(tl, mk.el, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, t0);
   for (var si = 1; si < path.length; si++) {
@@ -53,8 +53,15 @@
     ft(tl, mk.el, { x: cum.x, y: cum.y }, { x: cum.x + dx, y: cum.y + dy, duration: 0.3, ease: "power1.inOut" }, ts);
     cum = { x: cum.x + dx, y: cum.y + dy };
   }
+  /* the marker keeps going round the ring, one hour per step: two more full turns, back on 1 as the ring closes */
+  var tRound = 14.5, stepGap = (tGeo - tRound) / 14, hr = 1, kk;
+  for (kk = 0; kk < 14; kk++) {
+    var nx = (hr + 1) % N, a2 = px(hr), b2 = px(nx), dx2 = b2.x - a2.x, dy2 = b2.y - a2.y;
+    ft(tl, mk.el, { x: cum.x, y: cum.y }, { x: cum.x + dx2, y: cum.y + dy2, duration: 0.7, ease: "power1.inOut" }, tRound + kk * stepGap);
+    cum = { x: cum.x + dx2, y: cum.y + dy2 }; hr = nx;
+  }
   var EQ = K.formula(M, { x: CX + RR + 90, y: CY, html: "5 + 3 = 1", size: 72, align: "left", valign: "middle" });
-  EQ["in"](tl, t0 + 0.2, { dur: 0.5 });
+  EQ["in"](tl, tClock, { dur: 0.4 });
 
   /* ---- beat 5: the ring brightens once ---- */
   ft(tl, R.el, { opacity: 0.6 }, { opacity: 0.92, duration: 0.4, ease: "power2.out" }, tOwn);
@@ -74,6 +81,6 @@
   [R.el, M.el].forEach(function (e) { ft(tl, e, { x: 0 }, { x: -230, duration: 2.0, ease: "power2.inOut" }, tGeo); });
   /* beat 10: hold to the out */
 
-  K.joinOut(tl);
+  K.joinOut(tl, { to: "counter" });   /* scenes fade and the ground returns to paper: the last frame is bare paper */
   K.end();
 })();

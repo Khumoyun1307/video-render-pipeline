@@ -5,6 +5,9 @@
   var at = K.at, ft = K.ft;
   var VERSION = { suggested: "A" };                 // beat 11: "A" = p. 680 (K.archive), "B" = the small plate with ticks (kept behind the switch)
   var tl = K.begin({ register: "plate", drift: 0 });
+  /* J0: frame 0 is bare paper; the plate border draws in with the first content */
+  tl.set(K.borderEl, { opacity: 0 }, 0);
+  K.ft(tl, K.borderEl, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 0.2);
   var SC = K.data("d_scanA"), WN = K.data("d_windowsA");
 
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }
@@ -20,6 +23,13 @@
   /* ================= 7A, plate: beats 1-2 ================= */
   var sA = K.scene("plate");
   K.show(tl, 0, sA, { dur: 0.001 });
+  /* K1 faint rules at the pitch ticks (1 px, behind the plate, no labels) */
+  var ro = ovl(sA, 0, 0, 1920, 1080), rl = [];
+  [5, 10, 15, 20, 25, 30, 35, 40, 45].forEach(function (g) {
+    var X = 160 + (g - SC.g0) / (SC.g1 - SC.g0) * 1600;
+    rl.push(K.sv("path", { d: "M" + X.toFixed(1) + " 300 V660", fill: "none", "stroke-width": 1, style: "stroke:var(--fg);opacity:0" }, ro.svg));
+  });
+  ft(tl, rl, { opacity: 0 }, { opacity: 0.14, duration: 0.9, ease: "power1.out" }, tCar);
   var pl = K.scanPlate(sA, { data: SC, x: 160, y: 300, w: 1600, h: 360, amax: 0.16 });
   pl["in"](tl, tCar, { dur: 0.9 });
   /* hump labels: built here (the kit's own plate labels stay invisible in this build) */
@@ -33,17 +43,19 @@
   lift(tFour, 0, 40, 64); lift(t21, 1, 24, 52); lift(t25, 2, 24, 52);
 
   /* ================= 7A, working: beats 3-5, two windows ================= */
-  var tFlip = tGrows - 0.7;
+  var tFlip = tGrows;                                      // the flip to ink starts on the cue and runs 0.8 s; the windows move follows it
   K.tx.ink(tl, tFlip, { dur: 0.8 });
   K.hide(tl, tFlip + 0.4, sA, { dur: 0.05 });
   var sB = K.scene("windows");
   K.show(tl, tFlip + 0.4, sB, { dur: 0.05 });
-  var WG = [9, 19], WW = 760, WX = [120, 1040], BY = 780, KP = 40 / WN.plain[0].hump, KR = 300 / WN.rescaled[0].hump;
+  var WG = [9, 19], WW = 760, WX = [120, 1040], BY = 780, KP = 40 / WN.plain[0].hump, KR = 450 / WN.rescaled[0].hump;
   var wo = ovl(sB, 0, 0, 1920, 1080), Wg = K.sv("g", {}, wo.svg);
+  var winLines = [], winBases = [];
   var wins = [0, 2].map(function (idx, k) {
     var fill = K.sv("path", { d: "M0 0", style: "fill:var(--fg);opacity:.14" }, Wg);
-    var line = K.sv("path", { d: "M0 0", fill: "none", "stroke-width": 3, "stroke-linejoin": "round", style: "stroke:var(--fg)" }, Wg);
-    K.sv("path", { d: "M" + WX[k] + " " + BY + " H" + (WX[k] + WW), fill: "none", "stroke-width": 2.2, style: "stroke:var(--fg)" }, Wg);
+    var line = K.sv("path", { d: "M0 0", fill: "none", "stroke-width": 3, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke", style: "stroke:var(--fg)" }, Wg);
+    winLines.push(line);
+    winBases.push(K.sv("path", { d: "M" + WX[k] + " " + BY + " H" + (WX[k] + WW), fill: "none", "stroke-width": 2.2, "vector-effect": "non-scaling-stroke", style: "stroke:var(--fg)" }, Wg));
     [10, 15].forEach(function (g) { var X = WX[k] + (g - WG[0]) / (WG[1] - WG[0]) * WW; K.sv("path", { d: "M" + X + " " + BY + " v12", fill: "none", "stroke-width": 1.6, style: "stroke:var(--fg)" }, Wg); });
     return { idx: idx, k: k, fill: fill, line: line };
   });
@@ -57,8 +69,11 @@
     return { line: d, fill: d + " L" + (WX[w.k] + WW) + " " + BY + " L" + WX[w.k] + " " + BY + " Z" };
   }
   var camTop = BY - (WN.plain[2].hump * KP) + 250;                       // world y of the camera centre when the tall hump's top is in frame
-  K.cam.to(tl, tGrows + 1.2, { x: 960, y: camTop, zoom: 1 }, { dur: 3.0, ease: "power2.inOut" });         // up the tall hump while "as you count further out"
+  var tUp = tFlip + 0.8;
+  K.cam.to(tl, tUp, { x: 960, y: camTop, zoom: 1 }, { dur: 3.0, ease: "power2.inOut" });                  // up the tall hump once the flip has finished
   K.cam.to(tl, tSteady, { x: 960, y: 540, zoom: 1 }, { dur: 2.0, ease: "power2.inOut" });                 // beat 4: back as the right hump falls
+  /* the windows are clipped to the plate interior in screen space (static clip on the drift layer; the camera does not move it) */
+  K.driftEl.style.clipPath = "inset(68px)";
 
   /* ½ between the equal humps, then the print flip */
   var half = K.formula(sB, { x: 960, y: 600, html: K.tex.half, size: 140, align: "center", valign: "middle" });
@@ -76,7 +91,9 @@
   tl.set(rest.el, { opacity: 1 }, tType - 0.01);
   K.wipeIn(tl, tType, rest.el, { dur: 0.9, ease: "none" });
   /* the equal-humps picture shrinks to a copy at lower left */
-  ft(tl, Wg, { x: 0, y: 0, scale: 1 }, { x: 60, y: 440, scale: 0.5, duration: 1.3, ease: "power2.inOut", svgOrigin: "0 0" }, tBundle + 0.2);
+  ft(tl, Wg, { x: 0, y: 0, scale: 1 }, { x: 80, y: 560, scale: 1 / 3, duration: 1.3, ease: "power2.inOut", svgOrigin: "0 0" }, tBundle + 0.2);
+  ft(tl, winLines, { strokeWidth: 3 }, { strokeWidth: 2, duration: 1.3, ease: "power2.inOut" }, tBundle + 0.2);
+  ft(tl, winBases, { strokeWidth: 2.2 }, { strokeWidth: 2, duration: 1.3, ease: "power2.inOut" }, tBundle + 0.2);
 
   function label(x, y, text, t) {
     var l = K.num(sB, { x: x, y: y, text: text, size: 40, align: "center", valign: "middle" });
@@ -87,18 +104,18 @@
     K.drawable(r); K.draw(tl, t, [r], { dur: 0.6 });
   }
   label(hx, 560, "grows", tFirst);
-  rule(hx, 588, 520, 700, tFirst + 0.1);
+  rule(hx, 588, 556, 664, tFirst + 0.1);
   var turnX = XL + 130 + 272;
   label(turnX, 560, "turns", tTurn);
   /* small copy of the 14.12 hump at lower right */
-  var cp = ovl(sB, 1240, 630, 560, 220), CX0 = 9, CX1 = 19, ck = 150 / SC.humps[0].a, cd = "";
+  var cp = ovl(sB, 1240, 620, 560, 220), CX0 = 9, CX1 = 19, ck = 150 / SC.humps[0].a, cd = "";
   var gi0 = Math.round((CX0 - SC.g0) / SC.dg), gi1 = Math.round((CX1 - SC.g0) / SC.dg);
   for (var gi = gi0; gi <= gi1; gi++) cd += (gi > gi0 ? " L" : "M") + ((gi - gi0) / (gi1 - gi0) * 560).toFixed(1) + " " + (200 - SC.amp[gi] * ck).toFixed(1);
   K.sv("path", { d: cd + " L560 200 L0 200 Z", style: "fill:var(--fg);opacity:.14" }, cp.svg);
-  K.sv("path", { d: cd, fill: "none", "stroke-width": 3, "stroke-linejoin": "round", style: "stroke:var(--fg)" }, cp.svg);
-  K.sv("path", { d: "M0 200 H560", fill: "none", "stroke-width": 2.2, style: "stroke:var(--fg)" }, cp.svg);
+  K.sv("path", { d: cd, fill: "none", "stroke-width": 2, "stroke-linejoin": "round", style: "stroke:var(--fg)" }, cp.svg);
+  K.sv("path", { d: "M0 200 H560", fill: "none", "stroke-width": 2, style: "stroke:var(--fg)" }, cp.svg);
   cp.el.style.opacity = "0"; K.fadeIn(tl, tTurn + 0.1, [cp.el], { dur: 0.6 });
-  rule(turnX, 588, 1500, 650, tTurn + 0.1);
+  rule(turnX, 588, 1527, 664, tTurn + 0.1);
 
   /* ================= 7C, record: Riemann's request ================= */
   var tRec = tSug - 0.9;
@@ -109,7 +126,7 @@
   var slip = K.slip(sC, { text: "RIEMANN · 1859" });
   slip["in"](tl, tSug + 0.2);
   if (VERSION.suggested === "A") {
-    var f = K.archive(sC, { id: "f680", x: 560, y: 150, w: 1200, h: 742, src: "assets/img/riemann_1859_p680.jpg", alt: "Riemann, 1859, p. 680" });
+    var f = K.archive(sC, { id: "f680", x: 560, y: 150, w: 1200, h: 742, src: "assets/img/riemann_1859_p680.jpg", alt: "Riemann, 1859, p. 680", blend: "multiply", flat: true, srcW: 1280, srcH: 791 });
     f["in"](tl, tSug - 0.1);
     f.push(tl, tSug - 0.1, { to: 1.04, dur: tStrange - tSug + 0.1 });
     f.windows(tl, tInf - 0.2, [{ x: 811, y: 394, w: 316, h: 40 }, { x: 305, y: 471, w: 290, h: 40 }], { dur: 0.8, opacity: 0.7 });

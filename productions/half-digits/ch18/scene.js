@@ -26,9 +26,11 @@
   var brace = pair.brace({ from: D.count.length - CE.brace_digits, to: D.count.length });
   brace["in"](tl, tGuar, { dur: 0.6 });
   var ul = pair.underline({ from: 0, to: CE.certain, label: "10", size: 44 });
-  lining(ul.lab); ul["in"](tl, tLog, { dur: 0.6 });
+  lining(ul.lab);
+  K.draw(tl, tLog, ul.path, { dur: 0.6, ease: "power1.out" }); K.fadeIn(tl, tLog, [ul.lab.el], { dur: 0.3 });
   var b12 = pair.bracket({ from: 0, to: 12, label: "12" });
-  lining(b12.lab); b12["in"](tl, tLog + 0.7, { dur: 0.4 });
+  lining(b12.lab);
+  K.draw(tl, tLog, b12.path, { dur: 0.4, ease: "power1.out" }); b12.lab["in"](tl, tLog + 0.1);
   ft(tl, b12.lab.el, { scale: 1 }, { scale: 1.3, transformOrigin: "50% 100%", duration: 0.2, ease: "power2.out" }, tProm);
   ft(tl, b12.lab.el, { scale: 1.3 }, { scale: 1, transformOrigin: "50% 100%", duration: 0.2, ease: "power2.in" }, tProm + 0.2);
   var sl1 = K.slip(s1, { text: "LITTLEWOOD", x: 360, y: 630 });
@@ -36,51 +38,53 @@
 
   /* ================= 18B: ceiling and miss to scale (PL) ================= */
   var tToB = tSch - 0.7;
-  tl.set(s1.el, { autoAlpha: 0 }, tToB + 0.3);
-  K.register(tl, tToB, "plate", { dur: 0.5 });
-  K.cam.set(tl, tToB + 0.45, { x: 960, y: 540, zoom: 1 });
+  K.register(tl, tToB, "plate", { dur: 0.5 });                      /* the border settles under the pair; the cut lands on the word */
+  tl.set(s1.el, { autoAlpha: 0 }, tSch);
+  K.cam.set(tl, tSch, { x: 960, y: 540, zoom: 1 });
   var s2 = K.scene("cols");
-  K.show(tl, tToB + 0.45, s2, { dur: 0.2 });
-  var BASE = 780, CW = 240, GX = 640, IX = 1040, GH = 600, IH = CE.ink_px_for_600;
+  K.show(tl, tSch, s2, { dur: 0.001 });
+  var BASE = 780, CW = 240, GX = 640, IX = 1040, GH = 580, IH = CE.ink_px_for_600 * GH / 600;
   var col = ovl(s2, 0, 0, 1920, 1080);
-  var gcol = K.sv("rect", { x: GX, y: BASE - GH, width: CW, height: GH, style: "fill:var(--fg2)" }, col.svg);
-  var icol = K.sv("rect", { x: IX, y: BASE - IH, width: CW, height: IH, style: "fill:var(--fg)" }, col.svg);
+  var gcol = K.sv("rect", { x: GX, y: BASE, width: CW, height: 0, style: "fill:var(--fg2)" }, col.svg);
+  var icol = K.sv("rect", { x: IX, y: BASE, width: CW, height: 0, style: "fill:var(--fg)" }, col.svg);
   K.sv("path", { d: "M600 " + BASE + " H1400", fill: "none", "stroke-width": 2.2, style: "stroke:var(--fg)" }, col.svg);
-  ft(tl, gcol, { attr: { y: BASE, height: 0 } }, { attr: { y: BASE - GH, height: GH }, duration: 1.0, ease: "power2.out" }, tSch + 0.3);
-  ft(tl, icol, { attr: { height: 0, y: BASE } }, { attr: { height: IH, y: BASE - IH }, duration: 0.3, ease: "power1.out" }, tSch + 1.5);
+  ft(tl, gcol, { attr: { y: BASE, height: 0 } }, { attr: { y: BASE - GH, height: GH }, duration: 1.0, ease: "power2.out" }, tSch);
+  ft(tl, icol, { attr: { height: 0, y: BASE } }, { attr: { height: IH, y: BASE - IH }, duration: 0.3, ease: "power1.out" }, tSch + 1.0);
   var sl2 = K.slip(s2, { text: "SCHOENFELD · 1976" });
-  sl2["in"](tl, tSch + 0.3, { dur: 0.4 });
-  var gnum = K.num(s2, { x: GX + CW / 2, y: BASE - GH - 24, text: CE.ceiling, size: 56, color: "fg2", align: "center", valign: "bottom" });
+  sl2["in"](tl, tSch, { dur: 0.4 });
+  var gnum = K.num(s2, { x: GX + CW / 2, y: BASE - GH - 12, text: CE.ceiling, size: 56, color: "fg2", align: "center", valign: "bottom" });
   lining(gnum); gnum["in"](tl, tAllow, { dur: 0.4 });
   var inum = K.num(s2, { x: IX + CW + 30, y: BASE - 52, text: CE.miss, size: 56, align: "left", valign: "middle" });
   lining(inum); inum["in"](tl, tFar, { dur: 0.4 });
-  K.cam.to(tl, tFar + 0.1, { x: 1370, y: 740, zoom: 1.8 }, { dur: 1.9, ease: "power2.inOut" });
+  K.cam.to(tl, tFar + 0.1, { x: 1370, y: 740, zoom: 1.8 }, { dur: tDiv - tFar - 0.1, ease: "power2.inOut" });   /* the push runs on to the flip */
 
   /* ================= 18C: twelve and twenty-eight (WK) ================= */
-  var tToC = tDiv - 0.9;
-  K.tx.ink(tl, tToC, { dur: 0.8 });
-  K.cam.set(tl, tToC + 0.4, { x: 960, y: 540, zoom: 1 });
-  tl.set(s2.el, { autoAlpha: 0 }, tToC + 0.45);
+  /* the ground flips to ink from the pushed framing; the 18B plate fades under the flip and the camera resets only once it is gone */
+  K.tx.ink(tl, tDiv, { dur: 0.3 });
+  K.hide(tl, tDiv, s2, { dur: 0.3 });
+  K.cam.set(tl, tDiv + 0.3, { x: 960, y: 515, zoom: 0.92 });         /* the stack stands on screen y 830, 28 stays inside the safe area */
   var s3 = K.scene("divisors");
-  K.show(tl, tToC + 0.4, s3, { dur: 0.05 });
-  var U = 24, BY = 830, SX = 850, SW = 220, stackG = K.obj(s3, "k-ovl", { x: 0, y: 0, show: true });
-  var cum = 0, blocks = [];
+  K.show(tl, tDiv + 0.3, s3, { dur: 0.05 });
+  var U = 24, BY = 830, SX = 1000, SW = 220, stackG = K.obj(s3, "k-ovl", { x: 0, y: 0, show: true });
+  var cum = 0, blocks = [], numerals = [];
   DV.divisors12.forEach(function (d, i) {
     var h = U * d, y = BY - cum - h; cum += h;
     var b = K.obj(stackG, "k-block", { x: SX, y: y + 1.5, w: SW, h: h - 3, show: true });
     b.el.style.background = "var(--fg)";
-    var nm = K.num(stackG, { x: SX + SW + 28, y: y + h / 2, text: String(d), size: 44, align: "left", valign: "middle" });
+    gsap.set(b.el, { scaleY: 0, transformOrigin: "50% 100%" });          /* a block does not exist before its own start */
+    var nm = K.num(stackG, { x: SX + SW + 28 + (i === 0 ? 36 : 0), y: y + h / 2, text: String(d), size: 44, align: "left", valign: "middle" });
     lining(nm); nm.el.style.opacity = "0";
-    var t0 = tDiv + 0.5 + i * 0.3;
+    var t0 = tDiv + 0.3 + i * 0.3;
     ft(tl, b.el, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, transformOrigin: "50% 100%", duration: 0.3, ease: "power2.out" }, t0);
     K.fadeIn(tl, t0 + 0.15, [nm.el], { dur: 0.25 });
-    blocks.push(b);
+    blocks.push(b); numerals.push(nm.el);
   });
   var topY = BY - cum;
   var n28 = K.num(stackG, { x: SX + SW / 2, y: topY - 34, text: "28", size: 56, align: "center", valign: "middle" });
   lining(n28); n28["in"](tl, tDiv + 2.55, { dur: 0.4 });
+  numerals.push(n28.el);
   /* beat 10: the harmonic sum, grey on ink, at left */
-  var fr = K.formula(s3, { x: 130, y: 500, html: "1 + " + K.tex.frac("1", "2") + " + " + K.tex.frac("1", "3") + " + … + " + K.tex.frac("1", "12"), size: 64, color: "fg2", align: "left", valign: "middle" });
+  var fr = K.formula(s3, { x: 135, y: 500, html: "1 + " + K.tex.frac("1", "2") + " + " + K.tex.frac("1", "3") + " + … + " + K.tex.frac("1", "12"), size: 90, color: "fg2", align: "left", valign: "middle" });
   fr["in"](tl, tFrac, { dur: 0.6 });
   /* beat 11: the grey line just above the stack, 28.32 beside it */
   var yB = BY - DV.bound12 * U;
@@ -96,7 +100,10 @@
   var lvl = K.line(plotG, { x1: 200, y1: 200 + ax.Y(1), x2: 1720, y2: 200 + ax.Y(1), width: 2.5, color: "fg2", dash: "10 9" });
   var dotX = 200 + ax.X(12), dotY = 200 + ax.Y(DV.ratio_permille[11] / 1000);
   var dot = K.dot(plotG, { x: dotX, y: dotY, r: 9 });
+  K.fadeOut(tl, tEq, numerals, { dur: 0.25 });                        /* the numerals leave before the blocks shrink into the dot */
   ax.draw(tl, tEq, { dur: 0.8 });
+  K.cam.to(tl, tEq + 0.2, { x: dotX, y: dotY, zoom: 2.0 }, { dur: 1.2, ease: "power2.inOut" });   /* the lone dot is framed close, the plot opens as the dots arrive */
+  K.cam.to(tl, tAny, { x: 960, y: 540, zoom: 1 }, { dur: 0.8, ease: "power2.inOut" });
   lvl["in"](tl, tEq + 0.5, { dur: 0.5 });
   var org = (SX + SW / 2) + "px " + BY + "px";
   ft(tl, stackG.el, { x: 0, y: 0, scale: 1, transformOrigin: org },
@@ -122,9 +129,11 @@
   var DRs = { p: 0 };
   K.drive(tl, 0, DRs, { p: 0 }, { p: 1 }, K.dur, "none", function () {
     var t = DRs.p * K.dur;
-    crect.setAttribute("width", (sm((t - tAny) / 2.0) * 1520).toFixed(1));
+    var u = clamp01((t - tAny) / 2.0);
+    crect.setAttribute("width", ((1 - (1 - u) * (1 - u)) * 1520).toFixed(1));
   });
 
   K.joinOut(tl);
+  ft(tl, K.borderEl, { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "none" }, K.dur - 0.45 - 1 / K.FPS);   /* the plate border leaves with the scenes */
   K.end();
 })();

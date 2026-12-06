@@ -85,7 +85,11 @@
   var mShear = XEND / AXW * kyF;                                       // px of lift per px of x that flattens the diagonal
 
   /* ---------- the scene ---------- */
-  var tAx = tDraw0 - 0.65;
+  var tAx = tDraw0 - 0.5;
+  /* the chapter opens on bare paper; the plate border comes in together with the axes */
+  K.borderEl.style.opacity = "0";
+  tl.set(K.borderEl, { opacity: 0 }, 0);
+  ft(tl, K.borderEl, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.inOut" }, tAx);
   K.draw(tl, tAx, ax.lines[0], { dur: 0.6 });
   K.draw(tl, tAx, xline, { dur: 0.6 });
   K.draw(tl, tAx + 0.1, xt, { dur: 0.4, stagger: 0.02 });
@@ -115,6 +119,11 @@
   /* beat 7: the camera travels along the diagonal, in the silence; settles on the first words of beat 8 */
   K.cam.to(tl, tS5, { x: 1300, y: 380, zoom: 1.25 }, { dur: 3.0, ease: "sine.inOut" });
   K.cam.to(tl, tSame + 0.1, { x: 960, y: 540, zoom: 1 }, { dur: 1.2, ease: "power2.inOut" });
+  /* the baseline would sit below the safe area during the travel: it leaves for the travel and returns with the camera */
+  K.fadeOut(tl, tS5, [xline], { dur: 0.6 });
+  K.fadeIn(tl, tSame + 0.1, [xline], { dur: 1.0 });
+  /* the plot is clipped to the plate interior in screen space: static clip on the drift layer, which the camera does not move */
+  K.driftEl.style.clipPath = "inset(68px)";
 
   /* beat 9: shear (diagonal -> horizontal axis), then the vertical stretch growing the band, ticks -1500 0 1500 */
   K.fadeOut(tl, tSh0, [xline], { dur: 0.5 });

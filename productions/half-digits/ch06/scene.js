@@ -102,7 +102,8 @@
   function kAt(t) { if (t <= tM0) return 0; if (t >= tM2) return 16; var p = (t - tM0) / (tM2 - tM0); return p < fa ? 10 * io(p / fa) : 10 + 6 * io((p - fa) / (1 - fa)); }
   /* the vertical ticks fade as the shrink begins; the zero line stays */
   K.fadeOut(tl, tShrink, [ax.lines[0], ax.lines[2], ax.lines[3], ax.lines[4]].concat(ax.labels), { dur: 0.6 });
-  K.fadeOut(tl, tStretch - 0.9, linL.map(function (l) { return l.el; }).concat(linT), { dur: 0.6 });
+  K.fadeOut(tl, tShrink + 2.3, linL.map(function (l) { return l.el; }), { dur: 0.5 });     // the linear numerals leave before the warp packs them together
+  K.fadeOut(tl, tStretch - 0.9, linT, { dur: 0.6 });
 
   /* ---------- beat 5: octave ticks at equal spacing, then decades ---------- */
   var tEq = at("equal", 23.0), tOct = at("octave", 27.45);
@@ -124,8 +125,8 @@
   K.tx.ink(tl, tTest, { dur: 0.8 });
   K.fadeOut(tl, tTest, [ax.lines[1], xo.el].concat(decL.map(function (l) { return l.el; })), { dur: 0.5 });
   /* the band drops into its lane: same envelope, scaled to the lane (y 600..760, x 160..1760) */
-  var tDrop = tTest + 0.4, dropEnd = tDrop + 1.3;
-  ft(tl, b.el, { x: 0, y: 0, scaleX: 1, scaleY: 1 }, { x: 160 - AXX, y: 680 - (AXY + AXH / 2), scaleX: 1600 / AXW, scaleY: 80 / (AXH / 2), transformOrigin: "0px " + (AXH / 2) + "px", duration: 1.3, ease: "power2.inOut" }, tDrop);
+  var tDrop = tLay - 0.8, dropEnd = tLay;                     // the band keeps its plate size through the flip and drops into its lane just before the probe
+  ft(tl, b.el, { x: 0, y: 0, scaleX: 1, scaleY: 1 }, { x: 160 - AXX, y: 680 - (AXY + AXH / 2), scaleX: 1600 / AXW, scaleY: 80 / (AXH / 2), transformOrigin: "0px " + (AXH / 2) + "px", duration: 0.8, ease: "power2.inOut" }, tDrop);
   tl.set(sc.lanes.band, { opacity: 1 }, dropEnd); K.hide(tl, dropEnd, s1, { dur: 0.001 });
 
   /* beat 9: the probe lane draws, pitch reading 5 */
@@ -139,8 +140,10 @@
   K.fadeIn(tl, tSlow, sc.lanes.meter, { dur: 0.4 });
   K.fadeIn(tl, tSlow + 0.1, sc.labels, { dur: 0.5, stagger: 0.04 });
   /* beat 11-13: 5 -> 13.8 (the silence), then 14.12 */
+  var SW = [];
   sweep(tS6a, 5, 13.8, 4.0);
-  function sweep(t, ga, gb, d) { return sc.sweep(tl, t, ga, gb, d); }
+  function sweep(t, ga, gb, d) { SW.push([t, ga, gb, d]); return sc.sweep(tl, t, ga, gb, d); }
+  function gOf(t) { var g = 5, i; for (i = 0; i < SW.length; i++) { if (t >= SW[i][0]) g = SW[i][1] + (SW[i][2] - SW[i][1]) * clamp((t - SW[i][0]) / SW[i][3], 0, 1); } return g; }
   var tRings = at("rings", 53.87);
   sweep(tRings, 13.8, 14.12, 1.2);
   sc.hump(tl, tRings + 1.5, 0, { dur: 0.5 });
@@ -164,6 +167,8 @@
   });
   K.cam.to(tl, tKeep - 0.7, { x: 960, y: 540, zoom: 1 }, { dur: 1.0, ease: "power2.inOut" });
   K.fadeOut(tl, tKeep - 0.7, cyEls, { dur: 0.6 });
+  /* everything is clipped to the plate interior in screen space (static clip on the drift layer; the camera does not move it) */
+  K.driftEl.style.clipPath = "inset(68px)";
   /* beats 15-18: the cursor runs on; humps label themselves as the cursor reaches them */
   var tT25 = at("t25", 71.75), tT30 = at("t30", 73.65), tT32 = at("t32", 75.54), tS6b = at("s6b", 79.82), tTw = at("tw1", 70.34);
   sweep(tKeep, 14.12, 21.01, tTw + 0.6 - tKeep);   sc.hump(tl, tTw + 0.65, 1, { dur: 0.4 });
@@ -182,8 +187,15 @@
   /* whole-chapter driver: the leftover's move is a function of the time alone (K.drive: seek-safe) */
   var DRs = { p: 0 }, lastK = -1;
   K.drive(tl, 0, DRs, { p: 0 }, { p: 1 }, K.dur, "none", function () {
-    var kf = kAt(DRs.p * K.dur);
+    var tt = DRs.p * K.dur, kf = kAt(tt);
     if (kf !== lastK) { lastK = kf; renderK(kf); }
+    /* the cursor line stops 10 px below a hump label while it passes under it */
+    var gcur = gOf(tt), cxp = sc.X(gcur), top = sc.Ym(0.16) - 30, hi;
+    for (hi = 0; hi < sc.humps.length; hi++) {
+      var hp = SC.humps[hi], mlf = parseFloat(sc.humps[hi].el.style.marginLeft) || 0, mt = parseFloat(sc.humps[hi].el.style.marginTop) || 0, lx = sc.X(hp.g) + 12 + mlf;
+      if (cxp >= lx - 6 && cxp <= lx + 106) top = Math.max(top, sc.Ym(hp.a) + mt);
+    }
+    sc.cursor.setAttribute("d", "M0 " + top.toFixed(1) + " V" + sc.Ym(0).toFixed(1));
   });
 
   /* ---------- 6C taking waves away (Plate) ---------- */
@@ -195,7 +207,7 @@
   function thumb(i) {
     var t = ovl(s3, TX[i], TY, TW, TH);
     t.g = K.sv("g", { transform: "scale(" + TF + ")" }, t.svg);
-    K.sv("rect", { x: 1, y: 1, width: 278, height: 118, style: "fill:var(--fg3);stroke:var(--fg);stroke-width:2" }, t.g);
+    K.sv("rect", { x: 1, y: 1, width: 278, height: 118, style: "fill:var(--bg);stroke:var(--fg);stroke-width:2" }, t.g);
     t.el.style.opacity = "0"; thumbs.push(t); return t;
   }
   var t0 = thumb(0);
@@ -220,7 +232,7 @@
   K.fadeOut(tl, tAway - 0.7, chain, { dur: 0.6 });
 
   /* beat 20: the plate settles to the top; wave lane over the band lane; the square at right */
-  var LX = 160, LW = 1200, LW2 = 1600;
+  var LX = 160, LW = 1600, LW2 = 1600;
   var plate = K.scanPlate(s3, { data: SC, x: LX, y: 160, w: LW, h: 130, amax: 0.16 });
   plate["in"](tl, tAway + 0.1, { dur: 0.7 }); tl.set(plate.svg, { clipPath: "none" }, tAway + 0.85); plate.labelsIn(tl, tAway + 0.5);
   K.hide(tl, tAway, s2, { dur: 0.5 });
@@ -233,7 +245,7 @@
   function waveY(j) { var w = SB.waves[j]; return xs.map(function (_, i) { var u = um + (i + 0.5) / N * (uM - um); return -w.amp * Math.cos(w.g * u - w.phase); }); }
   var wcs = []; for (var wj = 0; wj < 8; wj++) wcs.push(K.curve(ax2, { xs: xs, ys: wj === 0 ? SB.wave1 : waveY(wj), width: 2.6 }));
   /* the share square: own drawing (ink square shrinks in place, the removed strip fades where it was; no tilt) */
-  var SQX = 160, SQY = 672, SQS = 170, sqo = ovl(s3, SQX, SQY, SQS, SQS), sqCur = 0;
+  var SQX = 1610, SQY = 700, SQS = 150, sqo = ovl(s3, SQX, SQY, SQS, SQS), sqCur = 0;
   K.sv("rect", { x: 0, y: 0, width: SQS, height: SQS, fill: "none", "stroke-width": 1.5, "stroke-dasharray": "5 6", style: "stroke:var(--fg2)" }, sqo.svg);
   var sqKept = K.sv("rect", { x: 0, y: 0, width: SQS, height: SQS, style: "fill:var(--fg)" }, sqo.svg);
   sqo.el.style.opacity = "0";
@@ -244,8 +256,8 @@
     ft(tl, strip, { opacity: 0.55 }, { opacity: 0, duration: dur, ease: "power1.in" }, t);
     sqCur = share;
   }
-  var p17 = K.num(s3, { x: SQX + SQS + 40, y: SQY + SQS / 2, text: "17%", size: 72, align: "left", valign: "middle" }); p17.el.classList.add("k-lining");
-  var p46 = K.num(s3, { x: SQX + SQS + 40, y: SQY + SQS / 2, text: "46%", size: 72, align: "left", valign: "middle" }); p46.el.classList.add("k-lining");
+  var p17 = K.num(s3, { x: SQX - 40, y: SQY + SQS / 2, text: "17%", size: 72, align: "right", valign: "middle" }); p17.el.classList.add("k-lining");
+  var p46 = K.num(s3, { x: SQX - 40, y: SQY + SQS / 2, text: "46%", size: 72, align: "right", valign: "middle" }); p46.el.classList.add("k-lining");
   mid3["in"](tl, tAway + 0.2, { dur: 0.8 }); K.fadeIn(tl, tAway + 0.2, ba.el, { dur: 0.6 });
   K.fadeIn(tl, tAway + 0.5, sqo.el, { dur: 0.6 });
   /* the first wave: drawn in its own lane, slides down, is subtracted (the band calms only a little) */
@@ -258,7 +270,7 @@
   sqRemove(tSixth, SB.share_exact[0], 0.9);
   p17["in"](tl, tSixth + 0.5, { dur: 0.4 });
   /* beat 22: waves 2 to 8 in quick succession; the square to 46 % */
-  var wt = tEight + 0.1, stp = 0.26;
+  var wt = tEight - 0.15, stp = 0.26;
   for (var wk = 1; wk < 8; wk++) {
     var t = wt + (wk - 1) * stp;
     tl.set(wcs[wk].path, { strokeDashoffset: 0 }, t);
@@ -267,7 +279,7 @@
     K.fadeOut(tl, t + 0.14, wcs[wk].el, { dur: 0.12 });
     ba.morph(tl, t + 0.14, SB.bands[wk + 1].min, SB.bands[wk + 1].max, { dur: stp - 0.02, ease: "none" });
   }
-  var tSq = wt + 7 * stp + 0.1;
+  var tSq = tEight + 2.02;
   sqRemove(tSq, SB.share_exact[7], 1.0);
   K.fadeOut(tl, tSq + 0.3, p17.el, { dur: 0.3 }); p46["in"](tl, tSq + 0.6, { dur: 0.4 });
   /* beat 23: the pitch axis runs on past 45 as a faint dotted line, no data */
@@ -277,11 +289,11 @@
   var ax4 = K.axes(s3, { x: LX, y: 340, w: LW2, h: 190, x0: 0, x1: 1, y0: -0.85, y1: 0.85, frame: "none" });
   var bb = K.band(ax4, { min: SB.bands[0].min, max: SB.bands[0].max }); size(bb, LW2, 190);
   var mid4 = K.line(s3, { x1: LX, y1: 435, x2: LX + LW2, y2: 445, width: 1.2, color: "fg3" });
-  K.fadeOut(tl, tStack - 0.2, [sqo.el, p46.el], { dur: 0.5 });
+  /* the 46 % square and its label stay on screen through the s6c hold */
   K.move(tl, tStack, ax3, { dy: 90, dur: 1.0 });
   K.move(tl, tStack, mid3, { dy: 90, dur: 1.0 });
   K.fadeIn(tl, tStack + 0.5, bb.el, { dur: 0.7 }); mid4["in"](tl, tStack + 0.5, { dur: 0.7 });
 
-  K.joinOut(tl);
+  K.joinOut(tl, { to: "counter" });   /* J0: scenes, border and any ink ground leave together, last frame is bare paper */
   K.end();
 })();

@@ -2,7 +2,12 @@
    The slope-1/2 line is ink; red is only the ribbon's line and its zeros. Grey = hypothetical. */
 (function () {
   var at = K.at, ft = K.ft;
-  var tl = K.begin({ register: "plate", red: true, drift: 0 });
+  /* opens pushed in on the ribbon strip and its zero; the camera pulls back as the slope chart is drawn (09-2) */
+  var tl = K.begin({ register: "plate", red: true, drift: 0, cam: { x: 420, y: 570, zoom: 1.2 } });
+  /* J0: frame 0 is bare paper; the plate border draws in with the first content */
+  tl.set(K.borderEl, { opacity: 0 }, 0);
+  K.ft(tl, K.borderEl, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 0.1);
+  K.driftEl.style.clipPath = "inset(68px)";                /* the world never runs past the plate border (inner rectangle x 68..1852, y 68..1012) */
   var Z = K.data("d_zeros20"), SL = K.data("d_slopes"), DG = K.data("d_digits").lengths;
   var H0 = Z.heights[0], U = 120;
   /* a ruled-line follower for a ribbon view hop: yOf of a ribbon is its END state, so replay the hop with the same ease */
@@ -21,7 +26,7 @@
   var rb = K.ribbon(sA, { x: 420, yBottom: 820, yTop: 140, lo: 9.5, clip: [120, 850], ticks: [10], zeros: [H0],
     pieces: [{ from: 9, to: 20, kind: "red", shown: false }, { from: 0, to: 9, kind: "red", shown: false }, { from: 0, to: -20, kind: "red", shown: false }] });
   var XC = 420, y0 = rb.yOf(H0);
-  rb.frame(tl, 0.9);
+  rb.frame(tl, 0, { dur: 0.3 });                                                       /* strip drawn with the in-transition (09-1) */
   rb.rise(tl, tHome, 0, { dur: 1.2, ease: "power1.inOut" });
   rb.dotsIn(tl, tHome + 0.9);
   var mk = rb.mark(H0, "14.13", { dx: -82, align: "right", size: 48 });
@@ -35,7 +40,10 @@
   ft(tl, tick.path, { attr: { "stroke-width": 5 } }, { attr: { "stroke-width": 1.6 }, duration: 0.3, ease: "power2.inOut" }, tPulse + 0.2);
 
   var sl = K.slope(sA, { x: 680, y: 800, w: 1080, h: 660, lines: [{ beta: 0.5, color: "fg", width: 3 }, { beta: SL.pair[0][0], color: "fg2", width: 3 }, { beta: SL.pair[0][1], color: "fg2", width: 3 }] });
-  sl.axesIn(tl, tHome + 0.1);
+  var tPull = tAcross - 1.75;                                                         /* "Its growth" */
+  K.cam.to(tl, tPull, { x: 960, y: 540, zoom: 1 }, { dur: 1.2, ease: "power2.inOut" });
+  sl.axesIn(tl, tAcross - 1.1);                                                       /* axes drawn during the pull-back; the first line lands on the cue (09-2) */
+  sl.lines[0].g.parentNode.parentNode.appendChild(sl.lines[0].g.parentNode);          /* the slope-1/2 line is the top layer (09-7) */
   sl.draw(tl, tAcross, 0, { dur: 1.0 });                                             /* beat 3 */
   var across = K.bracket(sA, { x1: XC - 60, x2: XC, y: y0 + 34, h: 10, above: false, width: 2.5 });   /* (spoken line): half a unit from the left edge */
   across["in"](tl, tAcross - 0.9, { dur: 0.6 });
@@ -50,25 +58,33 @@
   var VA = { lo: 9.5, span: rb.cur.hi - rb.cur.lo };
   function rrRender() { rr.forEach(function (r) { var y = 820 - (r.h - VA.lo) / VA.span * 680; r.el.setAttribute("y1", y); r.el.setAttribute("y2", y); r.el.style.display = (y < 120 || y > 850) ? "none" : ""; }); }
   rrRender();
-  var gridG = K.sv("g", { style: "opacity:0.12" }, ruleSvg);
+  var gridSvg = K.svgIn(sA, 1920, 1080); gridSvg.style.opacity = "0"; var gridG = K.sv("g", { style: "opacity:0.12" }, gridSvg);
   for (var gi = 1; gi <= 9; gi++) K.sv("line", { x1: 680 + gi * 108, x2: 680 + gi * 108, y1: 140, y2: 800, "stroke-width": 1, style: "stroke:var(--fg)" }, gridG);
   for (var gj = 1; gj <= 5; gj++) K.sv("line", { x1: 680, x2: 1760, y1: 800 - gj * 108, y2: 800 - gj * 108, "stroke-width": 1, style: "stroke:var(--fg)" }, gridG);
-  ft(tl, ruleSvg, { opacity: 0 }, { opacity: 1, duration: 0.8 }, tHome + 0.1);
+  ft(tl, ruleSvg, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+  ft(tl, gridSvg, { opacity: 0 }, { opacity: 1, duration: 0.8 }, tAcross - 1.1 + 0.3);
 
   /* beat 4: a zero further right (hypothetical, grey) */
   function hdot(re, h) { return K.dot(sA, { x: rb.X(re), y: rb.yOf(h), r: 7, color: "fg2", hollow: true, width: 2.5 }); }
   var dR1 = hdot(0.8, H0), dL1 = hdot(0.2, H0), dR2, dL2;
-  var tFd = tFurther + 0.7;
+  var tFd = tFurther;                                                                 /* dot and label start on the cue (09-3) */
   ft(tl, dR1.el, { x: -36, opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, ease: "power2.inOut" }, tFd);
-  var hyp = K.label(sA, { x: 150, y: 90, text: "HYPOTHETICAL", size: 48, color: "fg2", valign: "middle" });
-  hyp["in"](tl, tFd + 0.5, { dur: 0.5 });
-  sl.draw(tl, tFurther + 1.8, 1, { dur: 1.0 });
+  var hyp = K.label(sA, { x: 840, y: 244, text: "HYPOTHETICAL", size: 32, spacing: "0.03em", color: "fg2", align: "center", valign: "bottom" });   /* upper-left interior of the slope chart, clear of the red line, the strip, every slope line and the ribbon ticks */
+  hyp["in"](tl, tFd, { dur: 0.5 });
+  sl.draw(tl, tFurther + 1.1, 1, { dur: 1.0 });
 
   /* ================= 9B. one zero off the line (Working) ================= */
   var tMirror = at("mirror", 23.6), tPicture = at("picture", 34.3), tQuiet = at("quiet", 39.49), tDrowns = at("drowns", 48.92);
-  K.tx.ink(tl, tMirror - 1.3, { to: "working", dur: 0.8 });
-  var fold = K.region(sA, { x: XC, y: 120, w: 60, h: 730, kind: "hatch", angle: 45, gap: 11, width: 1.1, color: "fg3" });
-  fold["in"](tl, tMirror + 0.3, { from: "left", dur: 1.0 });                         /* the red line becomes a fold: one side shaded */
+  K.tx.ink(tl, tMirror, { to: "working", dur: 0.8 });                                 /* flip on the cue (09-5) */
+  K.cam.set(tl, tMirror, { x: 600, y: 535, zoom: 1.25 });                              /* 9B: a cut in to the moving pair (09-12) */
+  /* the fold: a thin paper-colour rule at the strip centre and the mirrored half at 50% wash, no hatching (09-8) */
+  var foldSvg = K.svgIn(sA, 1920, 1080);
+  K.sv("rect", { x: XC - 60, y: 120, width: 60, height: 730, style: "fill:var(--fg3);opacity:0.8" }, foldSvg);
+  foldSvg.style.opacity = "0";
+  ft(tl, foldSvg, { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power1.inOut" }, tMirror + 0.3);
+  var fold = K.line(sA, { x1: XC, y1: 96, x2: XC, y2: 874, color: "fg", width: 1.5 });
+  rb.el.parentNode.insertBefore(fold.el, rb.el);                                       /* under the red line, which stays red; the crease shows beyond its ends */
+  fold["in"](tl, tMirror + 0.3, { dur: 1.0 });
   var tTw = tMirror + 3.8;                                                           /* (spoken line) */
   ft(tl, dL1.el, { x: 72, opacity: 0 }, { x: 0, opacity: 1, duration: 1.5, ease: "power2.inOut" }, tTw);
   ft(tl, dL1.el, { scale: 1 }, { scale: 1.5, duration: 0.2, ease: "power2.out" }, tTw + 2.5);
@@ -79,6 +95,7 @@
   /* beat 6: the view tilts to show below the real axis; four hypothetical zeros */
   var yUp0 = rb.yOf(H0);
   var cA = { lo: rb.cur.lo, hi: rb.cur.hi };
+  K.cam.set(tl, tPicture, { x: 600, y: 470, zoom: 1.25 });                              /* re-framed on the beat boundary for the four-dot set */
   rb.view(tl, tPicture, { lo: -17.5, hi: 17.5 }, { dur: 1.2, ease: "power2.inOut" });
   follow(VA, cA, { lo: -17.5, hi: 17.5 }, tPicture, 1.2, "power2.inOut", rrRender);
   var yUp = rb.yOf(H0), yLow = rb.yOf(-H0), dy = yUp - yUp0;
@@ -91,16 +108,21 @@
   dL2 = K.dot(sA, { x: rb.X(0.2), y: yLow, r: 7, color: "fg2", hollow: true, width: 2.5 });
   ft(tl, dR2.el, { y: yUp - yLow, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power2.inOut" }, tPicture + 1.0);
   ft(tl, dL2.el, { y: yUp - yLow, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power2.inOut" }, tPicture + 1.15);
+  /* beat 7 to 8: one 0.4 s pulse of the red zero on "zero itself" (09-11) */
+  var tZ = tQuiet + 2.78;
+  ft(tl, rb.dots[0], { attr: { r: 7 } }, { attr: { r: 8.75 }, duration: 0.2, ease: "power2.out" }, tZ);
+  ft(tl, rb.dots[0], { attr: { r: 8.75 } }, { attr: { r: 7 }, duration: 0.2, ease: "power2.inOut" }, tZ + 0.2);
   /* beat 8: the left twin dims */
   [dL1, dL2].forEach(function (d) { ft(tl, d.el, { opacity: 1 }, { opacity: 0.3, duration: 0.4, ease: "power1.inOut" }, tQuiet); });
   [dR1, dR2].forEach(function (d) { pulseS(tQuiet + 3.3, d.el, 1.6); });             /* (spoken line) */
   pulseW(tQuiet + 6.4, sl.lines[1].p, 3, 7);                                        /* "its wave grows faster" */
   pulseW(tQuiet + 8.1, sl.lines[0].p, 3, 7);                                        /* (spoken line) */
   /* beat 9: the steep grey line climbs away out of the top of the chart */
-  sl.to(tl, tDrowns, 1, 1.3, { dur: 1.5, ease: "power2.in" });
+  K.cam.set(tl, tDrowns - 0.001, { x: 960, y: 540, zoom: 1 });                        /* cut back out as the chart takes over */
+  sl.to(tl, tDrowns, 1, 1.3, { dur: 1.5, ease: "power1.in" });
   /* beat 10: Bombieri */
   var tBomb = at("bombieri", 51.9);
-  var slipB = K.slip(sA, { text: "ENRICO BOMBIERI", x: 1250, y: 690, ink: true });
+  var slipB = K.slip(sA, { text: "ENRICO BOMBIERI", x: 1740, y: 725, align: "right", ink: true });   /* lower right of the chart, above the x axis, no line passes */
   slipB.el.querySelector(".k-slip-text").style.fontSize = "40px";
   slipB["in"](tl, tBomb, { dur: 0.4 });
   slipB.out(tl, tBomb + 5.9, { dur: 0.4 });
@@ -130,7 +152,9 @@
   [dL1, dL2].forEach(function (d) { ft(tl, d.el, { x: dx2 }, { x: dxAll, duration: 1.6, ease: "power2.inOut" }, tS9a); });
   sl.to(tl, tS9a, 1, 0.5, { dur: 1.6, ease: "power2.inOut" });
   sl.to(tl, tS9a, 2, 0.5, { dur: 1.6, ease: "power2.inOut" });
-  hyp.out(tl, tS9a + 1.6, { dur: 0.9 });
+  hyp.out(tl, tS9a + 0.3, { dur: 1.0 });                                             /* HYPOTHETICAL, the grey lines and the hollow dots are gone by 75.5 (09-7) */
+  sl.lineOut(tl, tS9a + 1.5, 1, { dur: 0.8 }); sl.lineOut(tl, tS9a + 1.5, 2, { dur: 0.8 });
+  [dR1, dR2, dL1, dL2].forEach(function (d) { ft(tl, d.el, { opacity: 1 }, { opacity: 0, duration: 0.7, ease: "none" }, tS9a + 0.6); });
 
   /* ================= 9C. the hypothesis and the half ================= */
   var tRh = at("rh", 76.18), tOut = at("outgrows", 88.17), tHalf = at("halfdigits", 94.91);
@@ -163,6 +187,6 @@
   K.enter(tl, tHalf, r2, { from: "up", dist: 22, dur: 0.5 });
   K.enter(tl, tHalf + 1.1, r3, { from: "up", dist: 22, dur: 0.5 });
   K.cam.to(tl, tOut + 0.1, { zoom: 1.04 }, { dur: 9.6, ease: "none" });
-  K.joinOut(tl, { dur: 0.8 });
+  K.joinOut(tl);   /* J0: everything fades inside the last 0.45 s, the last frame is bare paper */
   K.end();
 })();

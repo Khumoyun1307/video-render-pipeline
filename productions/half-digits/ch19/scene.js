@@ -6,7 +6,7 @@
   var P = K.data("d_primes"), DG = K.data("d_digits").pair, PR = K.data("d_pair");
   var tEnc = at("encryption", 3.84), tFac = at("factor", 7.95), tTwin = at("twin", 12.92), tGold = at("goldbach", 15.54), tSp = at("spaced", 20.59),
       tS19a = at("s19a", 26.2), tBack = at("back", 29.2), tTw = at("twelve", 31.47), tLoud = at("loudest", 45.29), tZer = at("zeros", 48.58);
-  var tSum = (K.words("sumof") || [18.32, 18.59, 18.75, 18.91])[3], tEig = (K.words("eigen") || [22.14, 22.35, 22.5, 23.43])[3];
+  var tEig = (K.words("eigen") || [22.14, 22.35, 22.5, 23.43])[3];
 
   /* ---- 2: the product, then (3) its two factors in grey beneath ---- */
   var sP = K.scene("product");
@@ -29,25 +29,24 @@
   K.enter(tl, tTwin, tw2, { from: "right", dist: 200, dur: 0.7, ease: "power3.out" });
   K.hide(tl, tGold, sT, { dur: 0.001 });
 
-  /* ---- 5: Goldbach, 100 = 3 + 97 (the sum fills in on the cue for the sum of two primes) ---- */
+  /* ---- 5: Goldbach, the whole sum in one hard cut ---- */
   var sG = K.scene("goldbach");
   K.show(tl, tGold, sG, { dur: 0.001 });
-  var gA = K.num(sG, { x: 930, y: 540, text: "100 =", size: 160, align: "right", valign: "middle" }), gB = K.num(sG, { x: 970, y: 540, text: "3 + 97", size: 160, align: "left", valign: "middle" });
-  gA.el.classList.add("k-lining"); gB.el.classList.add("k-lining");
-  gA["in"](tl, tGold, { from: "up", dur: 0.35 });
-  gB["in"](tl, tSum - 0.1, { from: "up", dur: 0.5 });
+  var gold = K.num(sG, { x: 960, y: 540, text: "100 = 3 + 97", size: 160, align: "center", valign: "middle" });
+  gold.el.classList.add("k-lining");
+  gold["in"](tl, tGold, { dur: 0.001 });
   K.hide(tl, tSp, sG, { dur: 0.001 });
 
   /* ---- 6: the pair curve, with its twin laid on it ---- */
   var sC = K.scene("pair");
   K.show(tl, tSp, sC, { dur: 0.001 });
   var ax = K.axes(sC, { x: 200, y: 160, w: 1520, h: 600, x0: 0, x1: 3, y0: 0, y1: 1.12, frame: "L" });
-  ax.draw(tl, tSp + 0.05, { dur: 0.6 });
+  ax.draw(tl, tSp, { dur: 0.001 });
   var us = K.linspace(PR.u0, PR.u1, PR.y.length);
   var one = K.line(ax, { x1: 0, y1: ax.Y(1), x2: 1520, y2: ax.Y(1), color: "fg2", width: 2, dash: "12 8" });
-  one["in"](tl, tSp + 0.5, { dur: 0.5 });
+  one["in"](tl, tSp, { dur: 0.001 });
   var c1 = K.curve(ax, { xs: us, ys: PR.y, color: "fg", width: 7 });
-  c1.draw(tl, tSp + 0.6, { dur: 1.3, ease: "power1.inOut" });
+  c1.draw(tl, tSp, { dur: 0.001, ease: "none" });                                    /* the cut lands on the finished curve */
   var c2 = K.curve(ax, { xs: us, ys: PR.y, color: "fg2", width: 2.5 });
   c2.draw(tl, tEig - 1.2, { dur: 1.5, ease: "power1.inOut" });
 
@@ -75,11 +74,13 @@
   /* beat 12: both brackets fade */
   b12.out(tl, tLoud); b11.out(tl, tLoud);
   /* beat 13: the one red tick (approved exception): half-way through the 23 digits, middle of the 12th */
-  pair.redTick({ index: 11 })["in"](tl, tZer, { dur: 0.4 });
+  /* the tick stays 3 x 40 px on screen under the 1.35 framing: 22 px above the digit tops, centred on the 12th digit */
+  var kz = K.cam.PAIR.zoom, tkTop = pair.count.top - 22 / kz;
+  K.line(sD, { x1: pair.count.cx(11), y1: tkTop - 40 / kz, x2: pair.count.cx(11), y2: tkTop, width: 3 / kz, color: "red" })["in"](tl, tZer, { dur: 0.4 });
 
   /* ---- 14: hold 5 s, then 0.5 s to black ---- */
-  var tEnd = K.dur - 0.5 - 1 / K.FPS;
-  tl.set(K._cover, { backgroundColor: "#0c1017" }, tEnd - 0.01);
-  K.ft(tl, K._cover, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.in" }, tEnd);
+  var tBlack = K.dur - 0.12;                                                       /* true black from here to the last frame */
+  tl.set(K._cover, { backgroundColor: "#000000" }, tBlack - 0.51);
+  K.ft(tl, K._cover, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.in" }, tBlack - 0.5);
   K.end();
 })();
