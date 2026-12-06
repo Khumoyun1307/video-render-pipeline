@@ -65,7 +65,8 @@
     c.stroke(c.P([[132, 530 + DY], [500, 534 + DY], [885, 529 + DY]]), { w: 8, smooth: false, seed: 6 });
     ["A", "B", "C"].forEach(function (L, i) {
       var y = BARS[L][1] + DY;
-      c.letters(L, { x: 128, y: y + 32, cap: 64, w: 11, cond: 0.82, seed: 40 + i, jitter: 1.5 });
+      var lp = c.X(128, y + 32);                                  // page -> canvas coordinates (the letters were drawn outside the canvas before)
+      c.letters(L, { x: lp[0], y: lp[1], cap: 64, w: 11, cond: 0.82, seed: 40 + i, jitter: 1.5 });
     });
     var bars = K.obj(scene, "a1-bars", { x: 0, y: 0, w: 1080, h: 1920, show: true });
     var svg = K.svgIn(bars, 1080, 1920);
