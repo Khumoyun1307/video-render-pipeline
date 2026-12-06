@@ -1,0 +1,2 @@
+/* exponents on tick labels stay at least 32 px: bigger superscript than the kit default */
+.k-tick-l sup { font-size: .78em; }
