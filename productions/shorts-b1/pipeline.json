@@ -5,7 +5,8 @@
   "sliceSeconds": 45,
   "format": "vertical",
   "projects": [
-    "M1"
+    "M1",
+    "M2"
   ],
   "vendor": [
     {
