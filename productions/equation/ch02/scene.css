@@ -1,0 +1,7 @@
+/* ch02: styles that belong to this chapter only. Use the kit's variables (var(--fg), var(--fg2), var(--fg3), var(--redc), var(--bg)).
+   Fonts: only "Plate" (Gelasio), "PMath" / "PMathI" (KaTeX) from assets/kit/fonts, with a generic fallback (serif). Never name a system font.
+   Labels at least 32 px, essential text at least 36 px, nothing below y 850. Never glow, gloss, blur or drop shadows of your own.
+   Printed pages: EP.hfInk() in scene.js, then on the <img>:  mix-blend-mode: multiply; filter: brightness(1.03) contrast(1.12) url(#hfInk) !important; */
+/* printed pages (the 1778 table): ink-only, as old ch08/ch10 (the filter #hfInk comes from EP.hfInk() in scene.js) */
+.inkpage { background: transparent !important; box-shadow: none !important; }
+.inkpage img { mix-blend-mode: multiply; filter: grayscale(1) brightness(1.2) contrast(1.3) url(#hfInk) !important; }
