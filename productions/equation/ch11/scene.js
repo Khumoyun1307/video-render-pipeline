@@ -100,7 +100,7 @@
   cut(sG, sO, T.b09); border(T.b09, "plate");
   K.cam.set(tl, T.b09, { x: 960, y: 540, zoom: 1 });
   var wo = K.obj(sO, "order-wrap", { x: 0, y: 0, show: true });
-  gsap.set(wo.el, { transformOrigin: "960px 470px", scale: 1.15, y: 70 });
+  gsap.set(wo.el, { transformOrigin: "960px 470px", scale: 1.22, y: 60 });
   var od = EP.order(wo, {});
   od.a(tl, T.b09);
   od.b(tl, T.b10);
@@ -120,7 +120,7 @@
   cut(sS, sA, T.b13);
   var af = EP.after(sA, {});
   af.a(tl, T.b13);
-  af.slips.forEach(function (sl) { sl.el.style.border = "3px solid #17202E"; sl.el.style.boxShadow = "4px 5px 0 rgba(23,32,46,0.25)"; });
+  af.slips.forEach(function (sl) { sl.el.style.border = "3px solid #17202E"; });
   gsap.set(af.bookmark.el, { transformOrigin: "20px 40px", scale: 2.3 });
   af.b(tl, T.b14, { dur: T.b71 - T.b14 - 0.2 });
 

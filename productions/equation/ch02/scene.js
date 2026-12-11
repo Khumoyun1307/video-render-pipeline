@@ -71,10 +71,10 @@
   var primes = P.primes_to_100, numerals = {}, WP = W("c2_primes");
   var tPr = [WP[0], WP[1], WP[2], WP[3], WP[4]];
   var tRest = WP[4] + 0.2;
-  K.cam.to(tl, WP[4] + 0.1, { x: 960, y: 540, zoom: 1.25 }, { dur: 1.1, ease: "power2.inOut" });
+  K.cam.to(tl, WP[4] + 0.1, { x: 960, y: 490, zoom: 1.0 }, { dur: 1.1, ease: "power2.inOut" });
   primes.forEach(function (p, i) {
     var h = i % 2 === 0 ? 84 : 160;
-    var nm = lin(K.num(sA, { x: xOf(p), y: CY - h, text: String(p), size: 64, align: "center", valign: "middle" }));
+    var nm = lin(K.num(sA, { x: xOf(p), y: CY - h, text: String(p), size: 60, align: "center", valign: "middle" }));
     numerals[p] = nm;
     var t = i < 5 ? tPr[i] : tRest + (i - 5) * 0.022;
     ft(tl, dots[p - 1].el, { scale: 1 }, { scale: 1.9, duration: 0.3, ease: "back.out(2)" }, t);
@@ -94,7 +94,7 @@
     lin(K.num(sA, { x: xi, y: CY + 212, text: String(f), size: 56, align: "center", valign: "middle" }))["in"](tl, ti + 0.15, { from: "up", dur: 0.35 });
   });
   /* 2.05: no rule: the primes ripple, the camera eases out over the uneven spacing */
-  K.cam.to(tl, T.b05, { x: 960, y: 540, zoom: 1.25 }, { dur: 1.6, ease: "power2.inOut" });
+  K.cam.to(tl, T.b05, { x: 960, y: 490, zoom: 1.0 }, { dur: 1.6, ease: "power2.inOut" });
   var nels = primes.map(function (p) { return numerals[p].el; });
   ft(tl, nels, { y: 0 }, { y: -12, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.075 }, T.b05 + 0.3);
 
@@ -114,15 +114,15 @@
   /* ===== 2.07 a run of 219 composites, the camera pans with it ===== */
   var sC = scn("run", T.b07 - 0.01, T.b08 - 0.01), G = P.gap;
   K.cam.set(tl, T.b07 - 0.012, { x: 960, y: 540, zoom: 1.0 });
-  var DX = 20, X0 = 1040, nGap = G.composites_between;
-  var left = K.digits(sC, { x: 160, baseline: 590, text: String(G.prime), size: 140, cellPx: 88, groups: 16, align: "left" });
+  var DX = 20, X0 = 1230, nGap = G.composites_between;
+  var left = K.digits(sC, { x: 90, baseline: 640, text: String(G.prime), size: 210, cellPx: 125, groups: 16, align: "left" });
   left["in"](tl, T.b07, { dur: 0.3 });
   var rdots = [];
-  for (var k = 0; k < nGap; k++) rdots.push(K.dot(sC, { x: X0 + k * DX, y: 540, r: 8, color: "fg" }));
+  for (var k = 0; k < nGap; k++) rdots.push(K.dot(sC, { x: X0 + k * DX, y: 540, r: 11, color: "fg" }));
   var WN = W("c2_none"), tRun0 = T.b07 + 0.55, tRunDur = WN[1] - tRun0 - 0.1;
   ft(tl, rdots.map(function (d) { return d.el; }), { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.14, stagger: tRunDur / (nGap - 1), ease: "power1.out" }, tRun0);
   K.cam.to(tl, tRun0 + 0.2, { x: X0 + nGap * DX + 330, y: 540, zoom: 1.0 }, { dur: tRunDur, ease: "power1.inOut" });
-  var right = K.digits(sC, { x: X0 + nGap * DX + 30, baseline: 590, text: String(G.next), size: 140, cellPx: 88, groups: 16, align: "left" });
+  var right = K.digits(sC, { x: X0 + nGap * DX + 30, baseline: 640, text: String(G.next), size: 210, cellPx: 125, groups: 16, align: "left" });
   K.enter(tl, tRun0 + tRunDur, right, { from: "right", dist: 50, dur: 0.45, ease: "power3.out" });
 
   /* ===== 2.08 Gauss, Schulze 1778 p. 259 ===== */
@@ -141,18 +141,18 @@
   K.register(tl, T.b09 - 0.011, "plate", { dur: 0.001 });
   var sE = scn("blocks", T.b09 - 0.01, T.b10 - 0.01);
   K.cam.set(tl, T.b09 - 0.012, { x: 960, y: 540, zoom: 1.0 });
-  var NX0 = 160, PXN = 0.16, BY = 640, TH = 120, pr = P.primes_to_10009;
-  var base1 = K.line(sE, { x1: NX0, y1: BY, x2: NX0 + 1600, y2: BY, width: 2.2, color: "fg" });
+  var NX0 = 160, PXN = 0.16, BY = 700, TH = 400, pr = P.primes_to_10009;
+  var base1 = K.line(sE, { x1: NX0, y1: BY, x2: NX0 + 1600, y2: BY, width: 4, color: "fg" });
   base1["in"](tl, T.b09, { dur: 0.35 });
   var rowT = K.obj(sE, "k-tickrow", { x: 0, y: 0, w: 1920, h: 1080, show: true });
   var rs = K.svgIn(rowT.el, 1920, 1080), dd = "";
   pr.filter(function (p) { return p <= 10000; }).forEach(function (p) { var x = NX0 + p * PXN; dd += "M" + x.toFixed(1) + " " + (BY - TH) + "V" + BY; });
-  K.sv("path", { d: dd, fill: "none", "stroke-width": 1.8, style: "stroke:var(--fg)" }, rs);
+  K.sv("path", { d: dd, fill: "none", "stroke-width": 3, style: "stroke:var(--fg)" }, rs);
   K.wipeIn(tl, T.b09 + 0.05, rowT.el, { dur: 0.6, from: "left", ease: "power1.inOut" });
   var stepT = 0.42, tS = T.b09 + 0.1;
   for (var kb = 0; kb < 6; kb++) {
-    var b = K.bracket(sE, { x1: NX0 + kb * 160 + 5, x2: NX0 + kb * 160 + 155, y: BY - TH - 46, h: 24, width: 3, label: String(P.blocks[kb]), size: 56 });
-    lin(b.lab);
+    var b = K.bracket(sE, { x1: NX0 + kb * 160 + 5, x2: NX0 + kb * 160 + 155, y: BY - TH - 46, h: 24, width: 4, label: String(P.blocks[kb]), size: 64 });
+    lin(b.lab); b.lab.el.style.color = "var(--fg)";
     var tb = tS + kb * stepT;
     K.draw(tl, tb, b.path, { dur: 0.18 }); K.enter(tl, tb + 0.05, b.lab, { from: "up", dist: 14, dur: 0.2 });
     if (kb < 5) K.fadeOut(tl, tb + stepT - 0.02, [b.el, b.lab.el], { dur: 0.1 });
@@ -180,32 +180,32 @@
   /* ===== 2.11 and 2.12 the staircase pulls back; Gauss's smooth guess ===== */
   var sG = scn("pull", T.b11 - 0.01, at("c2_take") - 0.01);
   K.cam.set(tl, T.b11 - 0.012, { x: 960, y: 540, zoom: 1.0 });
-  var z = K.stairZoom(sG, { x: 160, y: 700, w: 1600, h: 480, data: ST, key: "pi", li: true });
-  var frm = K.axes(sG, { x: 160, y: 220, w: 1600, h: 480, x0: 0, x1: 1, y0: 0, y1: 1, frame: "L" });
+  var z = K.stairZoom(sG, { x: 160, y: 800, w: 1600, h: 620, data: ST, key: "pi", li: true });
+  var frm = K.axes(sG, { x: 160, y: 180, w: 1600, h: 620, x0: 0, x1: 1, y0: 0, y1: 1, frame: "L" });
   z["in"](tl, T.b11 + 0.02, { dur: 0.4 }); frm.draw(tl, T.b11 + 0.02, { dur: 0.4 });
   z.zoom(tl, T.b11 + 0.3, 1e6, { dur: T.b12 - T.b11 - 0.4, ease: "power1.inOut" });
   var WC = W("c2_curve");
   z.liIn(tl, WC[0] - 0.1, { dur: 1.3 });
   var gclip = K.obj(sG, "k-win", { x: 0, y: 0, w: 1920, h: 1080, show: true });
   gclip.el.style.clipPath = "inset(78px 82px 78px 162px)"; gclip.el.setAttribute("data-layout-ignore", "");
-  var guess = K.digits(gclip, { x: 960, baseline: 800, text: D.guess, size: 84, cellPx: 52, groups: 16, bold: true, align: "center", state: "grey" });
+  var guess = K.digits(gclip, { x: 960, baseline: 845, text: D.guess, size: 84, cellPx: 52, groups: 16, bold: true, align: "center", state: "grey" });
   guess.el.style.opacity = "1"; tl.set(guess.el, { x: 2200 }, 0);
   ft(tl, guess.el, { x: 2200 }, { x: -1500, duration: 2.9, ease: "none" }, W("c2_tells")[0]);
   var stairPath = z.el.querySelectorAll("path")[0], liPath = z.el.querySelectorAll("path")[1];
-  stairPath.setAttribute("stroke-width", 4); liPath.setAttribute("stroke-width", 5);
+  stairPath.setAttribute("stroke-width", 6); liPath.setAttribute("stroke-width", 7);
   ft(tl, stairPath, { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power1.inOut" }, W("c2_without")[0]);
   /* 2.13 the grey curve pulses */
-  ft(tl, liPath, { attr: { "stroke-width": 5 } }, { attr: { "stroke-width": 10 }, duration: 0.4, ease: "power2.out" }, T.b13 + 0.05);
-  ft(tl, liPath, { attr: { "stroke-width": 10 } }, { attr: { "stroke-width": 5 }, duration: 0.5, ease: "power2.inOut" }, T.b13 + 0.45);
+  ft(tl, liPath, { attr: { "stroke-width": 7 } }, { attr: { "stroke-width": 12 }, duration: 0.4, ease: "power2.out" }, T.b13 + 0.05);
+  ft(tl, liPath, { attr: { "stroke-width": 12 } }, { attr: { "stroke-width": 7 }, duration: 0.5, ease: "power2.inOut" }, T.b13 + 0.45);
 
   /* ===== 2.13 a trillion trillion ===== */
   var tTake = W("c2_take")[0];
   K.register(tl, tTake - 0.011, "counter", { dur: 0.001 });
   var sH = scn("lengths", tTake - 0.01, T.b14 - 0.01);
   K.cam.set(tl, tTake - 0.012, { x: 960, y: 540, zoom: 1.0 });
-  var r1 = K.digits(sH, { x: 960, baseline: 560, text: DG.lengths.x, size: 96, cellPx: 54, groups: 16, bold: true, align: "center", state: "ink" });
+  var r1 = K.digits(sH, { x: 960, baseline: 560, text: DG.lengths.x, size: 126, cellPx: 71, groups: 16, bold: true, align: "center", state: "ink" });
   r1["in"](tl, tTake, { dur: 0.001 });
-  K.cam.to(tl, tTake + 0.1, { x: 960, y: 540, zoom: 1.08 }, { dur: T.b14 - tTake - 0.2, ease: "none" });
+  K.cam.to(tl, tTake + 0.1, { x: 960, y: 540, zoom: 1.0 }, { dur: T.b14 - tTake - 0.2, ease: "none" });
 
   /* ===== 2.14 to 2.17 the pair ===== */
   var s1 = scn("one", T.b14 - 0.01, T.b18 - 0.01);

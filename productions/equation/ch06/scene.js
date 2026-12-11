@@ -32,7 +32,7 @@
   var sS = K.scene("slips");
   cut(sE, sS, T.ati - 0.01);
   K.register(tl, T.ati - 0.01, "record", { dur: 0.001 });
-  var RX = 1500, RYB = 820, RYT = 180, RHI = (RYB - RYT) / 240;
+  var RX = 1620, RYB = 820, RYT = 180, RHI = (RYB - RYT) / 240;
   var pl = K.plane(sS, { x0: RX - 120, re0: (-120 - (RX - 120)) / 240, re1: (2040 - (RX - 120)) / 240, top: -120, y: 1200 });
   pl.dim(tl, 0, { to: 0.25, dur: 0.001 });
   pl.hatchIn(tl, T.ati, { dur: 0.05 }); pl.stippleIn(tl, T.ati, { dur: 0.05 });
@@ -41,18 +41,18 @@
   rbS.frame(tl, T.ati);
   rbS.rise(tl, T.ati + 0.1, 0, { dur: 0.6 });
   rbS.rise(tl, T.ati + 0.7, 1, { dur: 0.8 });
-  var slA = K.slip(sS, { text: "MICHAEL ATIYAH · HEIDELBERG · 2018", x: 150, y: 540, valign: "middle", size: 44 });
+  var slA = K.slip(sS, { text: "MICHAEL ATIYAH · HEIDELBERG · 2018", x: 760, y: 540, align: "center", valign: "middle", size: 54 });
   slA.el.querySelector(".k-slip-text").style.whiteSpace = "nowrap";
   slA["in"](tl, tMich, { dur: 0.4 });
   /* 3.30: the slip turns grey (a grey twin fades in over it) */
-  var slG = K.slip(sS, { text: "MICHAEL ATIYAH · HEIDELBERG · 2018", x: 150, y: 540, valign: "middle", size: 44 });
+  var slG = K.slip(sS, { text: "MICHAEL ATIYAH · HEIDELBERG · 2018", x: 760, y: 540, align: "center", valign: "middle", size: 54 });
   slG.el.querySelector(".k-slip-text").style.whiteSpace = "nowrap";
   slG.el.querySelector(".k-slip-text").style.color = "var(--fg2)";
   [slG.el, slA.el].forEach(function (e) { e.setAttribute("data-layout-allow-overlap", ""); e.setAttribute("data-hold", ""); });
   tl.set(slG.el, { opacity: 0 }, 0);
   ft(tl, slA.el, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, T.spec + 0.5);
   ft(tl, slG.el, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.inOut" }, T.spec + 0.5);
-  K.cam.to(tl, T.ati + 1.5, fixAt(600, 540, 1.06), { dur: tTwelve - 0.05 - (T.ati + 1.5), ease: "none" });
+  K.cam.to(tl, T.ati + 1.5, fixAt(960, 540, 1.04), { dur: tTwelve - 0.05 - (T.ati + 1.5), ease: "none" });
 
   /* ============ 3.31: three hard cuts, then the dip ============ */
   K.cam.set(tl, tTwelve - 0.015, { x: 960, y: 540, zoom: 1 });

@@ -23,15 +23,16 @@
 window.EP = window.EP || {};
 (function (EP) {
   var UID = 0, X0 = 410, X1 = 1510, BAND = 56;
-  var PILE = { x0: 760, x1: 1160, base: 820, pitch: 6, cap: 60 };
+  var PILE0 = { x0: 760, x1: 1160, base: 820, pitch: 6, cap: 60 };
   var MESHES = ["round", "slots", "square", "diag", "hex", "dash", "tri"];
   var INK = "stroke:var(--fg)", FG = "var(--fg)", G2 = "var(--fg2)";
   function f1(n) { return (Math.round(n * 10) / 10).toString(); }
 
-  function meshPattern(defs, kind, id, cy) {
-    var y0 = cy - BAND / 2, p, st = INK + ";fill:none;stroke-width:2";
+  function meshPattern(defs, kind, id, cy, BAND, big) {
+    var y0 = cy - BAND / 2, p, st = INK + ";fill:none;stroke-width:" + (big ? 4 : 2);
     function mk(w, h, tf) { var a = { id: id, patternUnits: "userSpaceOnUse", x: X0, y: y0, width: w, height: h }; if (tf) a.patternTransform = tf; return K.sv("pattern", a, defs); }
-    if (kind === "round") { p = mk(26, 28); K.sv("circle", { cx: 13, cy: 14, r: 9, style: st }, p); }
+    if (kind === "round" && big) { p = mk(52, 55); K.sv("circle", { cx: 26, cy: 27.5, r: 18, style: st }, p); }
+    else if (kind === "round") { p = mk(26, 28); K.sv("circle", { cx: 13, cy: 14, r: 9, style: st }, p); }
     else if (kind === "slots") { p = mk(20, 56); K.sv("rect", { x: 6, y: 8, width: 8, height: 40, rx: 4, style: st }, p); }
     else if (kind === "square") { p = mk(28, 28); K.sv("rect", { x: 4, y: 4, width: 20, height: 20, style: st }, p); }
     else if (kind === "diag") { p = mk(16, 56, "rotate(35)"); K.sv("path", { d: "M8 0 V56", style: st + ";stroke-width:2.6" }, p); }
@@ -49,30 +50,31 @@ window.EP = window.EP || {};
   EP.sieve = function (parent, o) {
     o = o || {};
     var cy = o.cy == null ? 358 : o.cy, kind = o.mesh || "round", uid = ++UID, rr = K.rng((o.seed || 5) + uid * 0);
+    var big = !!o.big, BAND = big ? 110 : 56, PILE = big ? { x0: 510, x1: 1410, base: 820, pitch: 10, cap: 30 } : PILE0, TH = big ? 6 : 4;
     var hd = K.obj(parent, "n-sieve", { x: 0, y: 0, show: true });
     var svg = K.svgIn(hd.el, 1920, 1080), defs = K.sv("defs", {}, svg), pid = "nsv-" + uid;
     var rl = K.rng(900 + Math.round(cy));                                   /* rail wander: from the sieve's own place, so two sieves differ */
     var gF = K.sv("g", { opacity: 0 }, svg);                                /* frame: rails, mesh, posts */
-    meshPattern(defs, kind, pid, cy);
+    meshPattern(defs, kind, pid, cy, BAND, big);
     K.sv("rect", { x: X0, y: cy - BAND / 2, width: X1 - X0, height: BAND, style: "fill:var(--bg)" }, gF);
     K.sv("rect", { x: X0, y: cy - BAND / 2, width: X1 - X0, height: BAND, style: "fill:url(#" + pid + ")" }, gF);
-    K.sv("path", { d: wob(X0, X1, cy - BAND / 2, rl), fill: "none", "stroke-width": 4, "stroke-linecap": "round", style: INK }, gF);
-    K.sv("path", { d: wob(X0, X1, cy + BAND / 2, rl), fill: "none", "stroke-width": 4, "stroke-linecap": "round", style: INK }, gF);
+    K.sv("path", { d: wob(X0, X1, cy - BAND / 2, rl), fill: "none", "stroke-width": big ? 6 : 4, "stroke-linecap": "round", style: INK }, gF);
+    K.sv("path", { d: wob(X0, X1, cy + BAND / 2, rl), fill: "none", "stroke-width": big ? 6 : 4, "stroke-linecap": "round", style: INK }, gF);
     K.sv("path", { d: "M" + X0 + " " + (cy - BAND / 2 - 8) + " V" + (cy + BAND / 2 + 8) + " M" + X1 + " " + (cy - BAND / 2 - 8) + " V" + (cy + BAND / 2 + 8), fill: "none", "stroke-width": 4, "stroke-linecap": "round", style: INK }, gF);
     var gB = K.sv("g", {}, svg);                                            /* bars (own groups) */
     var gT = K.sv("g", {}, svg);                                            /* ticks, tray */
     var lab = null;
-    if (o.label) lab = K.label(hd, { x: 380, y: cy, text: o.label, size: o.labelSize || 40, align: "right", valign: "middle" });
+    if (o.label) lab = big ? K.label(hd, { x: X0, y: cy - BAND / 2 - 46, text: o.label, size: o.labelSize || 52, align: "left", valign: "middle" }) : K.label(hd, { x: 380, y: cy, text: o.label, size: o.labelSize || 40, align: "right", valign: "middle" });
 
     /* bar geometry by index, the same in every sieve (K.rng(5)) */
     var rg = K.rng(o.seed || 5), LEN = [], PX = [], i;
-    for (i = 0; i < 700; i++) { LEN.push(Math.round(40 + rg() * 80)); PX.push(rg()); }
+    for (i = 0; i < 700; i++) { LEN.push(big ? Math.round(300 + rg() * 400) : Math.round(40 + rg() * 80)); PX.push(rg()); }
     hd.cy = cy; hd.x0 = X0; hd.x1 = X1; hd.pile = PILE; hd.n = 0; hd.el.style.zIndex = hd.el.style.zIndex || "";
-    function bx(i2) { return 960 - LEN[i2 % 700] / 2 + (PX[i2 % 700] - 0.5) * 24; }      /* a neat stack: centred, +-12 px */
+    function bx(i2) { return 960 - LEN[i2 % 700] / 2 + (PX[i2 % 700] - 0.5) * (big ? 300 : 24); }      /* a neat stack: centred, +-12 px */
     function slotY(k) { return PILE.base - PILE.pitch * Math.min(k, PILE.cap - 1) - 1.5; }
     function barG(i2, color) {                                              /* a bar at its own origin; returns the <g> */
       var len = LEN[i2 % 700], g = K.sv("g", {}, gB);
-      K.sv("rect", { x: 0, y: -2, width: len, height: 4, rx: 1.5, style: "fill:" + color }, g);
+      K.sv("rect", { x: 0, y: -TH / 2, width: len, height: TH, rx: 1.5, style: "fill:" + color }, g);
       return g;
     }
 
@@ -90,7 +92,7 @@ window.EP = window.EP || {};
       q = q || {};
       var cys = q.cys || [cy], len = LEN[i2 % 700], k = q.k == null ? i2 : q.k, x = q.x == null ? bx(i2) : q.x, y0 = q.y0 == null ? 100 : q.y0;
       var yc = cys[0], toPile = q.end == null || q.end === "pile", yL = toPile ? slotY(k) : (typeof q.end === "number" ? q.end : 1500);
-      var g = barG(i2, G2), ink = K.sv("rect", { x: 0, y: -2, width: len, height: 4, rx: 1.5, style: "fill:" + FG, opacity: 0 }, g);
+      var g = barG(i2, G2), ink = K.sv("rect", { x: 0, y: -TH / 2, width: len, height: TH, rx: 1.5, style: "fill:" + FG, opacity: 0 }, g);
       var d1 = q.d1 || 0.4, v = 2 * (yc - y0) / d1, d2 = Math.max(0.05, (yL - yc) / v);
       gsap.set(g, { x: x, y: y0, opacity: 0 });
       tl.set(g, { opacity: 1 }, t);
@@ -120,19 +122,19 @@ window.EP = window.EP || {};
 
     hd.reject = function (tl, t, q) {
       q = q || {};
-      var len = 96, yR = cy - BAND / 2 - 4, x = 900, g = K.sv("g", {}, gB), tray = K.sv("g", {}, gT);
-      K.sv("rect", { x: 0, y: -2, width: 40, height: 4, rx: 1.5, style: "fill:" + G2 }, g);
-      K.sv("rect", { x: 50, y: -2, width: 46, height: 4, rx: 1.5, style: "fill:" + G2 }, g);
-      var strike = K.drawable(K.sv("path", { d: "M-6 -14 L30 10 M44 -14 L100 12", fill: "none", "stroke-width": 3, "stroke-linecap": "round", style: INK }, g));
-      var trayP = K.drawable(K.sv("path", { d: "M1560 " + (cy - 28) + " V" + (cy + 32) + " H1680 V" + (cy - 28), fill: "none", "stroke-width": 4, "stroke-linejoin": "round", style: INK }, tray));
+      var len = big ? 520 : 96, yR = cy - BAND / 2 - (big ? 5 : 4), x = big ? 700 : 900, g = K.sv("g", {}, gB), tray = K.sv("g", {}, gT);
+      if (big) { K.sv("rect", { x: 0, y: -3, width: 240, height: 6, rx: 1.5, style: "fill:" + G2 }, g); K.sv("rect", { x: 290, y: -3, width: 230, height: 6, rx: 1.5, style: "fill:" + G2 }, g); }
+      else { K.sv("rect", { x: 0, y: -2, width: 40, height: 4, rx: 1.5, style: "fill:" + G2 }, g); K.sv("rect", { x: 50, y: -2, width: 46, height: 4, rx: 1.5, style: "fill:" + G2 }, g); }
+      var strike = K.drawable(K.sv("path", { d: big ? "M170 -44 L360 44 M360 -44 L170 44" : "M-6 -14 L30 10 M44 -14 L100 12", fill: "none", "stroke-width": big ? 9 : 3, "stroke-linecap": "round", style: big ? "stroke:" + K.col("red") : INK }, g));
+      var trayP = K.drawable(K.sv("path", { d: big ? "M1560 " + (cy - 60) + " V" + (cy + 70) + " H1780 V" + (cy - 60) : "M1560 " + (cy - 28) + " V" + (cy + 32) + " H1680 V" + (cy - 28), fill: "none", "stroke-width": big ? 6 : 4, "stroke-linejoin": "round", style: INK }, tray));
       gsap.set(g, { x: x, y: 100, opacity: 0 });
       tl.set(g, { opacity: 1 }, t);
       tl.fromTo(g, { y: 100 }, { y: yR, duration: 0.42, ease: "power1.in", immediateRender: false }, t);
       K.draw(tl, t + 0.1, trayP, { dur: 0.5 });
       var ts = t + 0.7;
       K.draw(tl, ts, strike, { dur: 0.3, ease: "none" });
-      tl.fromTo(g, { x: x }, { x: 1590, duration: 0.9, ease: "power2.in", immediateRender: false }, ts + 0.5);
-      tl.fromTo(g, { y: yR }, { y: cy + 18, duration: 0.9, ease: "power3.in", immediateRender: false }, ts + 0.5);
+      tl.fromTo(g, { x: x }, { x: big ? 1580 : 1590, duration: 0.9, ease: "power2.in", immediateRender: false }, ts + 0.5);
+      tl.fromTo(g, { y: yR }, { y: cy + (big ? 40 : 18), duration: 0.9, ease: "power3.in", immediateRender: false }, ts + 0.5);
       return ts + 1.4;
     };
     hd.tick = function (tl, t, q) {

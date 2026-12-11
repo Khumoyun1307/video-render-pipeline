@@ -59,7 +59,7 @@
   K.show(tl, 0, sA, { dur: 0.001 });
   var st = K.date(sA, { x: 960, y: 480, text: "2026-11-20", size: 160, align: "center", valign: "middle" });
   st["in"](tl, t0, { dur: 0.001 });
-  var slA = K.slip(sA, { text: "LEVENT ALPÖGE", x: 150, y: 760, ink: true });
+  var slA = K.slip(sA, { text: "LEVENT ALPÖGE", x: 150, y: 730, ink: true, size: 56 });
   slA["in"](tl, tName, { dur: 0.4 });
   /* 4.08: the stamp lifts, the folded note is pinned beneath it */
   K.move(tl, tFour - 0.5, st, { dy: -215, scale: 0.72, dur: 0.6, ease: "power2.inOut" });
@@ -75,13 +75,14 @@
   K.register(tl, t410, "plate", { dur: 0.001 });
   var P = PENS(sB, { human: "ALPÖGE", ai: "CLAUDE" });
   P.nibsIn(tl, t410 + 0.05, { dur: 0.5, bobFor: tWith - t410 + 0.4 });
-  K.cam.to(tl, t410 + 0.1, { x: 520, y: 400, zoom: 1.6 }, { dur: 0.6, ease: "power2.out" });
-  K.cam.to(tl, tHyp - 0.2, { x: 960, y: 540, zoom: 1 }, { dur: 1.0, ease: "power2.inOut" });
+  K.cam.to(tl, t410 + 0.1, { x: 415, y: 430, zoom: 1.35 }, { dur: 0.6, ease: "power2.out" });
+  K.cam.to(tl, tHyp - 0.2, { x: 990, y: 480, zoom: 1.08 }, { dur: 1.0, ease: "power2.inOut" });
   P.redIn(tl, tHyp, { dur: 0.8 });
   P.slipRule(tl, tWith + 0.2, { dur: 0.5 });
   /* 4.11: the note links to the field of lines (own picture, the pens wait) */
   var sC = K.scene("link");
   cut(t411, sB, sC);
+  K.cam.set(tl, t411, { x: 960, y: 540, zoom: 1 });
   var nS = NOTE(sC, { x: 200, y: 140, w: 60, ground: "paper" });
   nS["in"](tl, t411, { dur: 0.35 });
   var FLD = { x: 200, y: 270, w: 1520, h: 517 };
@@ -100,6 +101,7 @@
   nS.thread(tl, t411 + 1.0, { x: FLD.x + 40, y: FLD.y + 4, dur: 0.9, cx: 330, cy: 215 });
   /* 4.12: back to the pens, the full layout */
   cut(t412, sC, sB);
+  K.cam.set(tl, t412, { x: 990, y: 490, zoom: 1.08 });
   P.layoutIn(tl, t412 + 0.1, { dur: 2.0, red: false });
   /* 4.13: a long undated rule behind the human nib, the camera pans out and back */
   P.panBack(tl, t413, { out: 1.2, back: 1.2, hold: 0.2, dist: 700 });
@@ -123,7 +125,9 @@
   var tLink = t418 + 1.45;
   C.linkFromRing(tl, tLink, { ring: R, dur: 1.15 });
   ft(tl, ro.el, { opacity: 1 }, { opacity: 0, duration: 0.15 }, tLink + 0.02);
-  K.cam.to(tl, tLink, { x: 960, y: 540, zoom: 1 }, { dur: 1.15, ease: "power2.inOut" });
+  K.cam.to(tl, tLink, { x: 520, y: 660, zoom: 2.4 }, { dur: 1.0, ease: "power2.inOut" });
+  K.cam.to(tl, t419 + 0.3, { x: 1100, y: 660, zoom: 2.4 }, { dur: 2.3, ease: "none" });
+  K.cam.to(tl, t419 + 2.8, { x: 900, y: 450, zoom: 1.25 }, { dur: 1.3, ease: "power2.inOut" });
   K.hide(tl, t419 - 0.1, sB, { dur: 0.001 });
 
   /* ============ 4.19 - 4.22: the chain and its balance ============ */
@@ -136,7 +140,6 @@
   C.balanceOut(tl, t422, { dur: 0.6 });
   C.rootIn(tl, tRoot);
   C.countIn(tl, tFar - 0.1);
-  K.cam.to(tl, tLink + 1.15, { x: 900, y: 450, zoom: 1.25 }, { dur: tRoot - 0.35 - (tLink + 1.15), ease: "power1.inOut" });
   K.cam.to(tl, tRoot - 0.35, { x: 960, y: 540, zoom: 1 }, { dur: 0.35, ease: "power2.inOut" });
 
   EP.joinOut(tl);                                      // last frame = J0

@@ -34,7 +34,7 @@ window.EP = window.EP || {};
 (function (EP) {
   var ft = K.ft, clamp = K.clamp;
   var M = { x: 580, y: 450 }, RED = { x: 1700, y1: 160, y2: 760 }, AX0 = 300, DAY = 30, AXY = 820;
-  var JK = 24, JX0 = 720, JX1 = 1350, NS = 2.56;     /* nib scale: 70 px nibs drawn at 112 px */
+  var JK = 24, JX0 = 720, JX1 = 1350, NS = 3.8;     /* nib scale: 70 px nibs drawn at 266 px */
   function smooth(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
   function bez(p0, p1, p2, p3, t) { var u = 1 - t; return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3; }
 
@@ -77,27 +77,27 @@ window.EP = window.EP || {};
     /* toy strip (grey copy of the walls strip, grey centre line) */
     var toy = g0();
     K.sv("rect", { x: 130, y: 330, width: 170, height: 230, style: "fill:var(--fg3);opacity:.35" }, toy);
-    sline(toy, 130, 560, 130, 330, 3, "var(--fg2)"); sline(toy, 300, 560, 300, 330, 3, "var(--fg2)");
-    var toyC = sline(toy, 215, 555, 215, 335, 3, "var(--fg2)");
+    sline(toy, 130, 560, 130, 330, 6, "var(--fg2)"); sline(toy, 300, 560, 300, 330, 6, "var(--fg2)");
+    var toyC = sline(toy, 215, 555, 215, 335, 6, "var(--fg2)");
     /* red line at one half + faint hatching right of it */
     var redL = K.drawable(K.sv("path", { d: "M" + RED.x + " " + RED.y2 + " V" + RED.y1, fill: "none", "stroke-width": 6, style: "stroke:var(--redc)" }, ps));
     var hat = K.region(parent, { x: RED.x + 6, y: RED.y1, w: 146, h: RED.y2 - RED.y1, kind: "hatch", gap: 9, width: 1.2, color: "fg" });
     hat.el.style.opacity = "0"; var hatT = Infinity;
     /* time axis: 42 day ticks, week ticks bolder; dark overlay opacity follows S.pm */
     var axG = g0(), ticks = [];
-    sline(axG, AX0, AXY, AX0 + 42 * DAY, AXY, 2, "var(--fg2)");
+    sline(axG, AX0, AXY, AX0 + 42 * DAY, AXY, 6, "var(--fg2)");
     for (var d = 0; d <= 42; d++) {
-      var x = AX0 + d * DAY, wk = d % 7 === 0, top = wk ? AXY - 30 : AXY - 11;
-      var base = sline(axG, x, AXY, x, top, wk ? 4 : 2, "var(--fg2)");
-      var dark = sline(axG, x, AXY, x, top, wk ? 4 : 2, "var(--fg)"); dark.setAttribute("opacity", 0);
+      var x = AX0 + d * DAY, wk = d % 7 === 0, top = wk ? AXY - 70 : AXY - 36;
+      var base = sline(axG, x, AXY, x, top, wk ? 6 : 5, "var(--fg2)");
+      var dark = sline(axG, x, AXY, x, top, wk ? 6 : 5, "var(--fg)"); dark.setAttribute("opacity", 0);
       ticks.push({ x: x, dark: dark });
     }
     /* strands, the proof line, rings, the long undated rule */
-    var strG = K.sv("g", {}, ps), strands = STR.map(function (b) { return K.drawable(K.sv("path", { d: strandD(b), fill: "none", "stroke-width": 3, "stroke-linecap": "round", style: "stroke:var(--fg2)" }, strG)); });
+    var strG = K.sv("g", {}, ps), strands = STR.map(function (b) { return K.drawable(K.sv("path", { d: strandD(b), fill: "none", "stroke-width": 6, "stroke-linecap": "round", style: "stroke:var(--fg2)" }, strG)); });
     reg(strG); strG.style.opacity = "1";
-    var lineP = K.sv("path", { d: "M0 0", fill: "none", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", style: "stroke:var(--fg)", opacity: 0 }, ps);
+    var lineP = K.sv("path", { d: "M0 0", fill: "none", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round", style: "stroke:var(--fg)", opacity: 0 }, ps);
     var rings = K.range(0, JK).map(function (k) { var c = K.sv("circle", { r: 6, "stroke-width": 2.5, style: "fill:var(--bg);stroke:var(--fg2)", opacity: 0 }, ps); return c; });
-    var leftRule = K.drawable(K.sv("path", { d: "M" + (M.x - 12) + " " + M.y + " H-1100", fill: "none", "stroke-width": 3, style: "stroke:var(--fg2)" }, ps));
+    var leftRule = K.drawable(K.sv("path", { d: "M" + (M.x - 12) + " " + M.y + " H-1100", fill: "none", "stroke-width": 6, style: "stroke:var(--fg2)" }, ps));
     var slipTrk = K.sv("rect", { x: -20, y: -12, width: 40, height: 24, rx: 2, "stroke-width": 2, style: "fill:var(--bg);stroke:var(--fg)", opacity: 0 }, ps);
     var slipCr = K.sv("path", { d: "M-20 -12 L0 2 L20 -12", fill: "none", "stroke-width": 1.5, style: "stroke:var(--fg)", opacity: 0 }, ps);
 
@@ -117,8 +117,8 @@ window.EP = window.EP || {};
       return { out: out, g: g };
     }
     var nH = nib("human"), nA = nib("ai");
-    var slH = K.slip(parent, { text: NM.human, x: 0, y: 0, align: "center", valign: "middle", size: 46 });
-    var slA = K.slip(parent, { text: NM.ai, x: 0, y: 0, align: "center", valign: "middle", size: 46 });
+    var slH = K.slip(parent, { text: NM.human, x: 0, y: 0, align: "center", valign: "middle", size: 54 });
+    var slA = K.slip(parent, { text: NM.ai, x: 0, y: 0, align: "center", valign: "middle", size: 54 });
     [slH, slA].forEach(function (sl) { var tx = sl.el.querySelector(".k-slip-text"); if (tx) { tx.style.color = "var(--fg)"; tx.style.fontWeight = "600"; tx.style.whiteSpace = "nowrap"; } sl.el.style.opacity = ""; });
     hd.slipH = slH; hd.slipA = slA;
     var ruleObj = K.obj(parent, "ep-pens-rule", { x: 0, y: 0, show: true }), rs = K.svgIn(ruleObj.el, 10, 10);
@@ -133,7 +133,10 @@ window.EP = window.EP || {};
       var hp = hy + S.dy + bob * 4, ap = ay + S.dy - bob * 4;
       nH.out.setAttribute("transform", "translate(" + hx.toFixed(1) + " " + hp.toFixed(1) + ") scale(" + NS + ")");
       nA.out.setAttribute("transform", "translate(" + ax.toFixed(1) + " " + ap.toFixed(1) + ") scale(" + NS + ")");
-      gsap.set(slH.el, { x: Math.min(hx + 70 * NS * 0.375, 1640), y: Math.max(hp - 70 * NS - 50, 125) }); gsap.set(slA.el, { x: Math.min(ax + 70 * NS * 0.375, 1640), y: Math.max(ap - 70 * NS - (S.mode === 1 ? 50 : 140), 125) });
+      var topY = Math.max(hp - S.dy - 65 * NS - 70, 125);
+      gsap.set(slH.el, { x: Math.min(hx + 70 * NS * 0.375, 1640), y: topY });
+      if (S.mode === 1) gsap.set(slA.el, { x: Math.min(ax + 70 * NS * 0.375, 1640), y: Math.max(ap - S.dy - 65 * NS - 70, 125) });
+      else gsap.set(slA.el, { x: Math.min(ax + 80, 1560), y: ap - S.dy + 115 });
       var lx = S.mode === 1 ? hx : Math.max(hx, ax), pts = [];
       if (S.mode === 1) { pts.push("M" + S.x1 + " " + S.yy, "L" + lx.toFixed(1) + " " + S.yy); }
       else if (lx > M.x + 0.5) { for (var x = M.x; x < lx; x += 5) pts.push((x === M.x ? "M" : "L") + x + " " + lineY(x, S.jr).toFixed(1)); pts.push("L" + lx.toFixed(1) + " " + lineY(lx, S.jr).toFixed(1)); }
@@ -192,7 +195,7 @@ window.EP = window.EP || {};
     hd.strands = function (tl, t, q) {
       var d = (q && q.dur) || 2.6;
       ft(tl, toy, { opacity: 0.25 }, { opacity: 1, duration: 0.4 }, t);
-      ft(tl, toyC, { attr: { "stroke-width": 3 } }, { attr: { "stroke-width": 6 }, duration: 0.3, yoyo: true, repeat: 1 }, t);
+      ft(tl, toyC, { attr: { "stroke-width": 6 } }, { attr: { "stroke-width": 10 }, duration: 0.3, yoyo: true, repeat: 1 }, t);
       ft(tl, leftRule, { opacity: 1 }, { opacity: 0, duration: 0.4 }, t);
       K.draw(tl, t + 0.4, strands[0], { dur: d, ease: "power1.inOut" });
       K.draw(tl, t + 0.55, strands[1], { dur: d, ease: "power1.inOut" });

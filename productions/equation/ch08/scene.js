@@ -87,12 +87,13 @@
   var sS = K.scene("sieve");
   K.show(tl, t501, sS, { dur: 0.001 });
   tl.set(K.driftEl, { clipPath: "inset(68px)" }, t501);
-  var S = EP.sieve(sS, { cy: 358, mesh: "round", label: "LEAN" });
+  var S = EP.sieve(sS, { cy: 358, mesh: "round", label: "LEAN", big: true });
   S["in"](tl, t501, { dur: 0.5 });
-  K.cam.set(tl, t501, { x: 960, y: 590, zoom: 1.1 });
-  K.cam.to(tl, t501 + 0.5, { x: 960, y: 600, zoom: 1.15 }, { dur: t502 - t501 - 0.6, ease: "power1.inOut" });
+  K.cam.set(tl, t501, { x: 960, y: 400, zoom: 1.5 });
+  K.cam.to(tl, t501 + 0.5, { x: 960, y: 390, zoom: 1.58 }, { dur: t502 - t501 - 0.6, ease: "power1.inOut" });
+  K.cam.to(tl, t502, { x: 960, y: 540, zoom: 1.0 }, { dur: 1.3, ease: "power2.inOut" });
   S.rain(tl, t502, { phases: [{ gap: 0.55, to: t502 + 1.8 }, { gap: 0.25, to: t502 + 3.8 }, { gap: 0.06, to: t503 - 0.2 }] });
-  K.cam.to(tl, t503, { x: 975, y: 595, zoom: 1.15 }, { dur: 5.0, ease: "power1.inOut" });
+  K.cam.to(tl, t503, { x: 990, y: 520, zoom: 1.12 }, { dur: 5.0, ease: "power1.inOut" });
   S.reject(tl, t503 + 1.7);
 
   EP.joinOut(tl);

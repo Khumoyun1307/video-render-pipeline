@@ -9,7 +9,7 @@
    n.show(tl, t)                        the leaf stands, settled (rotation -1), from t on
    n["in"](tl, t, {dur: 0.3}) / n.out(tl, t, {dur})   plain fade (the small form on paper)
    n.pullBack(tl, t, {dur: 2.4, fade: [handles or elements that leave in the first 0.3 s]})
-                                        (b) 4.09: the world scales 1.0 -> 0.08 about the note (the camera, power2.inOut) leaving an 18 px note
+                                        (b) 4.09: the world scales 1.0 -> 0.87 about the note (the camera, power2.inOut) leaving a 260 px note
                                         alone in a thin frame of empty ink; returns t + dur. The caller puts the camera back (K.cam.set) at its next cut.
    n.thread(tl, t, {x, y, dur: 0.8, cx, cy})    4.11: a 2 px thread draws from the leaf's right edge to (x, y), e.g. the field's first line (optional control point cx, cy); returns its path handle
    Colours only through CSS variables. Deterministic (K.rng(4) hand jitter). The camera is the only thing moved by pullBack. */
@@ -55,7 +55,7 @@ window.EP = window.EP || {};
       var fs = K.svgIn(fr.el, 1920, 1080);
       K.sv("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: "none", "stroke-width": 12, style: "stroke:var(--fg)" }, fs);
       fr.el.style.display = "none";
-      K.cam.to(tl, t, { x: cx, y: cy, zoom: 0.08 }, { dur: d, ease: "power2.inOut" });
+      K.cam.to(tl, t, { x: cx, y: cy, zoom: 0.87 }, { dur: d, ease: "power2.inOut" });
       return t + d;
     };
     hd.thread = function (tl, t, q) {

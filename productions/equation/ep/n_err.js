@@ -16,14 +16,14 @@ window.EP = window.EP || {};
     o = o || {};
     var hd = K.obj(parent, "n-err", { x: 0, y: 0, show: true });
     var wrap = K.obj(hd, "n-err-col", { x: 0, y: 0, show: true });
-    gsap.set(wrap.el, { transformOrigin: "0px 0px", scale: 0.5, x: 945, y: 80, opacity: 0 });
+    gsap.set(wrap.el, { transformOrigin: "0px 0px", scale: 0.72, x: 805, y: 30, opacity: 0 });
     var kinds = (EP.sieve && EP.sieve.MESHES) || ["round"], n = o.cols || 18, i, ss = [];
     if (!EP.sieve) { console.warn("[ep] N-ERR needs EP.sieve (n_sieve.js)"); }
     else for (i = 0; i < n; i++) {
       var s = EP.sieve(wrap, { cy: 60 + 110 * i, mesh: i === 0 ? "round" : kinds[i % kinds.length], label: false });
       s.show(null, 0); ss.push(s);
     }
-    var sl = K.slip(hd, { text: "ANDREW SUTHERLAND · MIT", x: 150, y: 760 });
+    var sl = K.slip(hd, { text: "ANDREW SUTHERLAND · MIT", size: 56, x: 20, y: 770 });
     var zero = K.formula(hd, { x: 960, y: 470, html: "≈ 0", size: 360, align: "center", valign: "middle" });
     hd.column = function (tl, t, q) {
       var d = (q && q.dur) || 0.5, j;

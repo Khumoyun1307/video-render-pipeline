@@ -29,17 +29,17 @@
   K.cam.set(tl, t302, { x: 960, y: 540, zoom: 1 });
   var sN = K.scene("notes");
   K.show(tl, t302, sN, { dur: 0.001 });
-  var page = K.archive(sN, { x: 430, y: 125, w: 522, h: 827, src: "assets/img/riemann_ms3_f03r.jpg", alt: "Riemann, working notes, fol. 3r", srcW: 1514, srcH: 2400 });
-  var pageV = K.archive(sN, { x: 968, y: 125, w: 522, h: 827, src: "assets/img/riemann_ms3_f03v.jpg", alt: "Riemann, working notes, fol. 3v", srcW: 1514, srcH: 2400 });
-  gsap.set(page.el, { transformOrigin: "530px 415px" });
-  gsap.set(pageV.el, { transformOrigin: "-8px 415px" });
+  var page = K.archive(sN, { x: 340, y: 90, w: 560, h: 888, src: "assets/img/riemann_ms3_f03r.jpg", alt: "Riemann, working notes, fol. 3r", srcW: 1514, srcH: 2400 });
+  var pageV = K.archive(sN, { x: 916, y: 90, w: 560, h: 888, src: "assets/img/riemann_ms3_f03v.jpg", alt: "Riemann, working notes, fol. 3v", srcW: 1514, srcH: 2400 });
+  gsap.set(page.el, { transformOrigin: "568px 444px" });
+  gsap.set(pageV.el, { transformOrigin: "-8px 444px" });
   page["in"](tl, t302, { dur: 0.3 }); pageV["in"](tl, t302 + 0.1, { dur: 0.3 });
   page.push(tl, t302 + 0.5, { to: 1.04, dur: t303 - t302 - 0.5 });
   pageV.push(tl, t302 + 0.5, { to: 1.04, dur: t303 - t302 - 0.5 });
   var slipR = K.slip(sN, { text: "RIEMANN · GÖTTINGEN", x: 150, y: 760 });
   slipR.el.style.zIndex = "5";
   K.enter(tl, tRiem, slipR, { from: "up", dist: 20, dur: 0.4, ease: "power3.out" });
-  ft(tl, page.el, { scale: 1.04, x: 0 }, { scale: 2.2, x: 765, duration: t304 - t303 - 0.1, ease: "none" }, t303);
+  ft(tl, page.el, { scale: 1.04, x: 0 }, { scale: 2.0, x: 700, duration: t304 - t303 - 0.1, ease: "none" }, t303);
   ft(tl, pageV.el, { x: 0 }, { x: 1100, duration: 0.9, ease: "power2.in" }, t303 + 0.1);
   K.hide(tl, t304, sN, { dur: 0.001 });
 
@@ -248,8 +248,8 @@
   ft(tl, col.el, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, t313);
   ft(tl, col.el, { scaleY: 1 }, { scaleY: 0.012, duration: tFoldEnd - tFold, ease: "power2.inOut" }, tFold);
   ft(tl, col.el, { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, tFoldEnd - 0.4);
-  var g = K.gapPlate(sA, { data: GAP, bracketW: 1300 });
-  g.tickLabs.forEach(function (lb) { lb.style.fontSize = "72px"; });
+  var g = K.gapPlate(sA, { data: GAP, bracketW: 700 });
+  g.tickLabs.forEach(function (lb) { lb.style.fontSize = "60px"; });
   g.here.el.style.fontSize = "52px";
   g.note.el.style.fontSize = "48px";      /* exponents stay at 32 px or more */
   g.axesIn(tl, tFoldEnd - 1.0);
@@ -257,21 +257,21 @@
   g.curveIn(tl, tFoldEnd, { dur: 1.4 });
   g.dotsIn(tl, tPast);
   g.hatchIn(tl, tPast + 1.2);
-  K.cam.to(tl, tFoldEnd, { x: 660, y: 455, zoom: 1.1 }, { dur: 1.2, ease: "power2.inOut" });
+  K.cam.to(tl, tFoldEnd, { x: 680, y: 472, zoom: 1.25 }, { dur: 1.2, ease: "power2.inOut" });
   var sl14 = K.slip(sA, { text: "LITTLEWOOD · 1914", x: 0, y: 0, align: "right", valign: "top" });
-  gsap.set(sl14.el, { x: 660 + (1800 - 960) / 1.1, y: 455 + (150 - 540) / 1.1, scale: 1 / 1.1, transformOrigin: "100% 0%" });
+  gsap.set(sl14.el, { x: 680 + (1800 - 960) / 1.25, y: 472 + (150 - 540) / 1.25, scale: 1 / 1.25, transformOrigin: "100% 0%" });
   sl14["in"](tl, tJohn, { dur: 0.4 });
   sl14.out(tl, tSome - 0.3, { dur: 0.3 });
   g.breakIn(tl, tSome);
   g.bracketDraw(tl, tSome + 0.1, { dur: 3 });
-  K.cam.to(tl, tSome + 0.1, { x: 1320, y: 465, zoom: 0.77 }, { dur: 2.6, ease: "power2.inOut" });
+  K.cam.to(tl, tSome + 0.1, { x: 1010, y: 520, zoom: 1.0 }, { dur: 2.6, ease: "power2.inOut" });
   g.bracketClose(tl, t315 + 0.05);
   var dsh = K.obj(sA, "k-gapdash", { x: 0, y: 0, w: 3400, h: 1080, show: true });
   var dss = K.svgIn(dsh.el, 3400, 1080);
   K.sv("path", { d: "M" + g.xEnd + " 620 H3400", fill: "none", "stroke-width": 4, "stroke-dasharray": "14 9", style: "stroke:var(--fg2)" }, dss);
   gsap.set(dsh.el, { opacity: 0 });
   K.fadeIn(tl, tFail - 1.0, dsh.el, { dur: 1.0, ease: "power1.out" });
-  K.cam.to(tl, t315 + 0.3, { x: 1320, y: 465, zoom: 0.8 }, { dur: t316 - t315 - 0.4, ease: "power1.inOut" });
+  K.cam.to(tl, t315 + 0.3, { x: 1010, y: 520, zoom: 1.02 }, { dur: t316 - t315 - 0.4, ease: "power1.inOut" });
 
   /* ===== 3.16 1962, a slip alone ===== */
   K.hide(tl, t316, sA, { dur: 0.5 });

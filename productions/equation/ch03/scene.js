@@ -57,14 +57,14 @@
 
   /* ===== 2.20 and 2.21: the 1859 paper (record) ===== */
   var sA = scn("paper", tc, T.b22 - 0.01);
-  var slB = K.slip(sA, { text: "RIEMANN · BERLIN · 1859", x: 150, y: 760, size: 36 });
+  var slB = K.slip(sA, { text: "RIEMANN · BERLIN · 1859", x: 30, y: 770, size: 46 });
   slB["in"](tl, tc, { dur: 0.001 });
-  var f671 = inkPage(K.archive(sA, Object.assign({ id: "f671", x: 680, y: 40, w: 1120, h: 1000, src: IMG + "riemann_1859_p671.jpg", alt: "Monatsberichte 1859, p. 671", pos: "50% 14.1%" }, PG)));
+  var f671 = inkPage(K.archive(sA, Object.assign({ id: "f671", x: 790, y: 20, w: 1100, h: 1040, src: IMG + "riemann_1859_p671.jpg", alt: "Monatsberichte 1859, p. 671", pos: "50% 14.1%" }, PG)));
   f671.el.style.clipPath = "inset(0px 0px 0px 72px)";
   f671["in"](tl, t0 + 0.55, { dur: 0.7 });
   f671.push(tl, t0 + 1.3, { to: 1.05, dur: T.b21 - t0 - 1.3 });
   f671.out(tl, T.b21, { dur: 0.001 });
-  var f680 = inkPage(K.archive(sA, Object.assign({ id: "f680", x: 640, y: 120, w: 1100, h: 680, src: IMG + "riemann_1859_p680.jpg", alt: "Monatsberichte 1859, p. 680", pos: "50% 0%", srcW: 1280, srcH: 791 }, { blend: "multiply", flat: true })));
+  var f680 = inkPage(K.archive(sA, Object.assign({ id: "f680", x: 800, y: 120, w: 1100, h: 680, src: IMG + "riemann_1859_p680.jpg", alt: "Monatsberichte 1859, p. 680", pos: "50% 0%", srcW: 1280, srcH: 791 }, { blend: "multiply", flat: true })));
   f680["in"](tl, T.b21, { dur: 0.001 });
   f680.push(tl, T.b21 + 0.2, { to: 1.07, dur: T.b22 - T.b21 - 0.3 });
   var tOnly = W("c3_only")[1];
@@ -73,11 +73,11 @@
 
   /* ===== 2.22 */
   var sB = scn("riemann", T.b22 - 0.01, T.b23 - 0.01);
-  var slR = K.slip(sB, { text: "RIEMANN · 1859", x: 150, y: 760, size: 36 });
+  var slR = K.slip(sB, { text: "RIEMANN · 1859", x: 30, y: 770, size: 46 });
   slR["in"](tl, T.b22, { dur: 0.4 });
-  var fP1 = inkPage(K.archive(sB, Object.assign({ id: "fP1", x: 640, y: 70, w: 1100, h: 454, pos: "50% 100%", src: IMG + "riemann_1859_p671.jpg", alt: "Riemann 1859, p. 671" }, PG)));
+  var fP1 = inkPage(K.archive(sB, Object.assign({ id: "fP1", x: 760, y: 70, w: 1100, h: 454, pos: "50% 100%", src: IMG + "riemann_1859_p671.jpg", alt: "Riemann 1859, p. 671" }, PG)));
   var P2 = { w: 1100, h: 336, pos: "50% 0%" };
-  var fP2 = inkPage(K.archive(sB, Object.assign({ id: "fP2", x: 640, y: 470, w: P2.w, h: P2.h, pos: P2.pos, src: IMG + "riemann_1859_p672.jpg", alt: "Riemann 1859, p. 672" }, PG)));
+  var fP2 = inkPage(K.archive(sB, Object.assign({ id: "fP2", x: 760, y: 470, w: P2.w, h: P2.h, pos: P2.pos, src: IMG + "riemann_1859_p672.jpg", alt: "Riemann 1859, p. 672" }, PG)));
   fP1["in"](tl, T.b22, { dur: 0.3 }); fP2["in"](tl, T.b22 + 0.1, { dur: 0.3 });
   ghost(fP2, [{ x: 215, y: 198, w: 855, h: 108 }], P2.w, P2.h, IMG + "riemann_1859_p672.jpg", P2.pos);
   var tZeta = W("c3_zeta")[1];
@@ -226,9 +226,9 @@
   plateOff(T.b29 - 0.01, "record");
   K.cam.set(tl, T.b29 - 0.012, { x: 960, y: 540, zoom: 1 });
   var sC = scn("paper2", T.b29 - 0.01, T.b31 - 0.01);
-  var sl2 = K.slip(sC, { text: "RIEMANN · BERLIN · 1859", x: 150, y: 760, size: 36 });
+  var sl2 = K.slip(sC, { text: "RIEMANN · BERLIN · 1859", x: 10, y: 800, size: 36 });
   sl2["in"](tl, T.b29, { dur: 0.4 }); sl2.out(tl, T.b29 + 0.55, { dur: 0.2 });
-  var P = { x: 672, y: 40, w: 960, h: 920, src: IMG + "riemann_1859_p674.jpg", alt: "Monatsberichte 1859, p. 674", pos: "50% -480px" };
+  var P = { x: 500, y: 40, w: 960, h: 920, src: IMG + "riemann_1859_p674.jpg", alt: "Monatsberichte 1859, p. 674", pos: "50% -480px" };
   var f674 = inkPage(K.archive(sC, Object.assign({ id: "f674" }, P, PG)));
   f674.el.style.clipPath = "inset(0px 34px 0px 0px)";
   sC.el.appendChild(sl2.el);
@@ -236,23 +236,23 @@
   var winA = [{ x: 680, y: 672, w: 255, h: 36 }, { x: 205, y: 708, w: 450, h: 36 }], winB = [{ x: 395, y: 766, w: 540, h: 34 }];
   var gA = ghost(f674, winA, P.w, P.h, P.src, P.pos), gB = ghost(f674, winB, P.w, P.h, P.src, P.pos);
   tl.set(gB, { opacity: 0 }, 0);
-  ft(tl, f674.img, { opacity: 1 }, { opacity: 0.3, duration: 0.6, ease: "power1.inOut" }, T.b29 + 0.15);
-  K.cam.to(tl, T.b29 + 0.7, { x: 1115, y: 700, zoom: 1.8 }, { dur: 0.9, ease: "power2.inOut" });
-  var red = K.line(sC, { x1: 1640, y1: 590, x2: 1640, y2: 850, width: 3, color: "red" });
+  ft(tl, f674.img, { opacity: 1 }, { opacity: 0.55, duration: 0.6, ease: "power1.inOut" }, T.b29 + 0.15);
+  K.cam.to(tl, T.b29 + 0.7, { x: 943, y: 700, zoom: 1.8 }, { dur: 0.9, ease: "power2.inOut" });
+  var red = K.line(sC, { x1: 1468, y1: 590, x2: 1468, y2: 850, width: 6, color: "red" });
   red["in"](tl, W("c3_prob")[0], { dur: 0.7 });
   ft(tl, gA, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, T.b30);
   red.out(tl, T.b30, { dur: 0.4 });
   var tAfter = W("c3_after")[0];
-  K.cam.to(tl, tAfter - 0.1, { x: 1337, y: 700, zoom: 1.8 }, { dur: 0.6, ease: "power2.inOut" });
+  K.cam.to(tl, tAfter - 0.1, { x: 1165, y: 700, zoom: 1.8 }, { dur: 0.6, ease: "power2.inOut" });
   ft(tl, gB, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.inOut" }, tAfter);
   ft(tl, gB, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, W("c3_moved")[0]);
   K.cam.to(tl, W("c3_moved")[0], { x: 960, y: 540, zoom: 1 }, { dur: 0.9, ease: "power2.inOut" });
 
   /* ===== 2.31 seven years later (record) ===== */
   var sE = scn("end", T.b31 - 0.01, null);
-  var fp = inkPage(K.archive(sE, { id: "fp", x: 650, y: 60, w: 620, h: 677, src: IMG + "riemann_portrait_1863.jpg", alt: "Bernhard Riemann, 1863", flat: true, srcW: 903, srcH: 986 }));
+  var fp = inkPage(K.archive(sE, { id: "fp", x: 616, y: 20, w: 688, h: 752, src: IMG + "riemann_portrait_1863.jpg", alt: "Bernhard Riemann, 1863", flat: true, srcW: 903, srcH: 986 }));
   fp["in"](tl, T.b31, { dur: 0.7 });
-  var sl66 = K.slip(sE, { text: "RIEMANN · 1866", x: 960, y: 800, size: 48 });
+  var sl66 = K.slip(sE, { text: "RIEMANN · 1866", x: 960, y: 815, size: 48 });
   gsap.set(sl66.el, { xPercent: -50, yPercent: -50 });
   sl66["in"](tl, W("b2_31")[1], { dur: 0.5 });
 

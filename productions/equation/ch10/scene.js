@@ -14,15 +14,16 @@
   /* ===== 5.16-5.19 the equation and the tag; the prize rules as three empty marks; the Clay date ===== */
   var sA = K.scene("tag");
   K.show(tl, FR, sA, { dur: 0.001 });
-  var eq = EP.eq(sA, { x: 700, y: 310, size: 190 });
+  var eq = EP.eq(sA, { x: 560, y: 300, size: 270 });
   eq["in"](tl, FR, { dur: 0.001 });
-  var tag = EP.tag(sA, { x: 1300, y: 270, rot: 7 });
+  var tag = EP.tag(sA, { x: 1130, y: 120, rot: 7 });
+  gsap.set(tag.el, { scale: 1.5, transformOrigin: "0px 0px" });
   tag["in"](tl, FR, { dur: 0.001 });
   tag.small(tl, 1.3, { amp: 4, dur: 1.1 });
-  K.cam.to(tl, FR, { x: 1040, y: 520, zoom: 1.07 }, { dur: t517 - FR + 0.3, ease: "power1.inOut" });
-  eq.shrink(tl, t517, { x: 400, y: 190, scale: 0.65, dur: 0.9 });
+  K.cam.to(tl, FR, { x: 1000, y: 530, zoom: 1.03 }, { dur: t517 - FR + 0.3, ease: "power1.inOut" });
+  eq.shrink(tl, t517, { x: 390, y: 190, scale: 0.5, dur: 0.9 });
   K.cam.to(tl, t517 + 0.4, { x: 960, y: 540, zoom: 1 }, { dur: 1.2, ease: "power2.inOut" });
-  var MY = 660, MX = [480, 940, 1400], MR = 40;
+  var MY = 690, MX = [360, 930, 1500], MR = 52;
   var sM = K.scene("marks");
   K.show(tl, t517, sM, { dur: 0.001 });
   var segs = [[MX[0] + MR, MX[1] - MR, tRef + 0.35, tTwo - 0.05], [MX[1] + MR, MX[2] - MR, tTwo + 0.35, tGen - 0.05]];
@@ -34,11 +35,11 @@
   }
   seg(segs[0][0], MY, segs[0][1], MY, segs[0][2], segs[0][3] - segs[0][2]);
   seg(segs[1][0], MY, segs[1][1], MY, segs[1][2], segs[1][3] - segs[1][2]);
-  seg(MX[2] + MR, MY, 1580, MY, tGen + 0.75, 0.55);
-  seg(1580, MY, 1580, 598, tGen + 1.3, 0.2);
+  seg(MX[2] + MR, MY, 1700, MY, tGen + 0.75, 0.55);
+  seg(1700, MY, 1700, 640, tGen + 1.3, 0.2);
   [["refereed journal", MX[0], tRef], ["2 years", MX[1], tTwo], ["general acceptance", MX[2], tGen]].forEach(function (m) {
     var c = K.dot(sM, { x: m[1], y: MY, r: MR, color: "fg", hollow: true, width: 4 });
-    var l = K.label(sM, { x: m[1], y: MY + 58, text: m[0], align: "center", valign: "top", size: 48 });
+    var l = K.slip(sM, { x: m[1], y: MY + 76, text: m[0], align: "center", valign: "top" });
     c["in"](tl, m[2], { dur: 0.4 }); l["in"](tl, m[2] + 0.05, { dur: 0.4 });
   });
   /* 5.18: none of it has happened: the marks stay empty, the path turns grey and dashed */
@@ -46,14 +47,14 @@
   grey.forEach(function (b) { b["in"](tl, t518 + 0.1, { dur: 0.5 }); });
   K.cam.to(tl, t518 + 0.5, { x: 960, y: 540, zoom: 1.04 }, { dur: t519 - t518 - 0.3, ease: "power1.inOut" });
   /* 5.19: the date, the Clay slip, the tag's numeral fades, one swing on "no decision" */
-  var d12 = K.num(sM, { x: 960, y: 150, text: "2026-12", size: 96, align: "center", valign: "middle" });
+  var d12 = K.num(sM, { x: 560, y: 400, text: "2026-12", size: 150, align: "center", valign: "middle" });
   d12["in"](tl, t519, { dur: 0.3 });
   K.cam.to(tl, t519 + 0.3, { x: 960, y: 540, zoom: 1.0 }, { dur: 1.0, ease: "power2.inOut" });
-  var slC = K.slip(sM, { text: "CLAY MATHEMATICS INSTITUTE", x: 150, y: 330 });
+  var slC = K.slip(sM, { text: "CLAY MATHEMATICS INSTITUTE", x: 560, y: 560, align: "center", valign: "middle" });
   slC["in"](tl, tClay, { dur: 0.4 });
   tag.numeralOut(tl, tNoDec - 0.35, { dur: 0.4 });
   tag.small(tl, tNoDec, { amp: 6, dur: 1.2 });
-  K.cam.to(tl, tClay + 1.0, { x: 960, y: 540, zoom: 1.04 }, { dur: t520 - tClay - 1.0, ease: "power1.inOut" });
+  K.cam.to(tl, tClay + 1.0, { x: 960, y: 540, zoom: 1.02 }, { dur: t520 - tClay - 1.0, ease: "power1.inOut" });
   K.hide(tl, t520, sA, { dur: 0.001 }); K.hide(tl, t520, sM, { dur: 0.001 });
 
   /* ===== 5.20-5.22 ink: the checked field, the empty board, the gap; Ben Green's slip; the push onto the board ===== */

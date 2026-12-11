@@ -33,8 +33,8 @@
   hatch["in"](tl, T.proof + 0.9, { from: "left", dur: 1.6 });
   K.fadeOut(tl, T.other + 0.1, hatch.el, { dur: 0.4 });
   /* 3.18: the two slips of 1896; the edge rules solid; tick 1 darkens */
-  var sH = K.slip(sW, { text: "HADAMARD · 1896", x: 200, y: 756 });
-  var sP = K.slip(sW, { text: "DE LA VALLÉE POUSSIN · 1896", x: 700, y: 756 });
+  var sH = K.slip(sW, { text: "HADAMARD · 1896", x: 20, y: 756, size: 44 });
+  var sP = K.slip(sW, { text: "DE LA VALLÉE POUSSIN · 1896", x: 1420, y: 756, size: 44, align: "right" });
   sH["in"](tl, tYear, { dur: 0.4 });
   sP["in"](tl, tYear + 0.9, { dur: 0.4 });
   sH.out(tl, T.wall - 0.4, { dur: 0.3 }); sP.out(tl, T.wall - 0.4, { dur: 0.3 });
@@ -68,9 +68,9 @@
   w.rows.forEach(function (r) { gsap.set(r.bar.el, { opacity: 0 }); });
 
   /* ============ 3.21-3.23: the two columns (the zeros; the random points) ============ */
-  var XL = 640, XR = 1280, YB = 720, YT = 170, LO = 10, HI = LO + 690 / 9.6, UPU = (YB - YT) / (HI - LO);
+  var XL = 560, XR = 1360, YB = 720, YT = 170, LO = 10, HI = LO + 690 / 9.6, UPU = (YB - YT) / (HI - LO);
   function yOf(h) { return YB - (h - LO) * UPU; }
-  K.cam.set(tl, T.tea - 0.015, { x: XL, y: 485, zoom: 1.3 });
+  K.cam.set(tl, T.tea - 0.015, { x: XL, y: 485, zoom: 1.4 });
   var sA = K.scene("columns");
   K.hide(tl, T.tea - 0.01, sW, { dur: 0.001 });
   K.show(tl, T.tea - 0.01, sA, { dur: 0.001 });
@@ -78,7 +78,7 @@
   rbL.frame(tl, T.tea + 0.05);
   rbL.rise(tl, T.tea + 0.3, 0, { dur: 0.8, ease: "power1.inOut" });
   rbL.dotsIn(tl, T.tea + 0.8, { stagger: 0.045 });
-  K.cam.to(tl, T.tea + 1.6, { x: 960, y: 540, zoom: 1 }, { dur: T.y72 - 0.1 - (T.tea + 1.6), ease: "power2.inOut" });
+  K.cam.to(tl, T.tea + 1.6, { x: 960, y: 470, zoom: 1.25 }, { dur: T.y72 - 0.1 - (T.tea + 1.6), ease: "power2.inOut" });
   /* 3.22: the right column, grey, random points */
   var rbR = K.ribbon(sA, { x: XR, yBottom: YB, yTop: YT, lo: LO, hi: HI, clip: [YT, YB], ticks: [], zeros: [], pieces: [] });
   rbR.frame(tl, T.y72 + 0.05);
@@ -89,10 +89,11 @@
   var rp = K.label(sA, { x: XR, y: 131, text: "random points", size: 36, italic: true, color: "fg2", align: "center", valign: "top" });
   rp["in"](tl, T.y72 + 0.6, { dur: 0.6 });
   var sB = K.scene("slips");
+  document.getElementById("root").appendChild(sB.el);         /* the slips sit outside the camera: screen coordinates */
   K.show(tl, T.tea - 0.01, sB, { dur: 0.001 });
-  var slP = K.slip(sB, { text: "PRINCETON", x: 148, y: 726 });
-  var slM = K.slip(sB, { text: "HUGH MONTGOMERY · 1972", x: 580, y: 726 });
-  var slD = K.slip(sB, { text: "FREEMAN DYSON", x: 580, y: 726 });
+  var slP = K.slip(sB, { text: "PRINCETON", x: 960, y: 380, align: "center", valign: "middle" });
+  var slM = K.slip(sB, { text: "HUGH MONTGOMERY · 1972", x: 960, y: 480, align: "center", valign: "middle" });
+  var slD = K.slip(sB, { text: "FREEMAN DYSON", x: 960, y: 480, align: "center", valign: "middle" });
   slP["in"](tl, tPrince, { dur: 0.4 });
   slM["in"](tl, tHugh, { dur: 0.4 });
   slM.out(tl, tFreeman - 0.05, { dur: 0.2 });
@@ -103,8 +104,8 @@
   bL["in"](tl, tMention, { dur: 0.5 });
   bR["in"](tl, tMention + 0.5, { dur: 0.5 });
   for (var gi = 0; gi < 19; gi++) {
-    var gz = K.line(sA, { x1: XL - 14, y1: (yOf(Z[gi]) + yOf(Z[gi + 1])) / 2, x2: XL - 14 - ZD.gaps[gi] * 50, y2: (yOf(Z[gi]) + yOf(Z[gi + 1])) / 2, width: 6 });
-    var pa = PO.points[gi], pb = PO.points[gi + 1], gr = K.line(sA, { x1: XR + 14, y1: (yOf(pa) + yOf(pb)) / 2, x2: XR + 14 + PO.gaps[gi] * 50, y2: (yOf(pa) + yOf(pb)) / 2, color: "fg2", width: 6 });
+    var gz = K.line(sA, { x1: XL - 14, y1: (yOf(Z[gi]) + yOf(Z[gi + 1])) / 2, x2: XL - 14 - ZD.gaps[gi] * 38, y2: (yOf(Z[gi]) + yOf(Z[gi + 1])) / 2, width: 6 });
+    var pa = PO.points[gi], pb = PO.points[gi + 1], gr = K.line(sA, { x1: XR + 14, y1: (yOf(pa) + yOf(pb)) / 2, x2: XR + 14 + PO.gaps[gi] * 38, y2: (yOf(pa) + yOf(pb)) / 2, color: "fg2", width: 6 });
     gz["in"](tl, tSpaced + gi * 0.03, { dur: 0.3 }); gr["in"](tl, tSpaced + 0.3 + gi * 0.03, { dur: 0.3 });
   }
   [tSpaced + 1.6].forEach(function (tp) {
@@ -113,6 +114,7 @@
   });
 
   /* ============ 3.24-3.27: the pair curve, the identical curve, the two names ============ */
+  K.cam.set(tl, T.dyson - 0.015, { x: 960, y: 540, zoom: 1 });
   var sC = K.scene("pair");
   K.hide(tl, T.dyson - 0.01, sA, { dur: 0.001 }); K.hide(tl, T.dyson - 0.01, sB, { dur: 0.001 });
   K.show(tl, T.dyson - 0.01, sC, { dur: 0.001 });
@@ -143,8 +145,8 @@
   /* 3.26: the two names side by side, then drifting apart out of opposite edges on "never spoke again" */
   var sN = K.scene("names");
   K.show(tl, T.mont - 0.01, sN, { dur: 0.001 });
-  var nM = K.slip(sN, { text: "HUGH MONTGOMERY", x: 700, y: 725, align: "center" });
-  var nD = K.slip(sN, { text: "FREEMAN DYSON", x: 1220, y: 725, align: "center" });
+  var nM = K.slip(sN, { text: "HUGH MONTGOMERY", x: 640, y: 725, align: "center" });
+  var nD = K.slip(sN, { text: "FREEMAN DYSON", x: 1290, y: 725, align: "center" });
   nM["in"](tl, T.mont, { dur: 0.4 }); nD["in"](tl, T.mont + 0.45, { dur: 0.4 });
   [nM.el, nD.el].forEach(function (e) { e.setAttribute("data-hold", ""); e.setAttribute("data-layout-allow-overlap", ""); e.setAttribute("data-layout-allow-overflow", ""); });
   ft(tl, nM.el, { x: 0 }, { x: -1300, duration: 1.7, ease: "power2.in" }, tNever);

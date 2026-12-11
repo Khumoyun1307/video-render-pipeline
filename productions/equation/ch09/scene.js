@@ -124,13 +124,13 @@
   cut(sH, sD, T.b13);
   K.register(tl, T.b13, "counterInk", { dur: 0.001 });
   K.cam.set(tl, T.b13, { x: 960, y: 540, zoom: 1 });
-  var a1 = K.num(sD, { x: 960, y: 300, text: "2026-11-20", size: 64, align: "center", valign: "middle" });
-  var a2 = K.num(sD, { x: 960, y: 560, text: "2026-11-21", size: 160, align: "center", valign: "middle" });
+  var a1 = K.num(sD, { x: 960, y: 230, text: "2026-11-20", size: 90, align: "center", valign: "middle" });
+  var a2 = K.num(sD, { x: 960, y: 520, text: "2026-11-21", size: 260, align: "center", valign: "middle" });
   a1["in"](tl, T.b13, { dur: 0.001 });
   a2["in"](tl, T.after, { dur: 0.4, from: "up" });
-  var ul = K.line(sD, { x1: 620, y1: 690, x2: 1300, y2: 690, color: "fg", width: 5 });
+  var ul = K.line(sD, { x1: 440, y1: 720, x2: 1480, y2: 720, color: "fg", width: 5 });
   ul["in"](tl, T.cert, { dur: 0.6 });
-  K.cam.to(tl, T.b13 + 0.3, { x: 960, y: 480, zoom: 1.1 }, { dur: T.b14 - T.b13 - 0.4, ease: "none" });
+  K.cam.to(tl, T.b13 + 0.3, { x: 960, y: 520, zoom: 1.02 }, { dur: T.b14 - T.b13 - 0.4, ease: "none" });
 
   /* ============ 5.14: statement and proof, a tick on each ============ */
   var sB = K.scene("both");
